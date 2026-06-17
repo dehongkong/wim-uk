@@ -40,42 +40,44 @@ function Wim100Page() {
       intro="WIM100 is our biennial publication celebrating female talent in mining and metals worldwide. The 2026 edition (7th) received over 1,200 nominations from more than 60 countries and is now in judgement stage."
     >
       <Section>
-        <figure className="overflow-hidden rounded-2xl border border-rule mb-12">
-          <img
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1600&q=80&auto=format&fit=crop"
-            alt="Professional woman portrait"
-            loading="lazy"
-            className="w-full h-[300px] lg:h-[420px] object-cover object-top"
-          />
-        </figure>
-        <div className="grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-6 space-y-4">
-            <Kicker label="2026 status" />
-            <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
-              Nominations closed. Judging underway.
-            </h2>
-            <p className="text-muted-foreground leading-relaxed">
-              Over 1,200 nominations were submitted from 60+ countries across every
-              continent. The independent panel is now reviewing entries for the 7th
-              edition, with publication later in 2026.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link to="/wim100/faqs" className="btn-pill text-[11px]">Read FAQs</Link>
-              <Link to="/wim100/timeline" className="btn-pill text-[11px] bg-secondary text-foreground">View timeline</Link>
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80&auto=format&fit=crop"
+              alt="Portrait of a woman in industry"
+              loading="lazy"
+              className="w-full h-[360px] lg:h-[520px] object-cover object-top"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-4">
+              <Kicker label="2026 status" />
+              <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+                Nominations closed. Judging underway.
+              </h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Over 1,200 nominations were submitted from 60+ countries across every
+                continent. The independent panel is now reviewing entries for the 7th
+                edition, with publication later in 2026.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link to="/wim100/faqs" className="btn-pill text-[11px]">Read FAQs</Link>
+                <Link to="/wim100/timeline" className="btn-pill text-[11px] bg-secondary text-foreground">View timeline</Link>
+              </div>
             </div>
-          </div>
-          <div className="lg:col-span-6 space-y-4">
-            <Kicker label="2026 sponsors" />
-            <h3 className="font-display font-semibold text-xl tracking-tight">Made possible by</h3>
-            <ul className="grid gap-3">
-              {SPONSORS_2026.map((s) => (
-                <li key={s.name}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="block border border-rule rounded-lg px-5 py-4 bg-card hover:border-foreground/40 transition-colors font-display">
-                    {s.name} →
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-3 pt-4 border-t border-rule">
+              <Kicker label="2026 sponsors" />
+              <h3 className="font-display font-semibold text-xl tracking-tight">Made possible by</h3>
+              <ul className="grid sm:grid-cols-3 gap-3">
+                {SPONSORS_2026.map((s) => (
+                  <li key={s.name}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="block border border-rule rounded-lg px-4 py-3 bg-card hover:border-foreground/40 transition-colors font-display text-sm">
+                      {s.name} →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </Section>
