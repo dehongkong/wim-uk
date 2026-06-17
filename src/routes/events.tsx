@@ -6,7 +6,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Kicker } from "@/components/site/Kicker";
 import { PageHero } from "@/components/site/PageHero";
-import heroImg from "@/assets/hero-events.jpg";
+
 
 export const Route = createFileRoute("/events")({
   head: () => ({
@@ -39,9 +39,8 @@ function Page() {
         title={<>Convenings that move the</>}
         accent="industry forward."
         intro="From the annual dinner to closed-door roundtables, WIM UK events bring the women shaping mining into the same rooms as the people making decisions."
-        image={heroImg}
-        imageAlt="Woman speaker addressing audience at a conference"
       />
+
 
       <section className="py-20 px-6 border-t border-rule">
         <div className="mx-auto max-w-[1200px]">

@@ -6,7 +6,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Kicker } from "@/components/site/Kicker";
 import { PageHero } from "@/components/site/PageHero";
-import heroImg from "@/assets/hero-wim100.jpg";
+
 
 export const Route = createFileRoute("/wim100")({
   head: () => ({
@@ -41,9 +41,8 @@ function Page() {
         title={<>100 inspirational women</>}
         accent="shaping global mining."
         intro="Every two years WIM UK publishes a global edition celebrating the women redefining leadership, science and stewardship across the mining and metals sector."
-        image={heroImg}
-        imageAlt="Portraits of women in mining"
       />
+
 
       <section className="py-20 px-6 border-t border-rule bg-secondary">
         <div className="mx-auto max-w-[1200px]">
@@ -60,33 +59,33 @@ function Page() {
             </motion.h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-rule border border-rule">
             {PROFILES.map((p, i) => (
               <motion.article
                 key={p.name}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 1.1, delay: 0.15 + i * 0.1, ease: EASE }}
-                whileHover={{ y: -6 }}
-                className="group rounded-2xl border border-rule bg-card overflow-hidden"
+                className="bg-background p-8 flex flex-col"
               >
-                <div className="aspect-[4/5] bg-muted flex items-end p-6 relative overflow-hidden border-b border-rule">
-                  <span className="absolute top-4 right-6 text-[64px] font-display font-bold leading-none text-foreground/[0.06]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="text-foreground/30 font-display text-7xl font-bold tracking-tighter">
-                    {p.name.split(" ").map((n) => n[0]).join("")}
-                  </div>
+                <div className="kicker text-muted-foreground">
+                  No. {String(i + 1).padStart(3, "0")} / 100
                 </div>
-                <div className="p-6 space-y-1">
-                  <h3 className="font-display text-xl font-semibold tracking-tight">{p.name}</h3>
-                  <p className="text-sm text-muted-foreground">{p.role}</p>
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-primary font-display pt-2">{p.country}</p>
+                <h3 className="font-display text-2xl font-semibold tracking-tight mt-6">
+                  {p.name}
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">{p.role}</p>
+                <p className="kicker text-foreground mt-6">{p.country}</p>
+                <div className="mt-auto pt-8">
+                  <span className="kicker text-muted-foreground">
+                    Portrait &amp; full profile in print →
+                  </span>
                 </div>
               </motion.article>
             ))}
           </div>
+
         </div>
       </section>
 

@@ -6,7 +6,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Kicker } from "@/components/site/Kicker";
 import { PageHero } from "@/components/site/PageHero";
-import heroImg from "@/assets/hero-media.jpg";
+
 
 export const Route = createFileRoute("/media")({
   head: () => ({
@@ -41,9 +41,8 @@ function Page() {
         title={<>Writing the record of</>}
         accent="women in mining."
         intro="Research, op-eds and long-form interviews — WIM UK's editorial work shapes the public narrative on diversity, leadership and the future of the sector."
-        image={heroImg}
-        imageAlt="Stack of newspapers and magazines on a desk"
       />
+
 
       <section className="py-20 px-6 border-t border-rule">
         <div className="mx-auto max-w-[1200px]">
