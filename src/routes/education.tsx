@@ -189,6 +189,55 @@ function Page() {
         </div>
       </section>
 
+      {/* INTERNSHIP BLOGS */}
+      <section className="px-6 border-t border-rule">
+        <div className="mx-auto max-w-[1200px] py-24">
+          <div className="grid lg:grid-cols-12 gap-10 mb-12">
+            <div className="lg:col-span-5 space-y-4">
+              <Kicker label="03 — Internship blogs" />
+              <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+                In their own words.
+              </h2>
+            </div>
+            <p className="lg:col-span-6 lg:col-start-7 text-muted-foreground text-lg leading-relaxed">
+              Recent WIM UK summer interns write about the work they did, the
+              companies that hosted them and what they took away.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+            {INTERNSHIP_BLOGS.map((b, i) => (
+              <motion.a
+                key={b.url}
+                href={b.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease: EASE }}
+                whileHover={{ y: -4 }}
+                className="group flex flex-col rounded-2xl border border-rule bg-card p-7 min-h-[320px] hover:border-foreground/40 hover:shadow-xl transition-all"
+              >
+                <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] font-display">
+                  <span className="text-primary">{b.host}</span>
+                  <span className="text-muted-foreground">{b.year}</span>
+                </div>
+                <h3 className="font-display text-xl lg:text-2xl font-semibold leading-[1.2] tracking-tight mt-6">
+                  {b.name}
+                </h3>
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed flex-1">
+                  {b.excerpt}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-[12px] tracking-[0.18em] uppercase font-display text-foreground group-hover:gap-2.5 transition-all">
+                  Read the blog <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* TEEN-TARGETED CTA */}
       <section className="px-6 border-t border-rule bg-foreground text-background">
         <div className="mx-auto max-w-[1200px] py-24 grid lg:grid-cols-12 gap-10 items-center">
