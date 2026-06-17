@@ -50,8 +50,71 @@ function AboutPage() {
       <Mission />
       <Pillars />
       <Founded />
+      <LatestNews />
+      <ImageCredits />
       <Footer />
     </div>
+  );
+}
+
+function LatestNews() {
+  return (
+    <section className="py-20 px-6 border-t border-rule bg-secondary">
+      <div className="mx-auto max-w-[1200px] grid lg:grid-cols-12 gap-10 items-end">
+        <div className="lg:col-span-4 space-y-4">
+          <Kicker label="Latest News" />
+          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+            From the newsroom.
+          </h2>
+        </div>
+        <motion.a
+          href="https://www.womeninmining.org.uk/women-in-mining-uk-announces-strategic-partnership-with-minerals-matter-2/"
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 1.0, delay: 0.2, ease: EASE }}
+          whileHover={{ y: -4 }}
+          className="group lg:col-span-8 rounded-2xl border border-rule bg-card p-8 lg:p-10 flex flex-col gap-4 hover:border-foreground/40 hover:shadow-xl transition-all"
+        >
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] font-display">
+            <span className="text-primary">News · Partnership</span>
+            <span className="text-muted-foreground">25 Mar 2026</span>
+          </div>
+          <h3 className="font-display text-2xl lg:text-3xl font-semibold tracking-tight">
+            Women in Mining UK announces Strategic Partnership with Minerals Matter.
+          </h3>
+          <span className="mt-2 inline-flex items-center gap-1.5 text-[12px] tracking-[0.18em] uppercase font-display text-foreground group-hover:gap-2.5 transition-all">
+            Read more <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </motion.a>
+      </div>
+    </section>
+  );
+}
+
+const IMAGE_CREDITS = [
+  "De Beers",
+  "Implats",
+  "Glencore",
+  "OZ Minerals",
+  "Anglo American",
+  "Kenmare Resources",
+];
+
+function ImageCredits() {
+  return (
+    <section className="py-12 px-6 border-t border-rule">
+      <div className="mx-auto max-w-[1200px] flex flex-wrap items-center gap-x-8 gap-y-3">
+        <span className="kicker text-muted-foreground">Imagery courtesy of</span>
+        {IMAGE_CREDITS.map((name) => (
+          <span key={name} className="font-display text-sm tracking-tight text-foreground/80">
+            {name}
+          </span>
+        ))}
+      </div>
+    </section>
   );
 }
 
