@@ -51,6 +51,7 @@ const GROUPS: Group[] = [
     to: "/news",
     items: [
       { label: "News archive", to: "/news" },
+      { label: "Case Studies", to: "/case-studies", featured: true },
       { label: "Media Hub", to: "/media" },
       { label: "Galleries", to: "/galleries" },
       { label: "Reports", to: "/reports" },
