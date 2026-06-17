@@ -26,6 +26,7 @@ import { Route as EventsRouteImport } from './routes/events'
 import { Route as EducationRouteImport } from './routes/education'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CodeOfConductRouteImport } from './routes/code-of-conduct'
+import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CareerGuidesRouteImport } from './routes/career-guides'
 import { Route as AboutRouteImport } from './routes/about'
@@ -119,6 +120,11 @@ const CodeOfConductRoute = CodeOfConductRouteImport.update({
   path: '/code-of-conduct',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseStudiesRoute = CaseStudiesRouteImport.update({
+  id: '/case-studies',
+  path: '/case-studies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
@@ -160,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/career-guides': typeof CareerGuidesRoute
   '/careers': typeof CareersRoute
+  '/case-studies': typeof CaseStudiesRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
@@ -186,6 +193,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/career-guides': typeof CareerGuidesRoute
   '/careers': typeof CareersRoute
+  '/case-studies': typeof CaseStudiesRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
@@ -213,6 +221,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/career-guides': typeof CareerGuidesRoute
   '/careers': typeof CareersRoute
+  '/case-studies': typeof CaseStudiesRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
@@ -241,6 +250,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/career-guides'
     | '/careers'
+    | '/case-studies'
     | '/code-of-conduct'
     | '/contact'
     | '/education'
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/career-guides'
     | '/careers'
+    | '/case-studies'
     | '/code-of-conduct'
     | '/contact'
     | '/education'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/career-guides'
     | '/careers'
+    | '/case-studies'
     | '/code-of-conduct'
     | '/contact'
     | '/education'
@@ -320,6 +332,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CareerGuidesRoute: typeof CareerGuidesRoute
   CareersRoute: typeof CareersRoute
+  CaseStudiesRoute: typeof CaseStudiesRoute
   CodeOfConductRoute: typeof CodeOfConductRoute
   ContactRoute: typeof ContactRoute
   EducationRoute: typeof EducationRoute
@@ -460,6 +473,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CodeOfConductRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/case-studies': {
+      id: '/case-studies'
+      path: '/case-studies'
+      fullPath: '/case-studies'
+      preLoaderRoute: typeof CaseStudiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/careers': {
       id: '/careers'
       path: '/careers'
@@ -540,6 +560,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CareerGuidesRoute: CareerGuidesRoute,
   CareersRoute: CareersRoute,
+  CaseStudiesRoute: CaseStudiesRoute,
   CodeOfConductRoute: CodeOfConductRoute,
   ContactRoute: ContactRoute,
   EducationRoute: EducationRoute,
