@@ -52,6 +52,14 @@ function EventsPage() {
       intro="Conferences, dinners and networking events across the year. Membership is complimentary; many events are open to non-members."
     >
       <Section>
+        <figure className="overflow-hidden rounded-2xl border border-rule mb-12">
+          <img
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80&auto=format&fit=crop"
+            alt="Audience at an industry conference"
+            loading="lazy"
+            className="w-full h-[280px] lg:h-[380px] object-cover"
+          />
+        </figure>
         <div className="space-y-3 mb-10">
           <Kicker label="Upcoming" />
           <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Coming up.</h2>
