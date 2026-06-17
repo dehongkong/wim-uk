@@ -13,7 +13,8 @@ type Props = {
 
 export function PageHero({ kicker, title, accent, intro }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: true, amount: 0.05 });
+  const show = inView || true;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
