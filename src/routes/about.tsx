@@ -57,14 +57,25 @@ function AboutPage() {
       </Section>
 
       <Section>
-        <figure className="overflow-hidden rounded-2xl border border-rule">
-          <img
-            src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1600&q=80&auto=format&fit=crop"
-            alt="Women collaborating in a professional setting"
-            loading="lazy"
-            className="w-full h-[320px] lg:h-[440px] object-cover"
-          />
-        </figure>
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1400&q=80&auto=format&fit=crop"
+              alt="Women collaborating on a project"
+              loading="lazy"
+              className="w-full h-[320px] lg:h-[460px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-6 space-y-4">
+            <Kicker label="Community" />
+            <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+              A 4,000-strong network, growing every year.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              From graduate geologists to board chairs, our membership spans every level of the industry — connecting people across companies, universities and advisory firms in the resources sector.
+            </p>
+          </div>
+        </div>
       </Section>
 
       <Section>
