@@ -27,10 +27,11 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    label: "Programmes",
+    label: "Education",
     to: "/education",
     items: [
-      { label: "Education overview", to: "/education" },
+      { label: "Education overview", to: "/education", featured: true },
+      { label: "Scholarships & Students", to: "/students", featured: true },
       { label: "#WIMvoice", to: "/wimvoice" },
       { label: "Global Outreach", to: "/global-outreach" },
     ],
@@ -41,7 +42,6 @@ const GROUPS: Group[] = [
     items: [
       { label: "Career Opportunities", to: "/careers", featured: true },
       { label: "Internships", to: "/internships", featured: true },
-      { label: "Scholarships & Students", to: "/students", featured: true },
       { label: "Career Guides", to: "/career-guides" },
     ],
   },
