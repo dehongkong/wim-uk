@@ -70,6 +70,14 @@ function StudentsPage() {
       intro="WIM UK funds postgraduate scholarships, runs paid summer internships with industry partners and supports student chapters across UK universities."
     >
       <Section>
+        <figure className="overflow-hidden rounded-2xl border border-rule mb-12">
+          <img
+            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80&auto=format&fit=crop"
+            alt="University students on campus"
+            loading="lazy"
+            className="w-full h-[280px] lg:h-[380px] object-cover"
+          />
+        </figure>
         <div className="space-y-3 mb-10">
           <Kicker label="Scholarships 2026" />
           <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
