@@ -9,11 +9,9 @@ type Props = {
   title: React.ReactNode;
   accent?: string;
   intro: string;
-  image?: string;
-  imageAlt?: string;
 };
 
-export function PageHero({ kicker, title, accent, intro, image, imageAlt }: Props) {
+export function PageHero({ kicker, title, accent, intro }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
   const { scrollYProgress } = useScroll({
@@ -41,12 +39,7 @@ export function PageHero({ kicker, title, accent, intro, image, imageAlt }: Prop
               className="font-display font-semibold text-[2.6rem] sm:text-[3.6rem] lg:text-[5rem] leading-[0.98] tracking-[-0.035em]"
             >
               {title}
-              {accent && (
-                <>
-                  {" "}
-                  <span className="gradient-text">{accent}</span>
-                </>
-              )}
+              {accent && <> {accent}</>}
             </motion.h1>
           </div>
           <motion.div
@@ -62,22 +55,6 @@ export function PageHero({ kicker, title, accent, intro, image, imageAlt }: Prop
         </div>
 
         <motion.div style={{ width: lineWidth }} className="h-px bg-foreground/30 mt-16" />
-
-        {image && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.3, delay: 0.7, ease: EASE }}
-            className="mt-16 overflow-hidden"
-          >
-            <img
-              src={image}
-              alt={imageAlt ?? ""}
-              className="w-full h-[42vh] lg:h-[58vh] object-cover grayscale"
-            />
-          </motion.div>
-        )}
-
       </div>
     </section>
   );
