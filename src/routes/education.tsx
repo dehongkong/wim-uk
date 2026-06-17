@@ -169,7 +169,12 @@ function Page() {
                 transition={{ duration: 0.9, delay: 0.1 + i * 0.07, ease: EASE }}
                 className="border-b border-rule"
               >
-                <a href="#" className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline py-6 group">
+                <a
+                  href={s.url ?? "#"}
+                  target={s.url ? "_blank" : undefined}
+                  rel={s.url ? "noopener noreferrer" : undefined}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline py-6 group"
+                >
                   <div className="sm:col-span-5 font-display text-xl sm:text-2xl font-semibold tracking-tight group-hover:underline underline-offset-4 decoration-1">
                     {s.name}
                   </div>
