@@ -57,6 +57,17 @@ function AboutPage() {
       </Section>
 
       <Section>
+        <figure className="overflow-hidden rounded-2xl border border-rule">
+          <img
+            src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1600&q=80&auto=format&fit=crop"
+            alt="Women collaborating in a professional setting"
+            loading="lazy"
+            className="w-full h-[320px] lg:h-[440px] object-cover"
+          />
+        </figure>
+      </Section>
+
+      <Section>
         <div className="space-y-3 mb-12">
           <Kicker label="Five Pillars" />
           <h2 className="font-display font-semibold text-3xl lg:text-5xl tracking-tight max-w-3xl">
