@@ -19,6 +19,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as InternshipsRouteImport } from './routes/internships'
 import { Route as GlobalOutreachRouteImport } from './routes/global-outreach'
 import { Route as GalleriesRouteImport } from './routes/galleries'
@@ -84,6 +85,11 @@ const NewsRoute = NewsRouteImport.update({
 const MediaRoute = MediaRouteImport.update({
   id: '/media',
   path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InternshipsRoute = InternshipsRouteImport.update({
@@ -180,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
   '/internships': typeof InternshipsRoute
+  '/join': typeof JoinRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
@@ -208,6 +215,7 @@ export interface FileRoutesByTo {
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
   '/internships': typeof InternshipsRoute
+  '/join': typeof JoinRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
   '/internships': typeof InternshipsRoute
+  '/join': typeof JoinRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
     | '/galleries'
     | '/global-outreach'
     | '/internships'
+    | '/join'
     | '/media'
     | '/news'
     | '/partners'
@@ -294,6 +304,7 @@ export interface FileRouteTypes {
     | '/galleries'
     | '/global-outreach'
     | '/internships'
+    | '/join'
     | '/media'
     | '/news'
     | '/partners'
@@ -321,6 +332,7 @@ export interface FileRouteTypes {
     | '/galleries'
     | '/global-outreach'
     | '/internships'
+    | '/join'
     | '/media'
     | '/news'
     | '/partners'
@@ -350,6 +362,7 @@ export interface RootRouteChildren {
   GalleriesRoute: typeof GalleriesRoute
   GlobalOutreachRoute: typeof GlobalOutreachRoute
   InternshipsRoute: typeof InternshipsRoute
+  JoinRoute: typeof JoinRoute
   MediaRoute: typeof MediaRoute
   NewsRoute: typeof NewsRouteWithChildren
   PartnersRoute: typeof PartnersRoute
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/media'
       fullPath: '/media'
       preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/internships': {
@@ -587,6 +607,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleriesRoute: GalleriesRoute,
   GlobalOutreachRoute: GlobalOutreachRoute,
   InternshipsRoute: InternshipsRoute,
+  JoinRoute: JoinRoute,
   MediaRoute: MediaRoute,
   NewsRoute: NewsRouteWithChildren,
   PartnersRoute: PartnersRoute,

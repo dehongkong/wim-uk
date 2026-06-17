@@ -173,7 +173,7 @@ export function Nav() {
             );
           })}
         </nav>
-        <Link to="/contact" className="btn-pill text-[11px] shrink-0 hidden sm:inline-flex">
+        <Link to="/join" className="btn-pill text-[11px] shrink-0 hidden sm:inline-flex">
           Join Us
         </Link>
       </div>
