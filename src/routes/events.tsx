@@ -62,10 +62,10 @@ function EventsPage() {
           </div>
           <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule order-first lg:order-last">
             <img
-              src="https://images.unsplash.com/photo-1521119989659-a83eee488004?w=1400&q=80&auto=format&fit=crop"
-              alt="Woman speaker on a conference stage"
+              src="https://images.pexels.com/photos/8487763/pexels-photo-8487763.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Woman in hi-vis on a worksite holding two hard hats above her head"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[380px] object-cover"
+              className="w-full h-[280px] lg:h-[380px] object-cover object-top"
             />
           </figure>
         </div>

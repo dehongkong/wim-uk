@@ -60,10 +60,10 @@ function AboutPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1400&q=80&auto=format&fit=crop"
-              alt="Women collaborating on a project"
+              src="https://images.pexels.com/photos/8770088/pexels-photo-8770088.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Three women reviewing engineering blueprints together on site"
               loading="lazy"
-              className="w-full h-[320px] lg:h-[460px] object-cover"
+              className="w-full h-[320px] lg:h-[460px] object-cover object-top"
             />
           </figure>
           <div className="lg:col-span-6 space-y-4">

@@ -41,10 +41,10 @@ function NewsPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.unsplash.com/photo-1573497161161-c3e73707e25c?w=1200&q=80&auto=format&fit=crop"
-              alt="Woman professional speaking with a colleague"
+              src="https://images.pexels.com/photos/209719/pexels-photo-209719.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Woman engineer in yellow hard hat and hi-vis talking on the phone"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[360px] object-cover"
+              className="w-full h-[280px] lg:h-[360px] object-cover object-top"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">

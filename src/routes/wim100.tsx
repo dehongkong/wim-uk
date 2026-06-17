@@ -43,8 +43,8 @@ function Wim100Page() {
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80&auto=format&fit=crop"
-              alt="Portrait of a woman in industry"
+              src="https://images.pexels.com/photos/8487365/pexels-photo-8487365.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Three women in hi-vis vests and hard hats holding tools on a worksite"
               loading="lazy"
               className="w-full h-[360px] lg:h-[520px] object-cover object-top"
             />

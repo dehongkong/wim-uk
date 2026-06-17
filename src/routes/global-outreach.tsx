@@ -65,10 +65,10 @@ function GlobalPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1200&q=80&auto=format&fit=crop"
-              alt="Woman leader in the global mining network"
+              src="https://images.pexels.com/photos/37039484/pexels-photo-37039484.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Woman quarry worker breaking and sorting stone outdoors"
               loading="lazy"
-              className="w-full h-[300px] lg:h-[420px] object-cover"
+              className="w-full h-[300px] lg:h-[420px] object-cover object-top"
             />
           </figure>
           <div className="lg:col-span-7 space-y-4">
