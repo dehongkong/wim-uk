@@ -175,8 +175,8 @@ function Hero() {
               transition={{ duration: 1.0, ease: EASE }}
               className="font-display font-semibold text-[2.6rem] sm:text-[3.6rem] lg:text-[5rem] leading-[0.98] tracking-[-0.035em]"
             >
-              Foster an inclusive community{" "}
-              <span className="gradient-text">that amplifies women's voices.</span>
+              Women in Mining UK —{" "}
+              <span className="gradient-text">Advocating for women in mining and metals.</span>
             </motion.h1>
           </div>
           <motion.div
