@@ -100,7 +100,7 @@ function Page() {
                   transition={{ duration: 1.0, delay: 0.1 + i * 0.06, ease: EASE }}
                   className="aspect-[5/3] border-r border-b border-rule flex flex-col items-center justify-center px-6 bg-card"
                 >
-                  <BrandLogo name={b.name} size={44} />
+                  <BrandLogo name={b.name} domain={b.domain} size={56} />
                 </motion.div>
               ))}
             </div>
