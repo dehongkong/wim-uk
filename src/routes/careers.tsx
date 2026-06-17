@@ -63,8 +63,10 @@ const SCHOLARSHIPS = [
 const STATS = [
   { v: "26%", l: "of Anglo American's total workforce are women", src: "Anglo American · Sustainability Report" },
   { v: "34%", l: "of management positions at Anglo American held by women", src: "Anglo American · Sustainability Report" },
-  { v: "12–24%", l: "women across Teck Resources' workforce — an upward trend (2011–2025)", src: "Teck Resources · ESG disclosures" },
+  { v: "12–24%", l: "women across Teck Resources' workforce — upward trend (2011–2025)", src: "Teck Resources · ESG disclosures" },
   { v: "33%", l: "women on the executive committee at Glencore's Cerrejón mine, Colombia", src: "Glencore · Cerrejón" },
+  { v: "90%", l: "of women in mining report no sexual harassment — vs 45% in finance", src: "EY · Women in Mining report" },
+  { v: "6", l: "Glencore women recognised in the WIM100 Global Inspirational Women edition", src: "WIM100 · Glencore" },
 ];
 
 const JOBS: { role: string; company: string; domain: string; place: string }[] = [
