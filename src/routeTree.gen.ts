@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WimvoiceRouteImport } from './routes/wimvoice'
+import { Route as Wim100RouteImport } from './routes/wim100'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as StudentsRouteImport } from './routes/students'
@@ -38,6 +39,11 @@ import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 const WimvoiceRoute = WimvoiceRouteImport.update({
   id: '/wimvoice',
   path: '/wimvoice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Wim100Route = Wim100RouteImport.update({
+  id: '/wim100',
+  path: '/wim100',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -141,19 +147,19 @@ const IndexRoute = IndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const Wim100IndexRoute = Wim100IndexRouteImport.update({
-  id: '/wim100/',
-  path: '/wim100/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => Wim100Route,
 } as any)
 const Wim100TimelineRoute = Wim100TimelineRouteImport.update({
-  id: '/wim100/timeline',
-  path: '/wim100/timeline',
-  getParentRoute: () => rootRouteImport,
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => Wim100Route,
 } as any)
 const Wim100FaqsRoute = Wim100FaqsRouteImport.update({
-  id: '/wim100/faqs',
-  path: '/wim100/faqs',
-  getParentRoute: () => rootRouteImport,
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => Wim100Route,
 } as any)
 const NewsSlugRoute = NewsSlugRouteImport.update({
   id: '/$slug',
@@ -182,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/students': typeof StudentsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
+  '/wim100': typeof Wim100RouteWithChildren
   '/wimvoice': typeof WimvoiceRoute
   '/news/$slug': typeof NewsSlugRoute
   '/wim100/faqs': typeof Wim100FaqsRoute
@@ -237,6 +244,7 @@ export interface FileRoutesById {
   '/students': typeof StudentsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
+  '/wim100': typeof Wim100RouteWithChildren
   '/wimvoice': typeof WimvoiceRoute
   '/news/$slug': typeof NewsSlugRoute
   '/wim100/faqs': typeof Wim100FaqsRoute
@@ -266,6 +274,7 @@ export interface FileRouteTypes {
     | '/students'
     | '/team'
     | '/terms'
+    | '/wim100'
     | '/wimvoice'
     | '/news/$slug'
     | '/wim100/faqs'
@@ -320,6 +329,7 @@ export interface FileRouteTypes {
     | '/students'
     | '/team'
     | '/terms'
+    | '/wim100'
     | '/wimvoice'
     | '/news/$slug'
     | '/wim100/faqs'
@@ -348,10 +358,8 @@ export interface RootRouteChildren {
   StudentsRoute: typeof StudentsRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
+  Wim100Route: typeof Wim100RouteWithChildren
   WimvoiceRoute: typeof WimvoiceRoute
-  Wim100FaqsRoute: typeof Wim100FaqsRoute
-  Wim100TimelineRoute: typeof Wim100TimelineRoute
-  Wim100IndexRoute: typeof Wim100IndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -361,6 +369,13 @@ declare module '@tanstack/react-router' {
       path: '/wimvoice'
       fullPath: '/wimvoice'
       preLoaderRoute: typeof WimvoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wim100': {
+      id: '/wim100'
+      path: '/wim100'
+      fullPath: '/wim100'
+      preLoaderRoute: typeof Wim100RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -505,24 +520,24 @@ declare module '@tanstack/react-router' {
     }
     '/wim100/': {
       id: '/wim100/'
-      path: '/wim100'
+      path: '/'
       fullPath: '/wim100/'
       preLoaderRoute: typeof Wim100IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof Wim100Route
     }
     '/wim100/timeline': {
       id: '/wim100/timeline'
-      path: '/wim100/timeline'
+      path: '/timeline'
       fullPath: '/wim100/timeline'
       preLoaderRoute: typeof Wim100TimelineRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof Wim100Route
     }
     '/wim100/faqs': {
       id: '/wim100/faqs'
-      path: '/wim100/faqs'
+      path: '/faqs'
       fullPath: '/wim100/faqs'
       preLoaderRoute: typeof Wim100FaqsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof Wim100Route
     }
     '/news/$slug': {
       id: '/news/$slug'
@@ -543,6 +558,21 @@ const NewsRouteChildren: NewsRouteChildren = {
 }
 
 const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
+
+interface Wim100RouteChildren {
+  Wim100FaqsRoute: typeof Wim100FaqsRoute
+  Wim100TimelineRoute: typeof Wim100TimelineRoute
+  Wim100IndexRoute: typeof Wim100IndexRoute
+}
+
+const Wim100RouteChildren: Wim100RouteChildren = {
+  Wim100FaqsRoute: Wim100FaqsRoute,
+  Wim100TimelineRoute: Wim100TimelineRoute,
+  Wim100IndexRoute: Wim100IndexRoute,
+}
+
+const Wim100RouteWithChildren =
+  Wim100Route._addFileChildren(Wim100RouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -565,10 +595,8 @@ const rootRouteChildren: RootRouteChildren = {
   StudentsRoute: StudentsRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
+  Wim100Route: Wim100RouteWithChildren,
   WimvoiceRoute: WimvoiceRoute,
-  Wim100FaqsRoute: Wim100FaqsRoute,
-  Wim100TimelineRoute: Wim100TimelineRoute,
-  Wim100IndexRoute: Wim100IndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
