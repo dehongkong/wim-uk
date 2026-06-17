@@ -36,6 +36,25 @@ function EducationPage() {
       intro="WIM UK runs scholarships, paid internships, career guides and university chapters to bring more women into the mining and metals industry."
     >
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman student outdoors with notebook"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="Made for the next generation" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              Funded places. Paid placements. Real mentors.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Scholarships, internships, student chapters and career guides — built end-to-end for women entering mining and metals.
+            </p>
+          </div>
+        </div>
         <div className="grid md:grid-cols-2 gap-6">
           {FEATURED.map((h) => (
             <Link key={h.to} to={h.to} className="group border-2 border-primary/30 rounded-2xl p-8 bg-card hover:border-primary transition-all block">
