@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
+import { Kicker } from "@/components/site/Kicker";
 import { Mail } from "lucide-react";
 
 export const Route = createFileRoute("/media")({
