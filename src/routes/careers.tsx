@@ -61,10 +61,10 @@ const SCHOLARSHIPS = [
 ];
 
 const STATS = [
-  { v: "4×", l: "global lithium demand by 2040" },
-  { v: "2×", l: "copper demand by 2035" },
-  { v: "70%", l: "of cobalt used in clean-energy tech" },
-  { v: "3 bn t", l: "of minerals needed for net-zero" },
+  { v: "26%", l: "of Anglo American's total workforce are women", src: "Anglo American · Sustainability Report" },
+  { v: "34%", l: "of management positions at Anglo American held by women", src: "Anglo American · Sustainability Report" },
+  { v: "12–24%", l: "women across Teck Resources' workforce — an upward trend (2011–2025)", src: "Teck Resources · ESG disclosures" },
+  { v: "33%", l: "women on the executive committee at Glencore's Cerrejón mine, Colombia", src: "Glencore · Cerrejón" },
 ];
 
 const JOBS: { role: string; company: string; domain: string; place: string }[] = [
