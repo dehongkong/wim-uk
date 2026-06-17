@@ -1,61 +1,40 @@
 ## Goal
-Slow down the motion entrances so they feel more deliberate, and build out the remaining nav sections so the whole site (not just About) is redesigned in the Circe-inspired editorial style.
 
-## 1. Slower fade-ins (global motion pass)
+Make the site feel hand-crafted and editorial, not "vibecoded". Remove decorative gradients and add the missing career-emphasis content from your note.
 
-Adjust the existing motion in `src/routes/index.tsx`:
-- Bump base `duration` from 0.8–0.9s → **1.1–1.3s**.
-- Bump entrance `delay` baseline by **+0.15s** (hero kicker 0.2s, headline 0.35s, side paragraph 0.6s, hero image 0.7s).
-- Bento tile stagger: `delay: 0.15 + i * 0.12` (was `i * 0.08`).
-- Keep `ease: [0.16, 1, 0.3, 1]`.
+## 1. Kill all gradients (site-wide)
 
-Apply the same timing scale to every new page below so the site feels consistent.
+- `src/styles.css`: replace `.gradient-text` with a plain solid color rule (uses `currentColor` / `--foreground`) so existing markup keeps working but renders flat. Remove any leftover gradient utility tokens.
+- `src/routes/wim100.tsx`: replace `bg-gradient-to-br from-primary/10 to-foreground/5` portrait placeholder with a flat `bg-muted` block + thin border.
+- Audit every route and shared component for `bg-gradient`, `from-`, `to-`, decorative blurs and oversized accent blobs — remove them. Headlines stay one weight, one color.
 
-## 2. New routes (one file per section)
+## 2. Minimalist pass
 
-Add these route files under `src/routes/`, each with its own `head()` metadata (title + description + og:title + og:description), reusing the shared `TopBar`, `Nav`, `Footer`, `Kicker` patterns from the About page. To avoid duplication I'll extract those into `src/components/site/`:
+- Reduce visual noise: drop oversized rounded "pill" CTA backgrounds in favor of underlined link-style CTAs with a thin hairline; keep one solid dark button only where a primary action is essential (hero CTA, form submit).
+- Tighten the palette to: paper background, near-black foreground, one muted gray, one single accent used sparingly (no fills, only thin rules and small marks).
+- Remove background tints on bento tiles — use 1px hairline dividers instead of cards-with-fill.
+- Reduce icon usage; let typography and whitespace do the work.
+- Keep existing Urbanist/Epilogue type and the slower fade-in timing already in place.
 
-- `src/components/site/TopBar.tsx`
-- `src/components/site/Nav.tsx` (active-link state via `useRouterState`)
-- `src/components/site/Footer.tsx`
-- `src/components/site/Kicker.tsx`
-- `src/components/site/PageHero.tsx` (asymmetric 8/4 hero + animated divider, takes `kicker`, `title`, `accent`, `intro`)
+## 3. Careers page rebuild (per your note)
 
-New route files:
+Restructure `src/routes/careers.tsx` to actually emphasize what you wrote down:
 
-| Route | File | Content blocks |
-|---|---|---|
-| `/partners` | `partners.tsx` | PageHero + tiered partner logo bento ("Principal", "Strategic", "Supporting") + "Become a partner" CTA card |
-| `/wim100` | `wim100.tsx` | PageHero + intro on the 100 Global Inspirational Women publication + bento grid of 6 sample profiles (portrait + name + role + country) + download/past-editions CTA |
-| `/global-outreach` | `global-outreach.tsx` | PageHero + world-regions bento (Africa, Americas, Asia-Pacific, Europe) + sister-chapter list |
-| `/events` | `events.tsx` | PageHero + featured upcoming event card + alternating zig-zag list of upcoming events (date chip, title, location, CTA) + past events strip |
-| `/education` | `education.tsx` | PageHero + 3 programme cards (Schools, Universities, Bursaries) + scholarship CTA |
-| `/careers` | `careers.tsx` | PageHero + "Why mining" bento + featured jobs list (mock) + employer CTA |
-| `/media` | `media.tsx` | PageHero + featured article (large) + magazine-style article grid + press contact card |
+1. **Hero** — short statement: "A career in mining is a career shaping the future."
+2. **Career opportunities** — clean editorial grid of role families (Geology, Engineering, Sustainability, Operations, Commercial, Tech & Data) with one-line descriptions; each links to a featured open role.
+3. **Real-life stories / "A day in the life"** — 3 long-form member profile cards (portrait + name + role + pull-quote + "Read her day" link). Static placeholder copy for now; structured so real interviews drop in later.
+4. **Flexible career paths** — a simple non-linear path diagram (ASCII-style hairline graphic): site → corporate → consultancy → founder, showing lateral moves. Plain SVG, no gradient.
+5. **Impact & purpose — environmental + future potential** — two-column statement: left = "The materials of the energy transition come from mining." right = stats (lithium, copper, cobalt demand by 2040) in large numerals, no chart chrome.
+6. **Featured jobs** — keep the existing job list but strip card backgrounds; render as a typographic list with hairline separators and a single "View role" link per row.
+7. **Footer CTA** — single text link "Join the WIM UK careers network →".
 
-All pages end with the shared `Footer` and the existing pill CTA style.
+## 4. Light cleanup on other pages
 
-## 3. Refactor `index.tsx`
-- Replace inline `TopBar`, `Nav`, `Footer`, `Kicker` with imports from `@/components/site/*`.
-- Keep all current About content; just rewire imports and bump the motion timing.
-
-## 4. Nav active state
-`Nav` reads `useRouterState({ select: s => s.location.pathname })` and maps each nav label to a route. Active link gets `text-primary`.
-
-| Label | Route |
-|---|---|
-| About WIM UK | `/` |
-| Partners | `/partners` |
-| WIM100 | `/wim100` |
-| Global Outreach | `/global-outreach` |
-| Events | `/events` |
-| Education | `/education` |
-| Careers | `/careers` |
-| Media | `/media` |
-
-## 5. Per-page imagery
-Generate one editorial hero/feature image per new page (7 images, ~1400×900, grayscale-friendly photography of mining sites, conferences, classrooms, etc.) under `src/assets/`. Partner/WIM100 logos and portraits use neutral SVG placeholders to keep the build fast — content can be swapped later.
+- Replace every `<span className="gradient-text">…</span>` usage in `index.tsx`, `partners.tsx`, `wim100.tsx`, `global-outreach.tsx`, `events.tsx`, `education.tsx`, `media.tsx`, `components/site/Footer.tsx`, `components/site/PageHero.tsx` so the markup renders flat (handled centrally by the CSS change in step 1, no per-file text edits needed).
+- Remove decorative background blobs / large accent shapes from `PageHero` and any section that has them; keep the animated hairline divider.
 
 ## Out of scope
-- No backend, auth, or CMS — content is static placeholder copy in the style of the original WIM UK site.
-- No new design tokens; existing palette + Urbanist/Epilogue typography stays as-is.
+
+- No new backend, CMS, or real job/profile data — placeholders only.
+- No font or route changes.
+- No changes to fade-in timing (already adjusted previously).
