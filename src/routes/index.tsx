@@ -61,6 +61,7 @@ function HomePage() {
       <TopBar />
       <Nav />
       <Hero />
+      <StudentOpportunities />
       <Callouts />
       <Wim100Status />
       <Internships />
@@ -68,6 +69,58 @@ function HomePage() {
       <PillarsTeaser />
       <Footer />
     </div>
+  );
+}
+
+function StudentOpportunities() {
+  const items = [
+    {
+      to: "/internships" as const,
+      kicker: "Summer 2026 · Paid",
+      title: "Internships",
+      body: "Five 6–8 week paid placements with Britannia Refined Metals, Mkango Resources, International Tin Association, The Copper Mark and World Gold Council.",
+      cta: "See 2026 roles",
+    },
+    {
+      to: "/students" as const,
+      kicker: "Apply now",
+      title: "Scholarships & Students",
+      body: "Funded postgraduate study at St Andrews, Imperial College and Camborne School of Mines, plus chapters at eight UK universities.",
+      cta: "Open scholarships",
+    },
+  ];
+  return (
+    <section className="py-16 px-6 border-t border-rule">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="mb-8 flex items-end justify-between gap-6 flex-wrap">
+          <div>
+            <Kicker label="For students & graduates" />
+            <h2 className="mt-3 font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+              Get into mining.
+            </h2>
+          </div>
+          <Link to="/education" className="text-sm text-primary hover:underline inline-flex items-center gap-1.5">
+            All programmes <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {items.map((i) => (
+            <Link
+              key={i.to}
+              to={i.to}
+              className="group relative rounded-2xl border-2 border-primary/30 bg-card p-8 lg:p-10 hover:border-primary transition-all block overflow-hidden"
+            >
+              <p className="text-xs text-primary font-display uppercase tracking-wider">{i.kicker}</p>
+              <h3 className="mt-3 font-display font-semibold text-2xl lg:text-3xl tracking-tight">{i.title}</h3>
+              <p className="mt-4 text-muted-foreground leading-relaxed">{i.body}</p>
+              <p className="mt-6 text-sm text-primary inline-flex items-center gap-1.5 font-display tracking-wide">
+                {i.cta} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
