@@ -69,10 +69,6 @@ function EventsPage() {
             />
           </figure>
         </div>
-        <div className="space-y-3 mb-10">
-          <Kicker label="Upcoming" />
-          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Coming up.</h2>
-        </div>
         <ul className="space-y-4">
           {UPCOMING.map((e) => (
             <li key={e.title} className="border border-rule rounded-2xl p-6 bg-card grid lg:grid-cols-12 gap-6">
