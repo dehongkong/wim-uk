@@ -134,7 +134,7 @@ function FooterCol({ title, links }: { title: string; links: FooterLink[] }) {
       <ul className="space-y-2 font-display text-[14px]">
         {links.map((l) => (
           <li key={l.to}>
-            <Link to={l.to} className="hover:text-primary">
+            <Link to={l.to as never} className="hover:text-primary">
               {l.label}
             </Link>
           </li>
