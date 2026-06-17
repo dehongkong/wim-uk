@@ -82,8 +82,8 @@ function StudentsPage() {
           </div>
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule order-first lg:order-last">
             <img
-              src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80&auto=format&fit=crop"
-              alt="University students on campus"
+              src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman student in the field"
               loading="lazy"
               className="w-full h-[280px] lg:h-[360px] object-cover"
             />

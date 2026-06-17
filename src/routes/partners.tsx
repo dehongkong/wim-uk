@@ -118,6 +118,28 @@ function Page() {
         intro="Our partners fund the scholarships, research, events and internships that turn advocacy into change."
       />
 
+      <section className="py-16 px-6 border-t border-rule">
+        <div className="mx-auto max-w-[1200px] grid lg:grid-cols-12 gap-10 items-center">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1200&q=80&auto=format&fit=crop"
+              alt="Women shaking hands at a partnership meeting"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="Together" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              Powered by partnership.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Foundation, Industry, Pro-Bono, Strategic, WIM100, Internship, Media and Conference partners — the companies that make the WIM UK mission possible.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {TIERS.map((tier, ti) => (
         <section key={tier.name} className="py-16 lg:py-20 px-6 border-t border-rule">
           <div className="mx-auto max-w-[1200px]">

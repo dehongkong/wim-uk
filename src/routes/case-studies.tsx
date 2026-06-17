@@ -77,6 +77,25 @@ function CaseStudiesPage() {
       intro="Verified research, parliamentary inquiries and industry disclosures. Every entry links to the original publisher — nothing here is paraphrased without a citation."
     >
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1573497019418-b400bb3ab074?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman executive in a corporate setting"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="The evidence" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              Why representation matters — sourced.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Inquiries, peer-reviewed research and industry disclosures. Each entry links back to the original publisher.
+            </p>
+          </div>
+        </div>
         <div className="space-y-3 mb-10">
           <Kicker label="All studies" />
           <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Research, reviews and inquiries.</h2>

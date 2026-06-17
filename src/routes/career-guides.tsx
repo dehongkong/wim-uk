@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
+import { Kicker } from "@/components/site/Kicker";
 
 export const Route = createFileRoute("/career-guides")({
   head: () => ({
@@ -43,6 +44,25 @@ function GuidesPage() {
       intro="Four short guides covering the basics for students and recent graduates moving into mining and metals careers."
     >
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman professional reviewing notes at her desk"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="Practical" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              Built by women who got in.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Four short guides written from inside the sector — CV, networking, interviews and presentations. Skim them, then go.
+            </p>
+          </div>
+        </div>
         <div className="space-y-12">
           {GUIDES.map((g, i) => (
             <article key={g.title} className="grid lg:grid-cols-12 gap-8 border-t border-rule pt-10">

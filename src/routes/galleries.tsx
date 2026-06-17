@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
+import { Kicker } from "@/components/site/Kicker";
 
 export const Route = createFileRoute("/galleries")({
   head: () => ({
@@ -35,6 +36,25 @@ function GalleriesPage() {
       intro="Imagery from past WIM UK events and partnerships."
     >
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1573497284787-e5b00ba84a64?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman in the WIM UK community at an industry gathering"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="In pictures" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              Faces of the WIM UK community.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Drinks receptions, panels, awards nights and conferences — captured by partner photographers across the year.
+            </p>
+          </div>
+        </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {ALBUMS.map((a) => (
             <a key={a.title} href={a.url} target="_blank" rel="noopener noreferrer" className="group border border-rule rounded-2xl overflow-hidden bg-card hover:border-foreground/40 transition-colors">

@@ -39,8 +39,8 @@ function WimVoicePage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1400&q=80&auto=format&fit=crop"
-              alt="Speaker on a conference stage"
+              src="https://images.unsplash.com/photo-1573165706511-3ffde6f775fc?w=1400&q=80&auto=format&fit=crop"
+              alt="Woman speaker at a microphone"
               loading="lazy"
               className="w-full h-[300px] lg:h-[380px] object-cover"
             />

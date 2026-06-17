@@ -58,6 +58,25 @@ function TeamPage() {
       intro="WIM UK is run entirely by volunteers. Our Board of Directors and Executive Committee work alongside specialist committees drawn from across the industry."
     >
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman leader in a professional meeting"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="The volunteers" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              Built by the network it serves.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Every committee, scholarship and event is shaped by women who give their time on top of full industry careers.
+            </p>
+          </div>
+        </div>
         <blockquote className="max-w-3xl text-2xl lg:text-3xl font-display italic leading-snug">
           "Our success has and will always be predicated on the dedicated volunteers who
           give their time, expertise and passion to WIM UK."

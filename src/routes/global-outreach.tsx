@@ -65,8 +65,8 @@ function GlobalPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=1200&q=80&auto=format&fit=crop"
-              alt="World map showing global connections"
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman leader in the global mining network"
               loading="lazy"
               className="w-full h-[300px] lg:h-[420px] object-cover"
             />

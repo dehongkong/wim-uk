@@ -41,6 +41,25 @@ function ReportsPage() {
       intro="Past editions of WIM100, plus WIM UK research and mentoring resources."
     >
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman analyst reviewing research documents"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="Library" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              Decades of research, in one place.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Every WIM100 edition plus WIM UK's research and mentoring resources — free to download.
+            </p>
+          </div>
+        </div>
         <div className="space-y-3 mb-8">
           <Kicker label="WIM100 archive" />
           <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">100 Global Inspirational Women in Mining.</h2>

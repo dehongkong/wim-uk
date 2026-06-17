@@ -36,8 +36,8 @@ function InternshipsPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=crop"
-              alt="Engineer on site wearing a hardhat"
+              src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman early-career professional"
               loading="lazy"
               className="w-full h-[300px] lg:h-[400px] object-cover"
             />

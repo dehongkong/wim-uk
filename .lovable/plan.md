@@ -1,39 +1,55 @@
-# Slim down the top nav and resurface Internships + Scholarships
+## Goals
 
-## Problem
-The header currently lists 11 flat links (About, Team, WIM100, Partners, Events, Education, Global Outreach, News, Media, Careers, Contact) — it overflows on tablet and feels noisy. Careers and Media are real pages with content, but they shouldn't each occupy a top-level slot. Internships and Scholarships are buried two clicks deep under Education/Students.
+1. Every site photo features women (mining/industry/professional contexts).
+2. Homepage image stops feeling like a random banner — integrated into a meaningful section instead.
+3. ~75% of user-facing pages carry at least one photo.
+4. No image URL repeats anywhere on the site.
 
-## New top nav (6 items + Join Us button)
-Group related pages into hover/tap dropdown menus. Each top-level label is also a clickable link to its landing page.
+## Page coverage audit
 
-1. **About** ▾ — About, Team, Code of Conduct, Contact
-2. **WIM100** ▾ — WIM100 overview, FAQs, Timeline, Partners
-3. **Programmes** ▾ — Education (overview), **Internships**, **Scholarships & Students**, Career Guides, #WIMvoice, Careers in Mining, Global Outreach
-4. **Events**  (single link)
-5. **News & Media** ▾ — News archive, Media Hub, Galleries, Reports
-6. **Join Us** (pill button → Contact)
+User-facing content pages (excluding legal/utility: privacy, terms, code-of-conduct, contact, news.$slug template): ~22 pages.
+Target: 75% → ~17 pages with a photo.
 
-Result: 5 menu labels + 1 CTA instead of 11 flat links. Every existing page stays reachable; nothing is deleted.
+Currently with photos (8): index, about, events, students, internships, global-outreach, wim100, wimvoice.
+Need to add photos to ~9 more pages.
 
-## Make Internships & Scholarships more visible
-- **Top nav**: both appear inside the "Programmes" dropdown with a "Featured" badge/highlight at the top of the panel.
-- **Homepage (`/`)**: promote the existing internship/scholarship callouts into a dedicated "Get involved as a student" band directly under the hero — two large side-by-side cards with imagery, deadline text and "Apply" CTAs, above the WIM100/Summer Drinks features.
-- **Education page (`/education`)**: move the Internships and Scholarships cards to the top of the page (before Career Guides and #WIMvoice) and give them a coloured accent border so they read as primary.
-- **Footer**: add an "Internships" and "Scholarships" link to the first footer column so they're one click from any page.
+## Changes
 
-## Restore previous Careers and Media content
-The current `/careers` and `/media` routes already exist with the full previous content (career routes-in, employer list, media hub sections). Nothing to rewrite — confirm both pages render unchanged and link to them from:
-- "Programmes" dropdown → Careers in Mining
-- "News & Media" dropdown → Media Hub
-- Footer columns (already present)
+### 1. Audit & swap existing photos for women-focused ones
+Review each current image and replace any that aren't clearly women-led with a unique Unsplash photo of women in mining / lab / fieldwork / boardroom / classroom contexts. Keep `about` (women collaborating) and `wim100` (woman portrait) as-is — they already qualify.
 
-## Files to change
-- `src/components/site/Nav.tsx` — replace flat list with grouped dropdown menu (desktop hover + mobile accordion). Use a small headless implementation; no new deps.
-- `src/routes/index.tsx` — add the student-opportunities band under the hero.
-- `src/routes/education.tsx` — reorder cards so Internships + Scholarships come first with visual emphasis.
-- `src/components/site/Footer.tsx` — add Internships + Scholarships shortcuts to the Education column.
+Replace where the subject isn't clearly a woman:
+- `events.tsx` — woman speaking on stage at a conference
+- `students.tsx` — female student in lab/field gear
+- `internships.tsx` — young woman professional in workplace
+- `global-outreach.tsx` — woman engineer on-site (hard hat)
+- `wimvoice.tsx` — woman speaking at a podium/keynote
 
-## Out of scope
-- No content rewrites on `/careers` or `/media` (they already hold the previous material).
-- No route renames or deletions — all 26 routes remain.
-- No new design system tokens; reuse existing `btn-pill`, `text-primary`, `border-rule`.
+### 2. Homepage redesign (remove isolated banner)
+Drop the standalone hero image. Instead, integrate a portrait-style photo of a woman engineer/geologist into the **"Five pillars / What we do"** section as a side-by-side layout (image left, text right), so it reads as editorial content rather than decoration. Uses a distinct image not used elsewhere.
+
+### 3. Add photos to additional pages (one unique image each)
+Each placed as a side-by-side `grid lg:grid-cols-12` block matching existing pattern (`overflow-hidden rounded-2xl border border-rule`):
+
+- `team.tsx` — women in a team meeting
+- `partners.tsx` — woman shaking hands / partnership moment
+- `education.tsx` — woman lecturer / student in classroom
+- `careers.tsx` — woman professional in mining workwear
+- `career-guides.tsx` — woman reading/working at desk
+- `case-studies.tsx` — woman leader portrait
+- `media.tsx` — woman being interviewed / on camera
+- `news.tsx` — woman journalist / newsroom
+- `reports.tsx` — woman analyst reviewing documents
+- `galleries.tsx` — already photo-heavy by nature; verify and add a hero woman photo if missing
+
+After this: 17–18 of ~22 pages have photos (~77%).
+
+### 4. No-duplicates guarantee
+Maintain a single source-of-truth list of Unsplash photo IDs used. Each ID appears in exactly one route file. I'll verify with `rg "images.unsplash" src/routes/` after edits — every match must be unique.
+
+## Technical notes
+
+- All images: Unsplash, `?w=1200&q=80&auto=format&fit=crop`, `loading="lazy"` (except homepage which stays `eager`).
+- Alt text describes the woman/subject for accessibility.
+- New side-by-side blocks follow the existing pattern already used in `about`, `events`, `wim100`, etc., so styling stays consistent.
+- No layout/business-logic changes — purely presentational additions.

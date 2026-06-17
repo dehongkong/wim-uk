@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
+import { Kicker } from "@/components/site/Kicker";
 import { Mail } from "lucide-react";
 
 export const Route = createFileRoute("/media")({
@@ -33,6 +34,25 @@ function MediaPage() {
     >
       {/* Hub tiles */}
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman being interviewed on camera"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="For press &amp; partners" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              Everything in one place.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              News, case studies, research, event photography and contacts for the WIM UK communications team.
+            </p>
+          </div>
+        </div>
         <div className="grid md:grid-cols-2 gap-6">
           {TILES.map((t) => (
             <Link key={t.to} to={t.to} className="border border-rule rounded-2xl p-8 bg-card hover:border-foreground/40 transition-all block">
