@@ -1,83 +1,39 @@
-# Plan — Mirror full womeninmining.org.uk into the app
+# Slim down the top nav and resurface Internships + Scholarships
 
-Goal: every distinct page on the source site is reproduced verbatim in our app, added to nav/footer where appropriate, and **every internal link points at a real route** (no dead "See the team" / "View partners" buttons).
+## Problem
+The header currently lists 11 flat links (About, Team, WIM100, Partners, Events, Education, Global Outreach, News, Media, Careers, Contact) — it overflows on tablet and feels noisy. Careers and Media are real pages with content, but they shouldn't each occupy a top-level slot. Internships and Scholarships are buried two clicks deep under Education/Students.
 
-## 1. New routes to add (file → URL)
+## New top nav (6 items + Join Us button)
+Group related pages into hover/tap dropdown menus. Each top-level label is also a clickable link to its landing page.
 
-```text
-src/routes/about.tsx                  -> /about            (mission + four pillars verbatim)
-src/routes/team.tsx                   -> /team             (Board + Exec Committee + volunteer committees)
-src/routes/contact.tsx                -> /contact          (full contacts table + address)
-src/routes/students.tsx               -> /students         (scholarships + internship blog archive + student chapters)
-src/routes/internships.tsx            -> /internships      (2026 roles + 5 role detail sections)
-src/routes/wimvoice.tsx               -> /wimvoice         (#WIMvoice initiative, speaker register, conferences)
-src/routes/news.tsx                   -> /news             (full 10-item news archive table with links)
-src/routes/news.$slug.tsx             -> /news/:slug       (individual press release pages, verbatim)
-src/routes/wim100.faqs.tsx            -> /wim100/faqs      (FAQs page placeholder w/ link back to source)
-src/routes/wim100.timeline.tsx        -> /wim100/timeline  (timeline 2013→2026)
-src/routes/code-of-conduct.tsx        -> /code-of-conduct  (Members' directory + Chatham House Rule full quote)
-src/routes/terms.tsx                  -> /terms            (Terms & Conditions verbatim)
-src/routes/privacy.tsx                -> /privacy          (Privacy Policy verbatim)
-src/routes/reports.tsx                -> /reports          (downloads: WIM100 PDFs 2013-2024, Mining for Talent, EY guide)
-src/routes/galleries.tsx              -> /galleries        (event photo galleries)
-src/routes/career-guides.tsx          -> /career-guides    (CV, networking, job market, presentation skills — 4 sub-sections inline)
-```
+1. **About** ▾ — About, Team, Code of Conduct, Contact
+2. **WIM100** ▾ — WIM100 overview, FAQs, Timeline, Partners
+3. **Programmes** ▾ — Education (overview), **Internships**, **Scholarships & Students**, Career Guides, #WIMvoice, Careers in Mining, Global Outreach
+4. **Events**  (single link)
+5. **News & Media** ▾ — News archive, Media Hub, Galleries, Reports
+6. **Join Us** (pill button → Contact)
 
-## 2. Existing routes — content updates (verbatim from crawl)
+Result: 5 menu labels + 1 CTA instead of 11 flat links. Every existing page stays reachable; nothing is deleted.
 
-- `index.tsx` (/) — homepage hero + 3 callouts (Summer Drinks 8 Jul 2026, UK Mining Conference Cornwall 10-11 Jun, St Andrews scholarship 16 Jun) + WIM100 status (1,200+ nominations, 60+ countries) + 3 featured internship blogs + Strategic Partnership w/ Minerals Matter latest news. Move pillar/about content out → `/about`.
-- `partners.tsx` — replace with full 7-tier list verbatim (Foundation, Industry, Pro-Bono, Strategic, WIM100 2026, Internships 2026, Media/Conference) with outbound links.
-- `wim100.tsx` — 7 editions list w/ PDF download links, 2026 sponsors (BMO/BCG/Stratum), growth stats, YouTube highlight links, cross-links to `/wim100/faqs` and `/wim100/timeline`.
-- `education.tsx` — becomes parent of education content: keep, link to `/students`, `/internships`, `/career-guides`.
-- `events.tsx` — full upcoming events table (UK Mining Conf, Oxford Mining Club lunch, Mining Sundowner, Summer Drinks) + past-events section + calendar subscribe links (Google/iCal/Outlook).
-- `global-outreach.tsx` — full Global WIM Network list (~30 orgs) with outbound links, committee description, cross-link to `/wimvoice`.
-- `media.tsx` — point to `/news` + `/reports` + `/galleries`; keep as media hub.
-- `careers.tsx` — link to `/internships`, `/students`, `/career-guides`.
+## Make Internships & Scholarships more visible
+- **Top nav**: both appear inside the "Programmes" dropdown with a "Featured" badge/highlight at the top of the panel.
+- **Homepage (`/`)**: promote the existing internship/scholarship callouts into a dedicated "Get involved as a student" band directly under the hero — two large side-by-side cards with imagery, deadline text and "Apply" CTAs, above the WIM100/Summer Drinks features.
+- **Education page (`/education`)**: move the Internships and Scholarships cards to the top of the page (before Career Guides and #WIMvoice) and give them a coloured accent border so they read as primary.
+- **Footer**: add an "Internships" and "Scholarships" link to the first footer column so they're one click from any page.
 
-## 3. Navigation / Footer wiring (the "connected" requirement)
+## Restore previous Careers and Media content
+The current `/careers` and `/media` routes already exist with the full previous content (career routes-in, employer list, media hub sections). Nothing to rewrite — confirm both pages render unchanged and link to them from:
+- "Programmes" dropdown → Careers in Mining
+- "News & Media" dropdown → Media Hub
+- Footer columns (already present)
 
-**Top Nav** (`src/components/site/Nav.tsx`):
-```
-Home | About | WIM100 | Partners | Events | Education ▾ | Global Outreach | News | Contact
-                                            ├─ Students
-                                            ├─ Internships
-                                            ├─ Career Guides
-                                            └─ Careers
-```
-About link gets a dropdown: About | The Team | Code of Conduct.
-WIM100 link gets dropdown: Overview | FAQs | Timeline.
+## Files to change
+- `src/components/site/Nav.tsx` — replace flat list with grouped dropdown menu (desktop hover + mobile accordion). Use a small headless implementation; no new deps.
+- `src/routes/index.tsx` — add the student-opportunities band under the hero.
+- `src/routes/education.tsx` — reorder cards so Internships + Scholarships come first with visual emphasis.
+- `src/components/site/Footer.tsx` — add Internships + Scholarships shortcuts to the Education column.
 
-**Footer** (`src/components/site/Footer.tsx`): full sitemap columns — Organisation (About, Team, Partners, Contact, Code of Conduct), Programmes (WIM100, Students, Internships, Career Guides, #WIMvoice, Global Outreach), News & Media (News, Reports, Galleries, Events), Legal (Terms, Privacy). Plus social links (Twitter/Facebook/LinkedIn/YouTube/Instagram) + registered address (55 Baker St, London W1U 7EU, Co. No. 6123099).
-
-## 4. Cross-link audit (every CTA points somewhere real)
-
-I will sweep every route and rewrite buttons/links so:
-- "See the team" / "Meet our board" → `/team`
-- "View all partners" → `/partners`
-- "Read the FAQs" → `/wim100/faqs`
-- "View past editions" → `/wim100` download list
-- "Apply for an internship" → `/internships`
-- "Browse scholarships" → `/students`
-- "Read full news" → `/news/:slug`
-- "Contact us" / mailto buttons → `/contact` (with mailto fallbacks for each dept)
-- "Subscribe to calendar" → real Google/iCal URLs on `/events`
-- External logo tiles on `/partners` → real partner URLs from the crawl
-
-No `<a href="#">` or dead `<Button>` will remain.
-
-## 5. SEO
-
-Each new route gets its own `head()` with unique title + description + og:title + og:description matching the source page. No og:image on root. Single H1 per page. Footer + nav links use `<Link to="...">`, never `<a href>`.
-
-## 6. Out of scope
-
-- Member login / registration / shop / WooCommerce (functional backend pages).
-- Individual blog post bodies older than 2023 (skipped per earlier brief — listed only).
-- Live data sync — content is hard-coded snapshot from June 2026 crawl.
-
-## Technical notes
-
-- All content embedded as TS constants in each route file; no CMS / DB.
-- New nav uses existing shadcn `navigation-menu` for dropdowns.
-- PDF/external links open in new tab (`target="_blank" rel="noopener"`).
-- `/news/$slug.tsx` is a single dynamic route with a `NEWS` lookup map keyed by slug; the 10 items render the same template.
+## Out of scope
+- No content rewrites on `/careers` or `/media` (they already hold the previous material).
+- No route renames or deletions — all 26 routes remain.
+- No new design system tokens; reuse existing `btn-pill`, `text-primary`, `border-rule`.
