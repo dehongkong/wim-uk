@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Kicker } from "./Kicker";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -13,8 +13,6 @@ type Props = {
 
 export function PageHero({ kicker, title, accent, intro }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.05 });
-  const show = inView || true;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
