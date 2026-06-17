@@ -280,19 +280,29 @@ function LatestNews() {
           <Link
             to="/news/$slug"
             params={{ slug: "strategic-partnership-with-minerals-matter" }}
-            className="group block rounded-2xl border border-rule bg-card p-8 lg:p-10 hover:border-foreground/40 hover:shadow-xl transition-all"
+            className="group block rounded-2xl border border-rule bg-card overflow-hidden hover:border-foreground/40 hover:shadow-xl transition-all"
           >
-            <p className="text-xs text-primary font-display uppercase tracking-wider">25 March 2026</p>
-            <h3 className="mt-3 font-display font-semibold text-2xl lg:text-3xl tracking-tight">
-              Women in Mining UK announces Strategic Partnership with Minerals Matter
-            </h3>
-            <p className="mt-4 text-muted-foreground">
-              A new strategic partnership widening awareness of careers in mining across
-              UK secondary education.
-            </p>
-            <p className="mt-5 text-sm text-primary inline-flex items-center gap-1.5">
-              Read article <ArrowRight className="w-3.5 h-3.5" />
-            </p>
+            <div className="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1400&q=80&auto=format&fit=crop&crop=entropy"
+                alt="Women working together in a professional setting"
+                loading="lazy"
+                className="w-full h-[220px] lg:h-[280px] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div className="p-8 lg:p-10">
+              <p className="text-xs text-primary font-display uppercase tracking-wider">25 March 2026</p>
+              <h3 className="mt-3 font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+                Women in Mining UK announces Strategic Partnership with Minerals Matter
+              </h3>
+              <p className="mt-4 text-muted-foreground">
+                A new strategic partnership widening awareness of careers in mining across
+                UK secondary education.
+              </p>
+              <p className="mt-5 text-sm text-primary inline-flex items-center gap-1.5">
+                Read article <ArrowRight className="w-3.5 h-3.5" />
+              </p>
+            </div>
           </Link>
         </motion.div>
       </div>
