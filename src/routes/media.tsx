@@ -96,7 +96,6 @@ function Page() {
         kicker="Research & Case Studies"
         title={<>The record of</>}
         accent="women in mining."
-        intro="Independent reviews, parliamentary inquiries and named industry research documenting discrimination, harassment and the gender gap — collected, summarised and linked to source."
       />
 
       <section className="py-16 lg:py-20 px-6">
