@@ -69,6 +69,12 @@ const STATS = [
   { v: "6", l: "Glencore women recognised in the WIM100 Global Inspirational Women edition", src: "WIM100 · Glencore" },
 ];
 
+const AUDIENCE_STATS = [
+  { v: "62%", l: "of Gen Z will reject a website with bad branding", src: "mso.net" },
+  { v: "51%", l: "of Gen Alpha discover brands through YouTube & creator-led content", src: "mso.net" },
+  { v: "8 sec", l: "average Gen Z attention span — 1.3 seconds to decide whether to skip", src: "UCAS.com" },
+];
+
 const JOBS: { role: string; company: string; domain: string; place: string }[] = [
   { role: "Head of Sustainability", company: "Anglo American", domain: "angloamerican.com", place: "London, UK" },
   { role: "Senior Mine Geologist", company: "Newmont", domain: "newmont.com", place: "Perth, Australia" },
@@ -313,8 +319,47 @@ function Page() {
         </div>
       </section>
 
+      {/* AUDIENCE / WHY WE BUILT IT THIS WAY */}
+      <section className="px-6 border-t border-rule">
+        <div className="mx-auto max-w-[1200px] py-24">
+          <div className="grid lg:grid-cols-12 gap-10 mb-12">
+            <div className="lg:col-span-5 space-y-4">
+              <Kicker label="06 — Why this page looks like this" />
+              <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+                Built for the people we need to reach.
+              </h2>
+            </div>
+            <p className="lg:col-span-6 lg:col-start-7 text-muted-foreground text-lg leading-relaxed">
+              The next generation of mining engineers, geoscientists and ESG
+              leads is 14 today. They scroll fast, judge fast, and trust brands
+              that respect their time. Three numbers we designed around.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-rule border border-rule">
+            {AUDIENCE_STATS.map((s, i) => (
+              <motion.div
+                key={s.v}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.0, delay: 0.1 + i * 0.1, ease: EASE }}
+                className="bg-background p-8 flex flex-col"
+              >
+                <div className="font-display text-5xl lg:text-6xl font-semibold tracking-tight">{s.v}</div>
+                <div className="mt-4 text-base leading-snug text-muted-foreground flex-1">{s.l}</div>
+                <div className="mt-6 pt-3 border-t border-rule text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  Source · {s.src}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* JOBS */}
       <section className="px-6 border-t border-rule">
+
         <div className="mx-auto max-w-[1200px] py-24">
           <div className="grid lg:grid-cols-12 gap-10 mb-10">
             <div className="lg:col-span-5 space-y-4">
