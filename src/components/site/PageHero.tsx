@@ -61,14 +61,14 @@ export function PageHero({ kicker, title, accent, intro, image, imageAlt }: Prop
           </motion.div>
         </div>
 
-        <motion.div style={{ width: lineWidth }} className="h-px bg-primary/40 mt-16" />
+        <motion.div style={{ width: lineWidth }} className="h-px bg-foreground/30 mt-16" />
 
         {image && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={inView ? { opacity: 1, scale: 1 } : {}}
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.3, delay: 0.7, ease: EASE }}
-            className="mt-16 overflow-hidden rounded-2xl border border-rule"
+            className="mt-16 overflow-hidden"
           >
             <img
               src={image}
@@ -77,6 +77,7 @@ export function PageHero({ kicker, title, accent, intro, image, imageAlt }: Prop
             />
           </motion.div>
         )}
+
       </div>
     </section>
   );

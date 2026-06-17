@@ -71,7 +71,7 @@ function Page() {
                 whileHover={{ y: -6 }}
                 className="group rounded-2xl border border-rule bg-card overflow-hidden"
               >
-                <div className="aspect-[4/5] bg-gradient-to-br from-primary/10 to-foreground/5 flex items-end p-6 relative overflow-hidden">
+                <div className="aspect-[4/5] bg-muted flex items-end p-6 relative overflow-hidden border-b border-rule">
                   <span className="absolute top-4 right-6 text-[64px] font-display font-bold leading-none text-foreground/[0.06]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
