@@ -213,7 +213,7 @@ function Page() {
                 <blockquote className="font-display text-xl leading-snug tracking-tight mt-8">
                   &ldquo;{s.quote}&rdquo;
                 </blockquote>
-                <div className="mt-auto pt-8 border-t border-rule mt-8">
+                <div className="mt-8 pt-8 border-t border-rule">
                   <div className="font-display font-semibold">{s.name}</div>
                   <div className="text-sm text-muted-foreground">{s.role}</div>
                   <a href="#" className="kicker mt-4 inline-block underline underline-offset-4 decoration-1">
