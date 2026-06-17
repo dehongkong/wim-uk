@@ -19,6 +19,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as InternshipsRouteImport } from './routes/internships'
 import { Route as GlobalOutreachRouteImport } from './routes/global-outreach'
 import { Route as GalleriesRouteImport } from './routes/galleries'
@@ -31,6 +32,7 @@ import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CareerGuidesRouteImport } from './routes/career-guides'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Wim100IndexRouteImport } from './routes/wim100.index'
 import { Route as Wim100TimelineRouteImport } from './routes/wim100.timeline'
 import { Route as Wim100FaqsRouteImport } from './routes/wim100.faqs'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
@@ -83,6 +85,11 @@ const NewsRoute = NewsRouteImport.update({
 const MediaRoute = MediaRouteImport.update({
   id: '/media',
   path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InternshipsRoute = InternshipsRouteImport.update({
@@ -145,6 +152,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Wim100IndexRoute = Wim100IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => Wim100Route,
+} as any)
 const Wim100TimelineRoute = Wim100TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
@@ -174,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
   '/internships': typeof InternshipsRoute
+  '/join': typeof JoinRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
@@ -187,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/news/$slug': typeof NewsSlugRoute
   '/wim100/faqs': typeof Wim100FaqsRoute
   '/wim100/timeline': typeof Wim100TimelineRoute
+  '/wim100/': typeof Wim100IndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -201,6 +215,7 @@ export interface FileRoutesByTo {
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
   '/internships': typeof InternshipsRoute
+  '/join': typeof JoinRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
@@ -209,11 +224,11 @@ export interface FileRoutesByTo {
   '/students': typeof StudentsRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
-  '/wim100': typeof Wim100RouteWithChildren
   '/wimvoice': typeof WimvoiceRoute
   '/news/$slug': typeof NewsSlugRoute
   '/wim100/faqs': typeof Wim100FaqsRoute
   '/wim100/timeline': typeof Wim100TimelineRoute
+  '/wim100': typeof Wim100IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -229,6 +244,7 @@ export interface FileRoutesById {
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
   '/internships': typeof InternshipsRoute
+  '/join': typeof JoinRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
@@ -242,6 +258,7 @@ export interface FileRoutesById {
   '/news/$slug': typeof NewsSlugRoute
   '/wim100/faqs': typeof Wim100FaqsRoute
   '/wim100/timeline': typeof Wim100TimelineRoute
+  '/wim100/': typeof Wim100IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -258,6 +275,7 @@ export interface FileRouteTypes {
     | '/galleries'
     | '/global-outreach'
     | '/internships'
+    | '/join'
     | '/media'
     | '/news'
     | '/partners'
@@ -271,6 +289,7 @@ export interface FileRouteTypes {
     | '/news/$slug'
     | '/wim100/faqs'
     | '/wim100/timeline'
+    | '/wim100/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -285,6 +304,7 @@ export interface FileRouteTypes {
     | '/galleries'
     | '/global-outreach'
     | '/internships'
+    | '/join'
     | '/media'
     | '/news'
     | '/partners'
@@ -293,11 +313,11 @@ export interface FileRouteTypes {
     | '/students'
     | '/team'
     | '/terms'
-    | '/wim100'
     | '/wimvoice'
     | '/news/$slug'
     | '/wim100/faqs'
     | '/wim100/timeline'
+    | '/wim100'
   id:
     | '__root__'
     | '/'
@@ -312,6 +332,7 @@ export interface FileRouteTypes {
     | '/galleries'
     | '/global-outreach'
     | '/internships'
+    | '/join'
     | '/media'
     | '/news'
     | '/partners'
@@ -325,6 +346,7 @@ export interface FileRouteTypes {
     | '/news/$slug'
     | '/wim100/faqs'
     | '/wim100/timeline'
+    | '/wim100/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -340,6 +362,7 @@ export interface RootRouteChildren {
   GalleriesRoute: typeof GalleriesRoute
   GlobalOutreachRoute: typeof GlobalOutreachRoute
   InternshipsRoute: typeof InternshipsRoute
+  JoinRoute: typeof JoinRoute
   MediaRoute: typeof MediaRoute
   NewsRoute: typeof NewsRouteWithChildren
   PartnersRoute: typeof PartnersRoute
@@ -422,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/media'
       fullPath: '/media'
       preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/internships': {
@@ -508,6 +538,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wim100/': {
+      id: '/wim100/'
+      path: '/'
+      fullPath: '/wim100/'
+      preLoaderRoute: typeof Wim100IndexRouteImport
+      parentRoute: typeof Wim100Route
+    }
     '/wim100/timeline': {
       id: '/wim100/timeline'
       path: '/timeline'
@@ -545,11 +582,13 @@ const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
 interface Wim100RouteChildren {
   Wim100FaqsRoute: typeof Wim100FaqsRoute
   Wim100TimelineRoute: typeof Wim100TimelineRoute
+  Wim100IndexRoute: typeof Wim100IndexRoute
 }
 
 const Wim100RouteChildren: Wim100RouteChildren = {
   Wim100FaqsRoute: Wim100FaqsRoute,
   Wim100TimelineRoute: Wim100TimelineRoute,
+  Wim100IndexRoute: Wim100IndexRoute,
 }
 
 const Wim100RouteWithChildren =
@@ -568,6 +607,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleriesRoute: GalleriesRoute,
   GlobalOutreachRoute: GlobalOutreachRoute,
   InternshipsRoute: InternshipsRoute,
+  JoinRoute: JoinRoute,
   MediaRoute: MediaRoute,
   NewsRoute: NewsRouteWithChildren,
   PartnersRoute: PartnersRoute,
@@ -582,13 +622,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
