@@ -38,6 +38,25 @@ function NewsPage() {
       intro="Partnerships, board appointments, scholarship launches and WIM100 milestones."
     >
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1573497161161-c3e73707e25c?w=1200&q=80&auto=format&fit=crop"
+              alt="Woman professional speaking with a colleague"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="Newsroom" />
+            <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">
+              What's new at WIM UK.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Partnerships, scholarship launches, board appointments and WIM100 milestones — straight from the source.
+            </p>
+          </div>
+        </div>
         <ul className="divide-y divide-rule border-y border-rule">
           {NEWS.map((n) => (
             <li key={n.slug}>
