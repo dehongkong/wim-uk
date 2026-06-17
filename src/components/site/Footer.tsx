@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Twitter, Linkedin, Facebook, Youtube, Instagram } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-const SOCIALS: { label: string; url: string }[] = [
-  { label: "Twitter", url: "https://twitter.com/wim_uk" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/company/11065163" },
-  { label: "Facebook", url: "https://www.facebook.com/WomenInMiningUK" },
-  { label: "YouTube", url: "https://www.youtube.com/channel/UC0b99rijUmuvr7W7SMgyKlw/" },
-  { label: "Instagram", url: "https://www.instagram.com/women_in_mining_uk/" },
+const SOCIALS: { label: string; url: string; Icon: LucideIcon }[] = [
+  { label: "Twitter", url: "https://twitter.com/wim_uk", Icon: Twitter },
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/11065163", Icon: Linkedin },
+  { label: "Facebook", url: "https://www.facebook.com/WomenInMiningUK", Icon: Facebook },
+  { label: "YouTube", url: "https://www.youtube.com/channel/UC0b99rijUmuvr7W7SMgyKlw/", Icon: Youtube },
+  { label: "Instagram", url: "https://www.instagram.com/women_in_mining_uk/", Icon: Instagram },
 ];
 
 type AnyTo = string;
@@ -96,16 +97,17 @@ export function Footer() {
           <FooterCol title="News & Media" links={MEDIA} />
           <div className="col-span-6 lg:col-span-2">
             <div className="kicker opacity-60 mb-4">Follow</div>
-            <ul className="space-y-2 font-display text-[14px]">
-              {SOCIALS.map((s) => (
-                <li key={s.label}>
+            <ul className="flex flex-wrap items-center gap-3">
+              {SOCIALS.map(({ label, url, Icon }) => (
+                <li key={label}>
                   <a
-                    href={s.url}
+                    href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-primary"
+                    aria-label={label}
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-background/20 hover:border-primary hover:text-primary transition-colors"
                   >
-                    {s.label}
+                    <Icon className="w-4 h-4" />
                   </a>
                 </li>
               ))}
