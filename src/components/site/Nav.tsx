@@ -105,7 +105,7 @@ export function Nav() {
               return (
                 <Link
                   key={g.label}
-                  to={g.to}
+                  to={g.to as never}
                   className={`px-3 py-2 rounded-md transition-colors hover:text-primary ${
                     active ? "text-primary" : "text-foreground"
                   }`}
@@ -145,7 +145,7 @@ export function Nav() {
                         return (
                           <Link
                             key={i.to}
-                            to={i.to}
+                            to={i.to as never}
                             className={`flex items-center justify-between gap-3 px-3 py-2 rounded-md text-[13px] transition-colors hover:bg-secondary ${
                               iActive ? "text-primary" : "text-foreground"
                             }`}
@@ -178,7 +178,7 @@ export function Nav() {
               return (
                 <Link
                   key={g.label}
-                  to={g.to}
+                  to={g.to as never}
                   className="block py-2.5 font-display text-[13px] tracking-wide border-b border-rule last:border-0"
                 >
                   {g.label}
@@ -202,7 +202,7 @@ export function Nav() {
                     {g.items.map((i) => (
                       <li key={i.to}>
                         <Link
-                          to={i.to}
+                          to={i.to as never}
                           className="block py-1.5 text-[13px] text-muted-foreground hover:text-primary"
                         >
                           {i.label}
