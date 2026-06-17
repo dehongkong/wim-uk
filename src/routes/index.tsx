@@ -158,19 +158,6 @@ function Hero() {
             </div>
           </motion.div>
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.4, ease: EASE }}
-          className="mt-16 overflow-hidden rounded-2xl border border-rule"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1800&q=80&auto=format&fit=crop"
-            alt="Diverse group of professionals collaborating around a table"
-            loading="eager"
-            className="w-full h-[280px] sm:h-[380px] lg:h-[460px] object-cover"
-          />
-        </motion.div>
       </div>
     </section>
   );
