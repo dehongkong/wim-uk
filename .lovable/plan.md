@@ -1,55 +1,83 @@
-Pull the real content from womeninmining.org.uk into the site so the pages stop relying on invented copy. No new top-level routes — everything slots into existing pages so the nav stays the same. All external links go to the real WIM UK URLs.
+# Plan — Mirror full womeninmining.org.uk into the app
 
-## 1. Events page — replace invented events with the real calendar
+Goal: every distinct page on the source site is reproduced verbatim in our app, added to nav/footer where appropriate, and **every internal link points at a real route** (no dead "See the team" / "View partners" buttons).
 
-`src/routes/events.tsx`
+## 1. New routes to add (file → URL)
 
-- Replace the "Featured / Next Up — Annual Dinner 2026" hero with the real next-up event: **WIM UK Summer Drinks Reception** — 8 July 2026, 6:00–8:00 PM, Bird & Bird LLP, 12 New Fetter Lane, London EC4A 1JP. RSVP link → `https://www.eventbrite.com/e/1980174314680?aff=oddtdtcreator`. Detail page link → `https://www.womeninmining.org.uk/event/women-in-mining-uk-summer-drinks-reception-2026/`.
-- Replace the `EVENTS` array with the real items currently published:
-  - **Summer Drinks Reception** — 8 Jul 2026 · Bird & Bird LLP, London.
-  - **UK Mining Conference in Cornwall** — 10–11 Jun 2026 · Cornwall (link `https://ukminingconference.co.uk/apply-to-participate/`, partner of WIM UK).
-  - Keep Annual Dinner / IWD Breakfast / Mentorship Launch as "Save the date" placeholders only if we keep them — otherwise drop them. Default: drop, since they are not on the real site.
-- Add a small "Event enquiries → help@womeninmining.org.uk" line at the bottom of the events list, matching the source site.
+```text
+src/routes/about.tsx                  -> /about            (mission + four pillars verbatim)
+src/routes/team.tsx                   -> /team             (Board + Exec Committee + volunteer committees)
+src/routes/contact.tsx                -> /contact          (full contacts table + address)
+src/routes/students.tsx               -> /students         (scholarships + internship blog archive + student chapters)
+src/routes/internships.tsx            -> /internships      (2026 roles + 5 role detail sections)
+src/routes/wimvoice.tsx               -> /wimvoice         (#WIMvoice initiative, speaker register, conferences)
+src/routes/news.tsx                   -> /news             (full 10-item news archive table with links)
+src/routes/news.$slug.tsx             -> /news/:slug       (individual press release pages, verbatim)
+src/routes/wim100.faqs.tsx            -> /wim100/faqs      (FAQs page placeholder w/ link back to source)
+src/routes/wim100.timeline.tsx        -> /wim100/timeline  (timeline 2013→2026)
+src/routes/code-of-conduct.tsx        -> /code-of-conduct  (Members' directory + Chatham House Rule full quote)
+src/routes/terms.tsx                  -> /terms            (Terms & Conditions verbatim)
+src/routes/privacy.tsx                -> /privacy          (Privacy Policy verbatim)
+src/routes/reports.tsx                -> /reports          (downloads: WIM100 PDFs 2013-2024, Mining for Talent, EY guide)
+src/routes/galleries.tsx              -> /galleries        (event photo galleries)
+src/routes/career-guides.tsx          -> /career-guides    (CV, networking, job market, presentation skills — 4 sub-sections inline)
+```
 
-## 2. Education page — add the real St Andrews scholarship and an internships block
+## 2. Existing routes — content updates (verbatim from crawl)
 
-`src/routes/education.tsx`
+- `index.tsx` (/) — homepage hero + 3 callouts (Summer Drinks 8 Jul 2026, UK Mining Conference Cornwall 10-11 Jun, St Andrews scholarship 16 Jun) + WIM100 status (1,200+ nominations, 60+ countries) + 3 featured internship blogs + Strategic Partnership w/ Minerals Matter latest news. Move pillar/about content out → `/about`.
+- `partners.tsx` — replace with full 7-tier list verbatim (Foundation, Industry, Pro-Bono, Strategic, WIM100 2026, Internships 2026, Media/Conference) with outbound links.
+- `wim100.tsx` — 7 editions list w/ PDF download links, 2026 sponsors (BMO/BCG/Stratum), growth stats, YouTube highlight links, cross-links to `/wim100/faqs` and `/wim100/timeline`.
+- `education.tsx` — becomes parent of education content: keep, link to `/students`, `/internships`, `/career-guides`.
+- `events.tsx` — full upcoming events table (UK Mining Conf, Oxford Mining Club lunch, Mining Sundowner, Summer Drinks) + past-events section + calendar subscribe links (Google/iCal/Outlook).
+- `global-outreach.tsx` — full Global WIM Network list (~30 orgs) with outbound links, committee description, cross-link to `/wimvoice`.
+- `media.tsx` — point to `/news` + `/reports` + `/galleries`; keep as media hub.
+- `careers.tsx` — link to `/internships`, `/students`, `/career-guides`.
 
-- Update the `SCHOLARSHIPS` table so one entry reflects the real, currently-open call: **MSc in Applied Environmental Sciences, University of St Andrews — WIM UK Award**, applications close **16 June**, link `https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/environmental-science-msc-awards---women-in-mining-wim-uk/`. Keep the other scholarship rows as program-level descriptions.
-- Add a new **"Internship Blogs"** section under the scholarships block (3-card grid) with the three real recent posts:
-  - *WIM UK 2025 Summer Internship at Circulor — Iris Aïcha MacMillan Baker* → `https://www.womeninmining.org.uk/2025-summer-internship-at-circulor-iris-aicha-macmillan-baker/`
-  - *WIM UK 2025 Summer Internship at the International Tin Association — Defne Abali* → `https://www.womeninmining.org.uk/2025-summer-internship-at-international-tin-association-defne-abali-2/`
-  - *WIM UK 2024 Summer Internship at The Copper Mark — Emily Falconer* → `https://www.womeninmining.org.uk/women-in-mining-uk-2024-summer-internship-at-the-copper-mark-emily-falconer/`
-  Each card: host org, intern name, year, 1-line excerpt from the source, "Read more" → original URL.
+## 3. Navigation / Footer wiring (the "connected" requirement)
 
-## 3. Home page — add Latest News + image-credit partner strip
+**Top Nav** (`src/components/site/Nav.tsx`):
+```
+Home | About | WIM100 | Partners | Events | Education ▾ | Global Outreach | News | Contact
+                                            ├─ Students
+                                            ├─ Internships
+                                            ├─ Career Guides
+                                            └─ Careers
+```
+About link gets a dropdown: About | The Team | Code of Conduct.
+WIM100 link gets dropdown: Overview | FAQs | Timeline.
 
-`src/routes/index.tsx`
+**Footer** (`src/components/site/Footer.tsx`): full sitemap columns — Organisation (About, Team, Partners, Contact, Code of Conduct), Programmes (WIM100, Students, Internships, Career Guides, #WIMvoice, Global Outreach), News & Media (News, Reports, Galleries, Events), Legal (Terms, Privacy). Plus social links (Twitter/Facebook/LinkedIn/YouTube/Instagram) + registered address (55 Baker St, London W1U 7EU, Co. No. 6123099).
 
-- Add a small **Latest News** section near the bottom with the real headline: *"Women in Mining UK announces Strategic Partnership with Minerals Matter"* (25/03/2026) → `https://www.womeninmining.org.uk/women-in-mining-uk-announces-strategic-partnership-with-minerals-matter-2/`.
-- Add a thin "Image courtesy of" credit strip listing the partner names shown on the original homepage hero: **De Beers, Implats, Glencore, OZ Minerals, Anglo American, Kenmare Resources** — text-only chips (no logos, to avoid trademark images we don't have rights to).
+## 4. Cross-link audit (every CTA points somewhere real)
 
-## 4. Footer — real socials + real contact email
+I will sweep every route and rewrite buttons/links so:
+- "See the team" / "Meet our board" → `/team`
+- "View all partners" → `/partners`
+- "Read the FAQs" → `/wim100/faqs`
+- "View past editions" → `/wim100` download list
+- "Apply for an internship" → `/internships`
+- "Browse scholarships" → `/students`
+- "Read full news" → `/news/:slug`
+- "Contact us" / mailto buttons → `/contact` (with mailto fallbacks for each dept)
+- "Subscribe to calendar" → real Google/iCal URLs on `/events`
+- External logo tiles on `/partners` → real partner URLs from the crawl
 
-`src/components/site/Footer.tsx`
+No `<a href="#">` or dead `<Button>` will remain.
 
-- Wire the social list to real URLs:
-  - Twitter → `https://twitter.com/wim_uk`
-  - LinkedIn → `https://www.linkedin.com/company/11065163`
-  - Facebook → `https://www.facebook.com/WomenInMiningUK`
-  - Instagram → `https://www.instagram.com/women_in_mining_uk/`
-  - Add **YouTube** → `https://www.youtube.com/channel/UC0b99rijUmuvr7W7SMgyKlw/`
-- Replace the "Join Women in Mining" CTA link `href="#"` with the real registration page `https://www.womeninmining.org.uk/register/`, and add a small "Already a member? Log in" link → `https://www.womeninmining.org.uk/login/`.
-- Add a `mailto:help@womeninmining.org.uk` general-enquiries line.
+## 5. SEO
 
-## Out of scope
+Each new route gets its own `head()` with unique title + description + og:title + og:description matching the source page. No og:image on root. Single H1 per page. Footer + nav links use `<Link to="...">`, never `<a href>`.
 
-- No new routes / nav changes.
-- No new images uploaded (the original site's partner hero photos are third-party; we list credits as text only).
-- No changes to Careers, Media, WIM100, Partners, Global Outreach beyond what's listed above.
-- No backend / Cloud changes.
+## 6. Out of scope
+
+- Member login / registration / shop / WooCommerce (functional backend pages).
+- Individual blog post bodies older than 2023 (skipped per earlier brief — listed only).
+- Live data sync — content is hard-coded snapshot from June 2026 crawl.
 
 ## Technical notes
 
-- All new links use `target="_blank" rel="noopener noreferrer"`.
-- New sections re-use existing components (`Kicker`, `PageHero`, motion patterns) so styling stays consistent — no new design tokens.
+- All content embedded as TS constants in each route file; no CMS / DB.
+- New nav uses existing shadcn `navigation-menu` for dropdowns.
+- PDF/external links open in new tab (`target="_blank" rel="noopener"`).
+- `/news/$slug.tsx` is a single dynamic route with a `NEWS` lookup map keyed by slug; the 10 items render the same template.

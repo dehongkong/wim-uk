@@ -1,0 +1,136 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PageShell, Section } from "@/components/site/PageShell";
+import { Kicker } from "@/components/site/Kicker";
+
+export const Route = createFileRoute("/team")({
+  head: () => ({
+    meta: [
+      { title: "The Team — Women in Mining UK" },
+      { name: "description", content: "Meet the WIM UK Board of Directors, Executive Committee and the volunteer committees driving our advocacy, partnerships, education and global outreach." },
+      { property: "og:title", content: "The Team — Women in Mining UK" },
+      { property: "og:description", content: "Board of Directors, Executive Committee and volunteers behind WIM UK." },
+      { property: "og:url", content: "https://wim-uk.lovable.app/team" },
+    ],
+    links: [{ rel: "canonical", href: "https://wim-uk.lovable.app/team" }],
+  }),
+  component: TeamPage,
+});
+
+const BOARD = [
+  { name: "Gina Jardine", role: "Chair of the Board, NED", bio: "Ex-Rio Tinto and Kinross; NED at Forterra Plc." },
+  { name: "Lucy Crane", role: "Managing Director", bio: "Geologist and sustainability consultant; former ESG Manager at Cornish Lithium." },
+  { name: "Liv Carroll", role: "Non-Executive Director", bio: "Managing Director, Accenture — EMEA Mining Lead; two-time WIM100." },
+  { name: "Rachel Speight", role: "Non-Executive Director", bio: "Partner, Mayer Brown; WIM100 recipient." },
+  { name: "Dr. Sarah Gordon", role: "Non-Executive Director", bio: "CEO & co-founder, Satarla; WIM100 recipient." },
+  { name: "Pierre Georget", role: "Non-Executive Director", bio: "20+ years in mining and metals finance advisory." },
+  { name: "Carly Leonida", role: "Non-Executive Director", bio: "Appointed October 2025; freelance technical writer and editor." },
+];
+
+const EXEC = [
+  { name: "Jo Birch", role: "Deputy MD, Co-Head of Partnerships" },
+  { name: "Grace Howe", role: "Co-Head of Partnerships" },
+  { name: "Emma LeSter", role: "Treasurer" },
+  { name: "Augenija Di Bucci", role: "Head of Global Outreach" },
+  { name: "Fiona Hutmacher", role: "Global Outreach Deputy (Kumi Consulting)" },
+  { name: "Aymone Schendel", role: "Head of Events & Conference Partnerships" },
+  { name: "Emily Allhusen (née Hall)", role: "Co-Head of Communications" },
+  { name: "Kristina Gaysina", role: "Co-Head of Communications" },
+  { name: "Dr Olivia Hogg", role: "Co-Head of Education & Development" },
+  { name: "Alice O'Neill", role: "Co-Head of Education & Development" },
+  { name: "Allison George", role: "Head of Policy and Research" },
+];
+
+const COMMITTEES = [
+  "Partnership",
+  "Education & Development",
+  "Global Outreach",
+  "Events",
+  "Communications",
+  "Policy & Research",
+];
+
+function TeamPage() {
+  return (
+    <PageShell
+      kicker="The Team / Volunteers"
+      title="The people behind"
+      accent="Women in Mining UK."
+      intro="WIM UK is run entirely by volunteers. Our Board of Directors and Executive Committee work alongside specialist committees drawn from across the industry."
+    >
+      <Section>
+        <blockquote className="max-w-3xl text-2xl lg:text-3xl font-display italic leading-snug">
+          "Our success has and will always be predicated on the dedicated volunteers who
+          give their time, expertise and passion to WIM UK."
+          <footer className="mt-4 not-italic text-sm text-muted-foreground font-sans">
+            — Lucy Crane, Managing Director
+          </footer>
+        </blockquote>
+      </Section>
+
+      <Section>
+        <div className="space-y-3 mb-10">
+          <Kicker label="Board of Directors" />
+          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+            Board of Directors.
+          </h2>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {BOARD.map((p) => (
+            <div key={p.name} className="border border-rule rounded-2xl p-6 bg-card">
+              <h3 className="font-display font-semibold text-xl tracking-tight">{p.name}</h3>
+              <p className="text-primary text-sm mt-1">{p.role}</p>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.bio}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <div className="space-y-3 mb-10">
+          <Kicker label="Executive Committee" />
+          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+            Executive Committee.
+          </h2>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+          {EXEC.map((p) => (
+            <div key={p.name} className="border-t border-rule pt-4">
+              <h3 className="font-display font-semibold text-base">{p.name}</h3>
+              <p className="text-sm text-muted-foreground">{p.role}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4 space-y-3">
+            <Kicker label="Volunteer committees" />
+            <h2 className="font-display font-semibold text-3xl tracking-tight">Six committees.</h2>
+          </div>
+          <div className="lg:col-span-8 space-y-6">
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {COMMITTEES.map((c) => (
+                <li key={c} className="border border-rule rounded-lg px-5 py-4 font-display">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Members are drawn from Anglo American, ArcelorMittal, McKinsey, Herbert Smith
+              Freehills, Baringa, Critical Minerals Association, Levin Sources, Mayer Brown,
+              Teck Resources, BHP, Imperial College, University of Derby, Micromine,
+              Wardell Armstrong, Addison Mining Services and more.
+            </p>
+            <p className="text-sm">
+              Volunteer with us —{" "}
+              <a href="mailto:info@womeninmining.org.uk" className="text-primary underline underline-offset-4">
+                info@womeninmining.org.uk
+              </a>
+            </p>
+          </div>
+        </div>
+      </Section>
+    </PageShell>
+  );
+}

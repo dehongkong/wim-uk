@@ -9,18 +9,64 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WimvoiceRouteImport } from './routes/wimvoice'
 import { Route as Wim100RouteImport } from './routes/wim100'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TeamRouteImport } from './routes/team'
+import { Route as StudentsRouteImport } from './routes/students'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as InternshipsRouteImport } from './routes/internships'
 import { Route as GlobalOutreachRouteImport } from './routes/global-outreach'
+import { Route as GalleriesRouteImport } from './routes/galleries'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as EducationRouteImport } from './routes/education'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CodeOfConductRouteImport } from './routes/code-of-conduct'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as CareerGuidesRouteImport } from './routes/career-guides'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Wim100TimelineRouteImport } from './routes/wim100.timeline'
+import { Route as Wim100FaqsRouteImport } from './routes/wim100.faqs'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 
+const WimvoiceRoute = WimvoiceRouteImport.update({
+  id: '/wimvoice',
+  path: '/wimvoice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Wim100Route = Wim100RouteImport.update({
   id: '/wim100',
   path: '/wim100',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentsRoute = StudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnersRoute = PartnersRouteImport.update({
@@ -28,14 +74,29 @@ const PartnersRoute = PartnersRouteImport.update({
   path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MediaRoute = MediaRouteImport.update({
   id: '/media',
   path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InternshipsRoute = InternshipsRouteImport.update({
+  id: '/internships',
+  path: '/internships',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GlobalOutreachRoute = GlobalOutreachRouteImport.update({
   id: '/global-outreach',
   path: '/global-outreach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleriesRoute = GalleriesRouteImport.update({
+  id: '/galleries',
+  path: '/galleries',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -48,9 +109,29 @@ const EducationRoute = EducationRouteImport.update({
   path: '/education',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CodeOfConductRoute = CodeOfConductRouteImport.update({
+  id: '/code-of-conduct',
+  path: '/code-of-conduct',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareerGuidesRoute = CareerGuidesRouteImport.update({
+  id: '/career-guides',
+  path: '/career-guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -58,89 +139,255 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Wim100TimelineRoute = Wim100TimelineRouteImport.update({
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => Wim100Route,
+} as any)
+const Wim100FaqsRoute = Wim100FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => Wim100Route,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => NewsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career-guides': typeof CareerGuidesRoute
   '/careers': typeof CareersRoute
+  '/code-of-conduct': typeof CodeOfConductRoute
+  '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/events': typeof EventsRoute
+  '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
+  '/internships': typeof InternshipsRoute
   '/media': typeof MediaRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
-  '/wim100': typeof Wim100Route
+  '/privacy': typeof PrivacyRoute
+  '/reports': typeof ReportsRoute
+  '/students': typeof StudentsRoute
+  '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
+  '/wim100': typeof Wim100RouteWithChildren
+  '/wimvoice': typeof WimvoiceRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/wim100/faqs': typeof Wim100FaqsRoute
+  '/wim100/timeline': typeof Wim100TimelineRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career-guides': typeof CareerGuidesRoute
   '/careers': typeof CareersRoute
+  '/code-of-conduct': typeof CodeOfConductRoute
+  '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/events': typeof EventsRoute
+  '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
+  '/internships': typeof InternshipsRoute
   '/media': typeof MediaRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
-  '/wim100': typeof Wim100Route
+  '/privacy': typeof PrivacyRoute
+  '/reports': typeof ReportsRoute
+  '/students': typeof StudentsRoute
+  '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
+  '/wim100': typeof Wim100RouteWithChildren
+  '/wimvoice': typeof WimvoiceRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/wim100/faqs': typeof Wim100FaqsRoute
+  '/wim100/timeline': typeof Wim100TimelineRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career-guides': typeof CareerGuidesRoute
   '/careers': typeof CareersRoute
+  '/code-of-conduct': typeof CodeOfConductRoute
+  '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/events': typeof EventsRoute
+  '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
+  '/internships': typeof InternshipsRoute
   '/media': typeof MediaRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
-  '/wim100': typeof Wim100Route
+  '/privacy': typeof PrivacyRoute
+  '/reports': typeof ReportsRoute
+  '/students': typeof StudentsRoute
+  '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
+  '/wim100': typeof Wim100RouteWithChildren
+  '/wimvoice': typeof WimvoiceRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/wim100/faqs': typeof Wim100FaqsRoute
+  '/wim100/timeline': typeof Wim100TimelineRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/career-guides'
     | '/careers'
+    | '/code-of-conduct'
+    | '/contact'
     | '/education'
     | '/events'
+    | '/galleries'
     | '/global-outreach'
+    | '/internships'
     | '/media'
+    | '/news'
     | '/partners'
+    | '/privacy'
+    | '/reports'
+    | '/students'
+    | '/team'
+    | '/terms'
     | '/wim100'
+    | '/wimvoice'
+    | '/news/$slug'
+    | '/wim100/faqs'
+    | '/wim100/timeline'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/career-guides'
     | '/careers'
+    | '/code-of-conduct'
+    | '/contact'
     | '/education'
     | '/events'
+    | '/galleries'
     | '/global-outreach'
+    | '/internships'
     | '/media'
+    | '/news'
     | '/partners'
+    | '/privacy'
+    | '/reports'
+    | '/students'
+    | '/team'
+    | '/terms'
     | '/wim100'
+    | '/wimvoice'
+    | '/news/$slug'
+    | '/wim100/faqs'
+    | '/wim100/timeline'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/career-guides'
     | '/careers'
+    | '/code-of-conduct'
+    | '/contact'
     | '/education'
     | '/events'
+    | '/galleries'
     | '/global-outreach'
+    | '/internships'
     | '/media'
+    | '/news'
     | '/partners'
+    | '/privacy'
+    | '/reports'
+    | '/students'
+    | '/team'
+    | '/terms'
     | '/wim100'
+    | '/wimvoice'
+    | '/news/$slug'
+    | '/wim100/faqs'
+    | '/wim100/timeline'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CareerGuidesRoute: typeof CareerGuidesRoute
   CareersRoute: typeof CareersRoute
+  CodeOfConductRoute: typeof CodeOfConductRoute
+  ContactRoute: typeof ContactRoute
   EducationRoute: typeof EducationRoute
   EventsRoute: typeof EventsRoute
+  GalleriesRoute: typeof GalleriesRoute
   GlobalOutreachRoute: typeof GlobalOutreachRoute
+  InternshipsRoute: typeof InternshipsRoute
   MediaRoute: typeof MediaRoute
+  NewsRoute: typeof NewsRouteWithChildren
   PartnersRoute: typeof PartnersRoute
-  Wim100Route: typeof Wim100Route
+  PrivacyRoute: typeof PrivacyRoute
+  ReportsRoute: typeof ReportsRoute
+  StudentsRoute: typeof StudentsRoute
+  TeamRoute: typeof TeamRoute
+  TermsRoute: typeof TermsRoute
+  Wim100Route: typeof Wim100RouteWithChildren
+  WimvoiceRoute: typeof WimvoiceRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/wimvoice': {
+      id: '/wimvoice'
+      path: '/wimvoice'
+      fullPath: '/wimvoice'
+      preLoaderRoute: typeof WimvoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wim100': {
       id: '/wim100'
       path: '/wim100'
       fullPath: '/wim100'
       preLoaderRoute: typeof Wim100RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/students': {
+      id: '/students'
+      path: '/students'
+      fullPath: '/students'
+      preLoaderRoute: typeof StudentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partners': {
@@ -150,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/media': {
       id: '/media'
       path: '/media'
@@ -157,11 +411,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/internships': {
+      id: '/internships'
+      path: '/internships'
+      fullPath: '/internships'
+      preLoaderRoute: typeof InternshipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/global-outreach': {
       id: '/global-outreach'
       path: '/global-outreach'
       fullPath: '/global-outreach'
       preLoaderRoute: typeof GlobalOutreachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galleries': {
+      id: '/galleries'
+      path: '/galleries'
+      fullPath: '/galleries'
+      preLoaderRoute: typeof GalleriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -178,11 +446,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/code-of-conduct': {
+      id: '/code-of-conduct'
+      path: '/code-of-conduct'
+      fullPath: '/code-of-conduct'
+      preLoaderRoute: typeof CodeOfConductRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/careers': {
       id: '/careers'
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/career-guides': {
+      id: '/career-guides'
+      path: '/career-guides'
+      fullPath: '/career-guides'
+      preLoaderRoute: typeof CareerGuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -192,18 +488,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wim100/timeline': {
+      id: '/wim100/timeline'
+      path: '/timeline'
+      fullPath: '/wim100/timeline'
+      preLoaderRoute: typeof Wim100TimelineRouteImport
+      parentRoute: typeof Wim100Route
+    }
+    '/wim100/faqs': {
+      id: '/wim100/faqs'
+      path: '/faqs'
+      fullPath: '/wim100/faqs'
+      preLoaderRoute: typeof Wim100FaqsRouteImport
+      parentRoute: typeof Wim100Route
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof NewsRoute
+    }
   }
 }
 
+interface NewsRouteChildren {
+  NewsSlugRoute: typeof NewsSlugRoute
+}
+
+const NewsRouteChildren: NewsRouteChildren = {
+  NewsSlugRoute: NewsSlugRoute,
+}
+
+const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
+
+interface Wim100RouteChildren {
+  Wim100FaqsRoute: typeof Wim100FaqsRoute
+  Wim100TimelineRoute: typeof Wim100TimelineRoute
+}
+
+const Wim100RouteChildren: Wim100RouteChildren = {
+  Wim100FaqsRoute: Wim100FaqsRoute,
+  Wim100TimelineRoute: Wim100TimelineRoute,
+}
+
+const Wim100RouteWithChildren =
+  Wim100Route._addFileChildren(Wim100RouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CareerGuidesRoute: CareerGuidesRoute,
   CareersRoute: CareersRoute,
+  CodeOfConductRoute: CodeOfConductRoute,
+  ContactRoute: ContactRoute,
   EducationRoute: EducationRoute,
   EventsRoute: EventsRoute,
+  GalleriesRoute: GalleriesRoute,
   GlobalOutreachRoute: GlobalOutreachRoute,
+  InternshipsRoute: InternshipsRoute,
   MediaRoute: MediaRoute,
+  NewsRoute: NewsRouteWithChildren,
   PartnersRoute: PartnersRoute,
-  Wim100Route: Wim100Route,
+  PrivacyRoute: PrivacyRoute,
+  ReportsRoute: ReportsRoute,
+  StudentsRoute: StudentsRoute,
+  TeamRoute: TeamRoute,
+  TermsRoute: TermsRoute,
+  Wim100Route: Wim100RouteWithChildren,
+  WimvoiceRoute: WimvoiceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

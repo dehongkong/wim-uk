@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { TopBar } from "@/components/site/TopBar";
@@ -12,53 +12,96 @@ export const Route = createFileRoute("/partners")({
   head: () => ({
     meta: [
       { title: "Partners — Women in Mining UK" },
-      { name: "description", content: "Our partners power WIM UK's research, events, scholarships and global outreach across the mining and metals sector." },
+      { name: "description", content: "Foundation, Industry, Pro-Bono, Strategic, WIM100 and Internship partners that fund WIM UK's research, scholarships, events and global outreach." },
       { property: "og:title", content: "Partners — Women in Mining UK" },
-      { property: "og:description", content: "The companies and institutions powering WIM UK's mission." },
+      { property: "og:description", content: "Every partner powering the WIM UK mission, by tier." },
+      { property: "og:url", content: "https://wim-uk.lovable.app/partners" },
     ],
+    links: [{ rel: "canonical", href: "https://wim-uk.lovable.app/partners" }],
   }),
   component: Page,
 });
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-type Brand = { name: string; domain: string };
+type Brand = { name: string; domain: string; url?: string };
 
 const TIERS: { name: string; note: string; brands: Brand[] }[] = [
   {
-    name: "Principal",
-    note: "Lead sponsors driving the WIM UK programme.",
+    name: "Foundation Partners",
+    note: "Multi-year lead sponsors that underwrite WIM UK's flagship programmes.",
     brands: [
-      { name: "Rio Tinto", domain: "riotinto.com" },
-      { name: "BHP", domain: "bhp.com" },
-      { name: "Anglo American", domain: "angloamerican.com" },
-      { name: "Glencore", domain: "glencore.com" },
+      { name: "Anglo American", domain: "angloamerican.com", url: "https://www.angloamerican.com/" },
+      { name: "Glencore", domain: "glencore.com", url: "https://www.glencore.com/" },
+      { name: "EY", domain: "ey.com", url: "https://www.ey.com/en_uk" },
+      { name: "Teck Resources", domain: "teck.com", url: "https://www.teck.com/" },
     ],
   },
   {
-    name: "Strategic",
-    note: "Long-term partners across research and events.",
+    name: "Industry Partners",
+    note: "Sector partners supporting research, events and education.",
     brands: [
-      { name: "Newmont", domain: "newmont.com" },
-      { name: "Vale", domain: "vale.com" },
-      { name: "Antofagasta", domain: "antofagasta.co.uk" },
-      { name: "Teck", domain: "teck.com" },
-      { name: "First Quantum", domain: "first-quantum.com" },
-      { name: "Barrick", domain: "barrick.com" },
+      { name: "Deswik", domain: "deswik.com" },
+      { name: "World Gold Council", domain: "gold.org" },
+      { name: "British Gypsum", domain: "british-gypsum.com" },
+      { name: "Emperor", domain: "emperor.works" },
+      { name: "Imerys", domain: "imerys.com" },
     ],
   },
   {
-    name: "Supporting",
-    note: "Industry, advisory and academic supporters.",
+    name: "Pro-Bono Partners",
+    note: "Professional services partners providing in-kind support.",
     brands: [
-      { name: "SRK Consulting", domain: "srk.com" },
-      { name: "Wood Mackenzie", domain: "woodmac.com" },
-      { name: "KPMG", domain: "kpmg.com" },
-      { name: "EY", domain: "ey.com" },
-      { name: "Imperial College", domain: "imperial.ac.uk" },
-      { name: "CRU", domain: "crugroup.com" },
-      { name: "Hatch", domain: "hatch.com" },
-      { name: "Fasken", domain: "fasken.com" },
+      { name: "Fasken", domain: "fasken.com", url: "https://www.fasken.com/en" },
+    ],
+  },
+  {
+    name: "Strategic Partners",
+    note: "Aligned organisations advancing diversity and early-career pathways.",
+    brands: [
+      { name: "Women on Boards", domain: "womenonboards.net" },
+      { name: "Institute of Directors", domain: "iod.com", url: "https://www.iod.com/" },
+      { name: "Young Mining Professionals", domain: "youngminingprofessionals.com" },
+      { name: "Geologize", domain: "geologize.org" },
+      { name: "Minerals Matter", domain: "minerals-matter.co.uk", url: "https://minerals-matter.co.uk/" },
+    ],
+  },
+  {
+    name: "WIM100 2026 Partners",
+    note: "Sponsors of the seventh edition of 100 Global Inspirational Women in Mining.",
+    brands: [
+      { name: "BMO Capital Markets", domain: "bmo.com", url: "https://capitalmarkets.bmo.com/en/" },
+      { name: "BCG", domain: "bcg.com", url: "https://www.bcg.com/" },
+      { name: "Stratum International", domain: "stratum-international.com", url: "https://stratum-international.com/" },
+    ],
+  },
+  {
+    name: "Internships 2026 Partners",
+    note: "Host companies for our 2026 paid internship programme.",
+    brands: [
+      { name: "Britannia Refined Metals", domain: "britanniarefinedmetals.com" },
+      { name: "Mkango Resources", domain: "mkango.ca", url: "https://mkango.ca/" },
+      { name: "International Tin Association", domain: "internationaltin.org", url: "https://www.internationaltin.org/" },
+      { name: "The Copper Mark", domain: "coppermark.org", url: "https://coppermark.org/" },
+      { name: "World Gold Council", domain: "gold.org" },
+    ],
+  },
+  {
+    name: "Media & Conference Partners",
+    note: "Media, conferences and creative partners that amplify the WIM UK voice.",
+    brands: [
+      { name: "Mining Journal", domain: "mining-journal.com" },
+      { name: "FT Live", domain: "live.ft.com" },
+      { name: "Mining Indaba", domain: "miningindaba.com", url: "https://miningindaba.com/" },
+      { name: "UK Mining Conference", domain: "ukminingconference.co.uk" },
+      { name: "Responsible Raw Materials", domain: "responsiblerawmaterials.com" },
+      { name: "LME Week", domain: "lme.com", url: "https://www.lme.com/en/events/lme-week" },
+      { name: "Natural Resources Forum", domain: "naturalresourcesforum.com", url: "https://naturalresourcesforum.com/" },
+      { name: "Aspermont", domain: "aspermont.com" },
+      { name: "Egg Design Group", domain: "egg-design.com" },
+      { name: "Charlotte Knee Photography", domain: "charlotteknee.com" },
+      { name: "Resourcing Tomorrow", domain: "resourcingtomorrow.com" },
+      { name: "London Indaba", domain: "londonindaba.com" },
     ],
   },
 ];
@@ -72,17 +115,17 @@ function Page() {
         kicker="Partners / The Network"
         title={<>The companies powering</>}
         accent="the WIM UK mission."
-        intro="Our partners fund the scholarships, research and events that turn advocacy into change — and that open careers in mining to women who would never otherwise have heard of the industry."
+        intro="Our partners fund the scholarships, research, events and internships that turn advocacy into change."
       />
 
       {TIERS.map((tier, ti) => (
-        <section key={tier.name} className="py-20 px-6 border-t border-rule">
+        <section key={tier.name} className="py-16 lg:py-20 px-6 border-t border-rule">
           <div className="mx-auto max-w-[1200px]">
-            <div className="grid lg:grid-cols-12 gap-10 items-end mb-12">
+            <div className="grid lg:grid-cols-12 gap-10 items-end mb-10">
               <div className="lg:col-span-5 space-y-4">
                 <Kicker label={`0${ti + 1} / ${tier.name}`} />
-                <h2 className="font-display font-semibold text-3xl lg:text-5xl tracking-tight">
-                  {tier.name} partners.
+                <h2 className="font-display font-semibold text-2xl lg:text-4xl tracking-tight">
+                  {tier.name}.
                 </h2>
               </div>
               <p className="lg:col-span-7 text-muted-foreground text-base lg:text-lg leading-relaxed lg:pl-12">
@@ -91,18 +134,29 @@ function Page() {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 border-t border-l border-rule">
-              {tier.brands.map((b, i) => (
-                <motion.div
-                  key={b.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 1.0, delay: 0.1 + i * 0.06, ease: EASE }}
-                  className="aspect-[5/3] border-r border-b border-rule flex flex-col items-center justify-center px-6 bg-card"
-                >
+              {tier.brands.map((b, i) => {
+                const inner = (
                   <BrandLogo name={b.name} domain={b.domain} size={56} />
-                </motion.div>
-              ))}
+                );
+                return (
+                  <motion.div
+                    key={b.name}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ duration: 0.9, delay: 0.05 + i * 0.04, ease: EASE }}
+                    className="aspect-[5/3] border-r border-b border-rule flex flex-col items-center justify-center px-6 bg-card"
+                  >
+                    {b.url ? (
+                      <a href={b.url} target="_blank" rel="noopener noreferrer" className="block">
+                        {inner}
+                      </a>
+                    ) : (
+                      inner
+                    )}
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -117,12 +171,13 @@ function Page() {
             </h3>
             <p className="opacity-80 max-w-xl leading-relaxed">
               Partnership underwrites our scholarships, schools outreach, mentoring and the research that holds the industry accountable.
+              Enquiries — jo.birch@womeninmining.org.uk.
             </p>
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <a href="#" className="inline-flex items-center gap-2 font-display text-[12px] tracking-[0.22em] uppercase border border-background px-6 py-3.5 hover:bg-background hover:text-foreground transition-colors">
+            <Link to="/contact" className="inline-flex items-center gap-2 font-display text-[12px] tracking-[0.22em] uppercase border border-background px-6 py-3.5 hover:bg-background hover:text-foreground transition-colors">
               Talk to the team <ArrowRight className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
