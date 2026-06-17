@@ -69,6 +69,12 @@ const STATS = [
   { v: "6", l: "Glencore women recognised in the WIM100 Global Inspirational Women edition", src: "WIM100 · Glencore" },
 ];
 
+const AUDIENCE_STATS = [
+  { v: "62%", l: "of Gen Z will reject a website with bad branding", src: "mso.net" },
+  { v: "51%", l: "of Gen Alpha discover brands through YouTube & creator-led content", src: "mso.net" },
+  { v: "8 sec", l: "average Gen Z attention span — 1.3 seconds to decide whether to skip", src: "UCAS.com" },
+];
+
 const JOBS: { role: string; company: string; domain: string; place: string }[] = [
   { role: "Head of Sustainability", company: "Anglo American", domain: "angloamerican.com", place: "London, UK" },
   { role: "Senior Mine Geologist", company: "Newmont", domain: "newmont.com", place: "Perth, Australia" },
