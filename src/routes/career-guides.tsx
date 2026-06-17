@@ -68,7 +68,7 @@ function GuidesPage() {
             <article key={g.title} className="grid lg:grid-cols-12 gap-8 border-t border-rule pt-10">
               <div className="lg:col-span-1 font-display text-primary text-sm">0{i + 1}</div>
               <div className="lg:col-span-11 space-y-4">
-                <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">{g.title}</h2>
+                <h3 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">{g.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{g.body}</p>
               </div>
             </article>
