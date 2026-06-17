@@ -52,14 +52,23 @@ function EventsPage() {
       intro="Conferences, dinners and networking events across the year. Membership is complimentary; many events are open to non-members."
     >
       <Section>
-        <figure className="overflow-hidden rounded-2xl border border-rule mb-12">
-          <img
-            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80&auto=format&fit=crop"
-            alt="Audience at an industry conference"
-            loading="lazy"
-            className="w-full h-[280px] lg:h-[380px] object-cover"
-          />
-        </figure>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-4">
+          <div className="lg:col-span-6 space-y-3">
+            <Kicker label="Upcoming" />
+            <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Coming up.</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Conferences, dinners and networking moments across the calendar — from Cornwall to London — open to members and friends of the network.
+            </p>
+          </div>
+          <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule order-first lg:order-last">
+            <img
+              src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=80&auto=format&fit=crop"
+              alt="Audience at an industry conference"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[380px] object-cover"
+            />
+          </figure>
+        </div>
         <div className="space-y-3 mb-10">
           <Kicker label="Upcoming" />
           <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Coming up.</h2>
