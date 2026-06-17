@@ -96,13 +96,15 @@ function HomePage() {
     <div className="min-h-screen bg-background text-foreground">
       <TopBar />
       <Nav />
-      <Hero />
-      <StudentOpportunities />
-      <Callouts />
-      <Wim100Status />
-      <Internships />
-      <LatestNews />
-      <PillarsTeaser />
+      <main>
+        <Hero />
+        <StudentOpportunities />
+        <Callouts />
+        <Wim100Status />
+        <Internships />
+        <LatestNews />
+        <PillarsTeaser />
+      </main>
       <Footer />
     </div>
   );
