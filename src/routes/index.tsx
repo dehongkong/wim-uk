@@ -9,13 +9,49 @@ import { Kicker } from "@/components/site/Kicker";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Women in Mining UK — Advocating for women in mining and metals" },
-      { name: "description", content: "WIM UK is a volunteer non-profit founded in 2006 that advocates for women across the mining and metals industry. 4,000+ community followers. Membership is free." },
-      { property: "og:title", content: "Women in Mining UK" },
+      { title: "Women in Mining UK — Advocating for women in mining" },
+      { name: "description", content: "WIM UK is a volunteer non-profit founded in 2006 advocating for women across mining and metals. 4,000+ followers. Free membership." },
+      { property: "og:title", content: "Women in Mining UK — Advocating for women in the industry" },
       { property: "og:description", content: "Advocating for women in mining and metals since 2006." },
       { property: "og:url", content: "https://wim-uk.lovable.app/" },
     ],
     links: [{ rel: "canonical", href: "https://wim-uk.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "Women in Mining UK",
+              alternateName: "WIM UK",
+              url: "https://wim-uk.lovable.app/",
+              foundingDate: "2006",
+              email: "info@womeninmining.org.uk",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "55 Baker Street",
+                addressLocality: "London",
+                postalCode: "W1U 7EU",
+                addressCountry: "GB",
+              },
+              sameAs: [
+                "https://twitter.com/wim_uk",
+                "https://www.linkedin.com/company/11065163",
+                "https://www.instagram.com/women_in_mining_uk/",
+                "https://www.facebook.com/WomenInMiningUK",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              name: "Women in Mining UK",
+              url: "https://wim-uk.lovable.app/",
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: HomePage,
 });
@@ -60,13 +96,15 @@ function HomePage() {
     <div className="min-h-screen bg-background text-foreground">
       <TopBar />
       <Nav />
-      <Hero />
-      <StudentOpportunities />
-      <Callouts />
-      <Wim100Status />
-      <Internships />
-      <LatestNews />
-      <PillarsTeaser />
+      <main>
+        <Hero />
+        <StudentOpportunities />
+        <Callouts />
+        <Wim100Status />
+        <Internships />
+        <LatestNews />
+        <PillarsTeaser />
+      </main>
       <Footer />
     </div>
   );
@@ -137,8 +175,8 @@ function Hero() {
               transition={{ duration: 1.0, ease: EASE }}
               className="font-display font-semibold text-[2.6rem] sm:text-[3.6rem] lg:text-[5rem] leading-[0.98] tracking-[-0.035em]"
             >
-              Foster an inclusive community{" "}
-              <span className="gradient-text">that amplifies women's voices.</span>
+              Women in Mining UK —{" "}
+              <span className="gradient-text">Advocating for women in mining and metals.</span>
             </motion.h1>
           </div>
           <motion.div

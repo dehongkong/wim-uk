@@ -200,6 +200,7 @@ export function Nav() {
                   onClick={() => setMobileOpen(open ? null : g.label)}
                   className="w-full flex items-center justify-between py-2.5 font-display text-[13px] tracking-wide"
                   aria-expanded={open}
+                  aria-label={`Toggle ${g.label} submenu`}
                 >
                   {g.label}
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`} />

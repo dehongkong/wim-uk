@@ -11,6 +11,20 @@ export const Route = createFileRoute("/wim100/faqs")({
       { property: "og:url", content: "https://wim-uk.lovable.app/wim100/faqs" },
     ],
     links: [{ rel: "canonical", href: "https://wim-uk.lovable.app/wim100/faqs" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
   }),
   component: FaqsPage,
 });

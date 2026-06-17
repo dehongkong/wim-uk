@@ -22,6 +22,25 @@ export const Route = createFileRoute("/news/$slug")({
     links: loaderData
       ? [{ rel: "canonical", href: `https://wim-uk.lovable.app/news/${loaderData.slug}` }]
       : [],
+    scripts: loaderData
+      ? [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: loaderData.title,
+              datePublished: loaderData.date,
+              articleBody: loaderData.body,
+              url: `https://wim-uk.lovable.app/news/${loaderData.slug}`,
+              publisher: {
+                "@type": "Organization",
+                name: "Women in Mining UK",
+              },
+            }),
+          },
+        ]
+      : [],
   }),
   notFoundComponent: () => (
     <PageShell kicker="News" title="Article not found" intro="That news article doesn't exist or has moved.">

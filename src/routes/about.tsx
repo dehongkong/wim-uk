@@ -6,7 +6,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — Women in Mining UK" },
-      { name: "description", content: "Founded in 2006, WIM UK advocates for women across the mining and metals sector through five pillars: Advocate, Thought Leadership, Network, Promote and Celebrate." },
+      { name: "description", content: "Founded in 2006, WIM UK advocates for women across mining and metals through five pillars: Advocate, Lead, Network, Promote, Celebrate." },
       { property: "og:title", content: "About — Women in Mining UK" },
       { property: "og:description", content: "An inclusive community amplifying women's voices across mining and metals." },
       { property: "og:url", content: "https://wim-uk.lovable.app/about" },
@@ -61,7 +61,7 @@ function AboutPage() {
           <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule">
             <img
               src="https://images.pexels.com/photos/8770088/pexels-photo-8770088.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Three women reviewing engineering blueprints together on site"
+              alt="WIM UK members collaborating"
               loading="lazy"
               className="w-full h-[320px] lg:h-[460px] object-cover object-top"
             />

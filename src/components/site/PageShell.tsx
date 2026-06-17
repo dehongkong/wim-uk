@@ -17,8 +17,10 @@ export function PageShell({ kicker, title, accent, intro, children }: Props) {
     <div className="min-h-screen bg-background text-foreground">
       <TopBar />
       <Nav />
-      <PageHero kicker={kicker} title={title} accent={accent} intro={intro} />
-      {children}
+      <main>
+        <PageHero kicker={kicker} title={title} accent={accent} intro={intro} />
+        {children}
+      </main>
       <Footer />
     </div>
   );
