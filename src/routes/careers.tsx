@@ -312,8 +312,9 @@ function Page() {
         kicker="Career Opportunities"
         title={<>Twelve ways into</>}
         accent="the industry."
-        intro="Pick a field. See the roles, the real numbers and the women already in them. Every figure and quote is sourced from a named report or public profile."
+        intro=""
       />
+
 
       <section className="px-6">
         <div className="mx-auto max-w-[1280px] pb-20 lg:pb-24">
