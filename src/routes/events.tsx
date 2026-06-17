@@ -23,10 +23,20 @@ export const Route = createFileRoute("/events")({
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const EVENTS = [
-  { date: "OCT 14", title: "Annual Dinner 2026", place: "The Savoy, London", note: "An evening with industry leaders, partners and the WIM UK community." },
-  { date: "NOV 02", title: "Critical Minerals Forum", place: "Imperial College, London", note: "Roundtable on supply-chain resilience and the role of women leaders." },
-  { date: "JAN 22", title: "Mentorship Launch", place: "Online", note: "Kick-off for the 2026 mentorship cohort, pairing 120 women across the industry." },
-  { date: "MAR 09", title: "International Women's Day Breakfast", place: "Mansion House, London", note: "Cross-industry breakfast hosted with partner chapters." },
+  {
+    date: "JUN 10",
+    title: "UK Mining Conference in Cornwall",
+    place: "Cornwall",
+    note: "Two-day conference (10–11 June) on sustainable mining, critical minerals and the energy transition. WIM UK is a conference partner.",
+    url: "https://ukminingconference.co.uk/apply-to-participate/",
+  },
+  {
+    date: "JUL 08",
+    title: "WIM UK Summer Drinks Reception",
+    place: "Bird & Bird LLP, London",
+    note: "Annual summer drinks with the WIM UK Board, EXCO, volunteers and partners. 6:00–8:00 PM. Registration essential.",
+    url: "https://www.eventbrite.com/e/1980174314680?aff=oddtdtcreator",
+  },
 ];
 
 function Page() {
