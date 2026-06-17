@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Kicker } from "./Kicker";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -13,16 +13,12 @@ type Props = {
 
 export function PageHero({ kicker, title, accent, intro }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const lineWidth = useTransform(scrollYProgress, [0, 0.5], ["0%", "100%"]);
 
   return (
     <section ref={ref} className="py-24 lg:py-32 px-6">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid lg:grid-cols-12 gap-12 items-end">
+
           <div className="lg:col-span-8 space-y-7">
             <motion.div
               initial={{ opacity: 0 }}
@@ -55,8 +51,6 @@ export function PageHero({ kicker, title, accent, intro }: Props) {
           )}
         </div>
 
-
-        <motion.div style={{ width: lineWidth }} className="h-px bg-foreground/30 mt-16" />
       </div>
     </section>
   );
