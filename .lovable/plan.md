@@ -1,30 +1,31 @@
-## Problem
+## Problems
 
-The current photos are generic studio portraits (often cropped to half-face) and have nothing to do with mining. Need: **women in mining contexts**, **full face visible**, **unique per page**.
+1. **WIM100 sub-pages render the parent page.** `/wim100/faqs` and `/wim100/timeline` route files exist, but the URL `/wim100/timeline` still shows the WIM100 overview content. Cause: `wim100.tsx` is being treated as a layout (it has children: `wim100.faqs.tsx`, `wim100.timeline.tsx`) but its component doesn't render `<Outlet />`. So the parent leaf component swallows the child output.
+2. **Join Us button** in the nav links to `/contact`, which is a long contact-directory page. The user expects a real "Join Us" landing experience, not a list of departments.
 
-## Approach
+## Fix
 
-### 1. Source mining-context photos of women
-Search Unsplash specifically for women in: hard hats, hi-vis vests, on mine sites, in core/sample labs, geologists in the field, engineers reviewing site plans, women operating heavy equipment, women in workshop/refinery settings. Studio "businesswoman" headshots are out — those are the "mugshots" the user is rejecting.
+### 1. Split WIM100 into layout + index
 
-For each candidate Unsplash ID I'll:
-- Fetch the raw image first with `curl` and inspect with `image_tools--zoom_image` to confirm: (a) it's a woman, (b) face is fully in frame, (c) clear mining/industrial context.
-- Only use IDs that pass all three checks. Discard the rest.
+- Rename `src/routes/wim100.tsx` → `src/routes/wim100.index.tsx` (keeps `createFileRoute("/wim100")` and the existing overview UI untouched).
+- Create a new minimal layout `src/routes/wim100.tsx` that exports a route at `/wim100` whose component is just `<Outlet />`.
 
-### 2. Framing so faces aren't cropped
-- Use `object-cover` with `object-[center_top]` or `object-center` based on where the subject sits in each photo.
-- Use a less tall container (e.g. `aspect-[4/3]` or `h-[340px]`) instead of forcing very wide crops that chop heads.
-- For images where the woman is off-centre, add `object-[position]` Tailwind arbitrary values per image.
+After this, `/wim100` renders the overview (from `wim100.index.tsx`), `/wim100/faqs` renders the FAQ page, and `/wim100/timeline` renders the timeline page — all three sub-routes work independently.
 
-### 3. Pages to update (all 17 currently with photos)
-Replace every image on: index (news cover), about, wim100, events, students, internships, global-outreach, wimvoice, team, partners, education, career-guides, case-studies, media, news, reports, galleries. Each gets a unique mining-context woman photo.
+No content changes to the existing overview, FAQ, or timeline pages.
 
-### 4. Verification step (non-skippable)
-After edits, take browser screenshots of each affected page at the current mobile viewport and at desktop, then `image_tools--zoom_image` onto the photo region to confirm full face + mining context. If any photo fails the check, swap it and re-verify before declaring done.
+### 2. Add a dedicated Join Us page
 
-### 5. Update alt text
-Alt text describes the actual scene (e.g. "Woman geologist inspecting drill core on site") — not generic "woman professional".
+- Create `src/routes/join.tsx` at path `/join` with `head()` metadata (title, description, og tags) and a focused membership/get-involved page:
+  - Intro: who WIM UK is and why to join (volunteers, members, partners, students).
+  - Three pathways as cards with CTAs to existing routes: **Become a member / volunteer** → mailto info@, **Partner with us** → `/partners`, **Students & scholarships** → `/students`.
+  - "Stay in touch" section: newsletter signup placeholder (mailto link to info@) + social links.
+  - Final "Department contacts" CTA linking to `/contact` for users who want a specific team.
+- Update `src/components/site/Nav.tsx`: change the `Join Us` button's `to` from `/contact` to `/join`. Mobile/tablet behaviour unchanged.
+
+Page uses the existing `PageShell` + `Section` + `Kicker` components so it matches site styling. Single mining-context woman photo from the existing unused-image pool (no duplicates with current 17 photos) to keep the photo-coverage rule.
 
 ## Out of scope
-- No layout changes beyond image src, alt, height/object-position.
-- No new pages, no copy changes.
+
+- No copy or layout changes to `/wim100`, `/wim100/faqs`, `/wim100/timeline`, `/partners`, or `/contact`.
+- No new backend / forms — newsletter signup is a mailto link for now.

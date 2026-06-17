@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
 import { Kicker } from "@/components/site/Kicker";
 
-export const Route = createFileRoute("/wim100")({
+export const Route = createFileRoute("/wim100/")({
   head: () => ({
     meta: [
       { title: "WIM100 — 100 Global Inspirational Women in Mining" },
