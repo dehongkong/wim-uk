@@ -77,40 +77,12 @@ function CaseStudiesPage() {
       intro="Verified research, parliamentary inquiries and industry disclosures. Every entry links to the original publisher — nothing here is paraphrased without a citation."
     >
       <Section>
-        <Kicker label="Featured case study" />
-        <a
-          href={CASE_STUDIES[0].url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 block rounded-2xl border border-rule bg-card p-10 lg:p-14 grid lg:grid-cols-12 gap-10 items-end hover:border-primary/40 transition-colors group"
-        >
-          <div className="lg:col-span-8 space-y-5">
-            <div className="kicker text-primary">{CASE_STUDIES[0].kicker} · {CASE_STUDIES[0].date}</div>
-            <h3 className="font-display text-3xl lg:text-5xl font-semibold leading-[1.05] tracking-tight">
-              {CASE_STUDIES[0].title}.
-            </h3>
-            <p className="text-muted-foreground text-base lg:text-lg leading-relaxed max-w-2xl">
-              {CASE_STUDIES[0].body}
-            </p>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-display">
-              Source: {CASE_STUDIES[0].source}
-            </p>
-          </div>
-          <div className="lg:col-span-4 lg:text-right">
-            <span className="inline-flex items-center gap-2 font-display text-[12px] tracking-[0.22em] uppercase text-primary group-hover:gap-3 transition-all">
-              Read the report <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </div>
-        </a>
-      </Section>
-
-      <Section>
         <div className="space-y-3 mb-10">
           <Kicker label="All studies" />
           <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Research, reviews and inquiries.</h2>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {CASE_STUDIES.slice(1).map((a) => (
+          {CASE_STUDIES.map((a) => (
             <a
               key={a.title}
               href={a.url}
