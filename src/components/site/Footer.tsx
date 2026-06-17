@@ -116,7 +116,7 @@ export function Footer() {
           <p>© 2026 Women in Mining UK. All rights reserved.</p>
           <div className="flex flex-wrap gap-6">
             {LEGAL.map((l) => (
-              <Link key={l.to} to={l.to} className="hover:text-primary">
+              <Link key={l.to} to={l.to as never} className="hover:text-primary">
                 {l.label}
               </Link>
             ))}
