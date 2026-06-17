@@ -16,11 +16,16 @@ export const Route = createFileRoute("/education")({
   component: EducationPage,
 });
 
-const HUB = [
-  { to: "/students" as const, kicker: "Scholarships", title: "Students & Graduates", body: "Postgraduate scholarships at St Andrews, Imperial College and Camborne School of Mines, plus UK university student chapters and the internship blog archive." },
+const FEATURED = [
   { to: "/internships" as const, kicker: "Internships 2026", title: "Paid summer placements", body: "Five 6–8 week paid internships with Britannia Refined Metals, Mkango Resources, ITA, The Copper Mark and World Gold Council." },
+  { to: "/students" as const, kicker: "Scholarships", title: "Students & Graduates", body: "Postgraduate scholarships at St Andrews, Imperial College and Camborne School of Mines, plus UK university student chapters and the internship blog archive." },
+];
+
+const HUB = [
   { to: "/career-guides" as const, kicker: "Career Guides", title: "Practical resources", body: "CV writing, networking, researching the job market and presentation skills — written for students entering mining." },
   { to: "/careers" as const, kicker: "Career Opportunities", title: "Careers in mining", body: "Why the sector needs women, and the roles, employers and entry routes that exist today." },
+  { to: "/wimvoice" as const, kicker: "#WIMvoice", title: "Speaker programme", body: "Increase female speaker representation on the global mining conference circuit and access presentation coaching." },
+  { to: "/global-outreach" as const, kicker: "Global Outreach", title: "30+ sister organisations", body: "WIM UK works with peer Women in Mining bodies worldwide." },
 ];
 
 function EducationPage() {
@@ -31,6 +36,18 @@ function EducationPage() {
       accent="to first role."
       intro="WIM UK runs scholarships, paid internships, career guides and university chapters to bring more women into the mining and metals industry."
     >
+      <Section>
+        <div className="grid md:grid-cols-2 gap-6">
+          {FEATURED.map((h) => (
+            <Link key={h.to} to={h.to} className="group border-2 border-primary/30 rounded-2xl p-8 bg-card hover:border-primary transition-all block">
+              <div className="kicker text-primary mb-3">{h.kicker} →</div>
+              <h2 className="font-display font-semibold text-2xl lg:text-3xl tracking-tight">{h.title}</h2>
+              <p className="mt-3 text-muted-foreground leading-relaxed">{h.body}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
       <Section>
         <div className="grid md:grid-cols-2 gap-6">
           {HUB.map((h) => (
