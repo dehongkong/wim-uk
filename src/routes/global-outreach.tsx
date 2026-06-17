@@ -1,108 +1,103 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { Globe } from "lucide-react";
-import { TopBar } from "@/components/site/TopBar";
-import { Nav } from "@/components/site/Nav";
-import { Footer } from "@/components/site/Footer";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { PageShell, Section } from "@/components/site/PageShell";
 import { Kicker } from "@/components/site/Kicker";
-import { PageHero } from "@/components/site/PageHero";
-
 
 export const Route = createFileRoute("/global-outreach")({
   head: () => ({
     meta: [
       { title: "Global Outreach — Women in Mining UK" },
-      { name: "description", content: "WIM UK partners with sister chapters and networks across four continents to advance women in mining globally." },
+      { name: "description", content: "The Global Outreach Committee connects WIM UK with sister organisations, industry associations and government bodies worldwide — and supports the formation of new grassroots WIM groups." },
       { property: "og:title", content: "Global Outreach — Women in Mining UK" },
-      { property: "og:description", content: "A worldwide network of women in mining chapters and partners." },
+      { property: "og:description", content: "Connecting WIM UK with the global mining network." },
+      { property: "og:url", content: "https://wim-uk.lovable.app/global-outreach" },
     ],
+    links: [{ rel: "canonical", href: "https://wim-uk.lovable.app/global-outreach" }],
   }),
-  component: Page,
+  component: GlobalPage,
 });
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-const REGIONS = [
-  { name: "Africa", chapters: ["South Africa", "Ghana", "Tanzania", "DRC", "Zambia"], n: "01" },
-  { name: "Americas", chapters: ["Canada", "USA", "Brazil", "Chile", "Peru"], n: "02" },
-  { name: "Asia-Pacific", chapters: ["Australia", "Indonesia", "Mongolia", "Philippines"], n: "03" },
-  { name: "Europe", chapters: ["United Kingdom", "Sweden", "Finland", "Spain", "Portugal"], n: "04" },
+const NETWORK = [
+  { name: "WIM Canada", url: "https://wimcanada.org" },
+  { name: "WIM Chile", url: "https://womeninminingchile.cl" },
+  { name: "WIM Guinée", url: "https://wimowa.org/guinee" },
+  { name: "WIM Nigeria", url: "https://wimng.org" },
+  { name: "WIM South Africa", url: "https://wimsa.org.za" },
+  { name: "AusIMM", url: "https://ausimm.com" },
+  { name: "WIM Mongolia", url: "https://wimmongolia.org" },
+  { name: "WIM Mexico", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM & Resources Singapore", url: "https://wimarsg.com" },
+  { name: "WIMWA / Australia", url: "https://womeninmining.com" },
+  { name: "WIMARQ / Queensland", url: "https://womeninminingqueensland.com" },
+  { name: "Women's Mining Coalition / USA", url: "https://wmc-usa.org" },
+  { name: "WIM Senegal", url: "https://wimsenegal.org" },
+  { name: "WIM Spain", url: "https://www.facebook.com/" },
+  { name: "WIM USA", url: "https://womeninmining.us" },
+  { name: "Straterra WENNZ / NZ", url: "https://straterra.co.nz" },
+  { name: "WIM Peru", url: "https://wimperu.org" },
+  { name: "WIM Colombia", url: "https://www.linkedin.com" },
+  { name: "WIM Ghana", url: "https://wimghana.org" },
+  { name: "Guyana Women Miners Org.", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Brasil", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "Global Mining Association of China", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM West Africa", url: "https://wimowa.org" },
+  { name: "Niger AFSIEN", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "Euromines", url: "https://www.euromines.org" },
+  { name: "WIM Benin", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Russia", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Togo", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Burkina Faso", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Mali", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Côte d'Ivoire", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Sierra Leone", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Guinea Bissau", url: "https://www.womeninmining.org.uk/global-outreach/" },
+  { name: "WIM Kazakhstan", url: "https://www.womeninmining.org.uk/global-outreach/" },
 ];
 
-function Page() {
+function GlobalPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <TopBar />
-      <Nav />
-      <PageHero
-        kicker="Global Outreach / Worldwide"
-        title={<>One network,</>}
-        accent="four continents."
-        intro="WIM UK works alongside sister chapters and partner organisations to make sure progress for women in mining is a global standard, not a regional exception."
-      />
-
-
-      <section className="py-24 px-6 bg-secondary border-y border-rule">
-        <div className="mx-auto max-w-[1200px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {REGIONS.map((r, i) => {
-              const isLarge = i === 0 || i === 3;
-              return (
-                <motion.article
-                  key={r.name}
-                  initial={{ opacity: 0, y: 40, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 1.1, delay: 0.15 + i * 0.12, ease: EASE }}
-                  whileHover={{ y: -6 }}
-                  className={`group relative rounded-2xl border border-rule overflow-hidden ${
-                    isLarge ? "bg-primary/[0.04] p-10 sm:p-12" : "bg-card p-8 sm:p-10"
-                  }`}
-                >
-                  <span className="absolute top-4 right-6 text-[88px] font-display font-bold leading-none text-foreground/[0.045]">
-                    {r.n}
-                  </span>
-                  <div className="relative z-10">
-                    <div className="mb-6 w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center">
-                      <Globe className="w-5 h-5 text-primary" />
-                    </div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
-                      {r.name}
-                    </h3>
-                    <ul className="mt-5 space-y-1.5 text-[15px] text-muted-foreground">
-                      {r.chapters.map((c) => (
-                        <li key={c} className="flex items-center gap-3">
-                          <span className="h-px w-4 bg-primary" /> {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.article>
-              );
-            })}
+    <PageShell
+      kicker="Global Outreach"
+      title="A worldwide"
+      accent="network."
+      intro="The Global Outreach Committee forges relationships with WIM groups, industry associations and government bodies worldwide — and supports the establishment of new grassroots national and regional WIM groups."
+    >
+      <Section>
+        <div className="grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5 space-y-4">
+            <Kicker label="What we do" />
+            <h2 className="font-display font-semibold text-3xl tracking-tight">More than 30 partner organisations.</h2>
+          </div>
+          <div className="lg:col-span-7 text-muted-foreground leading-relaxed space-y-4">
+            <p>The Global Outreach Committee is also responsible for the WIM100 publications, maintains the global mining events calendar and curates the #WIMvoice speakers list.</p>
+            <p>
+              Connect with us —{" "}
+              <a href="mailto:globaloutreach@womeninmining.org.uk" className="text-primary underline underline-offset-4">
+                globaloutreach@womeninmining.org.uk
+              </a>
+            </p>
+            <p>
+              Explore <Link to="/wimvoice" className="text-primary underline underline-offset-4">#WIMvoice</Link> and the{" "}
+              <Link to="/wim100" className="text-primary underline underline-offset-4">WIM100 publication</Link>.
+            </p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="py-24 px-6">
-        <div className="mx-auto max-w-[1200px] text-center space-y-6">
-          <div className="flex justify-center"><Kicker label="Sister Chapters" /></div>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
-            className="font-display font-semibold text-3xl lg:text-5xl tracking-tight max-w-[22ch] mx-auto"
-          >
-            Local networks, <span className="gradient-text">global momentum.</span>
-          </motion.h2>
-          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto">
-            WIM UK collaborates with more than 30 affiliated chapters worldwide, sharing research, programming and policy work to accelerate change in every jurisdiction.
-          </p>
+      <Section>
+        <div className="space-y-3 mb-10">
+          <Kicker label="Network" />
+          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Sister organisations.</h2>
         </div>
-      </section>
-
-      <Footer />
-    </div>
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {NETWORK.map((o) => (
+            <li key={o.name}>
+              <a href={o.url} target="_blank" rel="noopener noreferrer" className="block border border-rule rounded-lg px-5 py-4 font-display text-sm bg-card hover:border-foreground/40 transition-colors">
+                {o.name} →
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </PageShell>
   );
 }
