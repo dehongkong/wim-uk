@@ -45,11 +45,45 @@ const PROGRAMMES = [
   },
 ];
 
-const SCHOLARSHIPS = [
+const SCHOLARSHIPS: { name: string; amount: string; who: string; deadline: string; url?: string }[] = [
+  {
+    name: "MSc Applied Environmental Sciences — University of St Andrews",
+    amount: "Tuition support",
+    who: "Postgraduates entering the WIM UK award at St Andrews",
+    deadline: "16 Jun",
+    url: "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/environmental-science-msc-awards---women-in-mining-wim-uk/",
+  },
   { name: "WIM UK Undergraduate Bursary", amount: "£8,000", who: "UK undergraduates · 3 awarded annually", deadline: "Apr 2026" },
   { name: "Critical Minerals MSc Scholarship", amount: "£12,000", who: "Postgraduates in critical-mineral fields", deadline: "Jun 2026" },
   { name: "Paid Summer Internship Programme", amount: "10 weeks · paid", who: "First & second-year undergraduates", deadline: "Feb 2026" },
   { name: "Schools Mentor Match", amount: "Free", who: "Year 12 & 13 students considering STEM", deadline: "Rolling" },
+];
+
+const INTERNSHIP_BLOGS = [
+  {
+    year: "2025",
+    host: "Circulor",
+    name: "Iris Aïcha MacMillan Baker",
+    excerpt:
+      "Two months at Circulor, a startup tracing raw materials through the EV battery supply chain — fieldwork, data and a first look at responsible sourcing in practice.",
+    url: "https://www.womeninmining.org.uk/2025-summer-internship-at-circulor-iris-aicha-macmillan-baker/",
+  },
+  {
+    year: "2025",
+    host: "International Tin Association",
+    name: "Defne Abali",
+    excerpt:
+      "Eight weeks mapping global tin resources at the ITA — building a public-facing dataset and learning the policy side of a critical mineral.",
+    url: "https://www.womeninmining.org.uk/2025-summer-internship-at-international-tin-association-defne-abali-2/",
+  },
+  {
+    year: "2024",
+    host: "The Copper Mark",
+    name: "Emily Falconer",
+    excerpt:
+      "Outreach and research at The Copper Mark, the assurance framework for responsible copper production — reflections on standards, audits and trust.",
+    url: "https://www.womeninmining.org.uk/women-in-mining-uk-2024-summer-internship-at-the-copper-mark-emily-falconer/",
+  },
 ];
 
 function Page() {
