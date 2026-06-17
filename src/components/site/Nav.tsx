@@ -34,6 +34,7 @@ const GROUPS: Group[] = [
       { label: "Education overview", to: "/education", featured: true },
       { label: "Scholarships & Students", to: "/students", featured: true },
       { label: "#WIMvoice", to: "/wimvoice" },
+      { label: "History of Women in Mining", to: "/education/history-of-women-in-mining" },
     ],
   },
   {
