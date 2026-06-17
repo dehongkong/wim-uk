@@ -22,8 +22,7 @@ const FEATURED = [
 ];
 
 const HUB = [
-  { to: "/career-guides" as const, kicker: "Career Guides", title: "Practical resources", body: "CV writing, networking, researching the job market and presentation skills — written for students entering mining." },
-  { to: "/careers" as const, kicker: "Career Opportunities", title: "Careers in mining", body: "Why the sector needs women, and the roles, employers and entry routes that exist today." },
+  { to: "/careers" as const, kicker: "Career Opportunities", title: "Careers in mining", body: "Why the sector needs women, plus the industries, roles, employers and entry routes that exist today." },
   { to: "/wimvoice" as const, kicker: "#WIMvoice", title: "Speaker programme", body: "Increase female speaker representation on the global mining conference circuit and access presentation coaching." },
   { to: "/global-outreach" as const, kicker: "Global Outreach", title: "30+ sister organisations", body: "WIM UK works with peer Women in Mining bodies worldwide." },
 ];
