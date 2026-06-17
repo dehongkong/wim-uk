@@ -36,6 +36,7 @@ import { Route as Wim100IndexRouteImport } from './routes/wim100.index'
 import { Route as Wim100TimelineRouteImport } from './routes/wim100.timeline'
 import { Route as Wim100FaqsRouteImport } from './routes/wim100.faqs'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
+import { Route as EducationHistoryOfWomenInMiningRouteImport } from './routes/education.history-of-women-in-mining'
 
 const WimvoiceRoute = WimvoiceRouteImport.update({
   id: '/wimvoice',
@@ -172,6 +173,12 @@ const NewsSlugRoute = NewsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => NewsRoute,
 } as any)
+const EducationHistoryOfWomenInMiningRoute =
+  EducationHistoryOfWomenInMiningRouteImport.update({
+    id: '/history-of-women-in-mining',
+    path: '/history-of-women-in-mining',
+    getParentRoute: () => EducationRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -181,7 +188,7 @@ export interface FileRoutesByFullPath {
   '/case-studies': typeof CaseStudiesRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/contact': typeof ContactRoute
-  '/education': typeof EducationRoute
+  '/education': typeof EducationRouteWithChildren
   '/events': typeof EventsRoute
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/wim100': typeof Wim100RouteWithChildren
   '/wimvoice': typeof WimvoiceRoute
+  '/education/history-of-women-in-mining': typeof EducationHistoryOfWomenInMiningRoute
   '/news/$slug': typeof NewsSlugRoute
   '/wim100/faqs': typeof Wim100FaqsRoute
   '/wim100/timeline': typeof Wim100TimelineRoute
@@ -210,7 +218,7 @@ export interface FileRoutesByTo {
   '/case-studies': typeof CaseStudiesRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/contact': typeof ContactRoute
-  '/education': typeof EducationRoute
+  '/education': typeof EducationRouteWithChildren
   '/events': typeof EventsRoute
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
@@ -225,6 +233,7 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/wimvoice': typeof WimvoiceRoute
+  '/education/history-of-women-in-mining': typeof EducationHistoryOfWomenInMiningRoute
   '/news/$slug': typeof NewsSlugRoute
   '/wim100/faqs': typeof Wim100FaqsRoute
   '/wim100/timeline': typeof Wim100TimelineRoute
@@ -239,7 +248,7 @@ export interface FileRoutesById {
   '/case-studies': typeof CaseStudiesRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/contact': typeof ContactRoute
-  '/education': typeof EducationRoute
+  '/education': typeof EducationRouteWithChildren
   '/events': typeof EventsRoute
   '/galleries': typeof GalleriesRoute
   '/global-outreach': typeof GlobalOutreachRoute
@@ -255,6 +264,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/wim100': typeof Wim100RouteWithChildren
   '/wimvoice': typeof WimvoiceRoute
+  '/education/history-of-women-in-mining': typeof EducationHistoryOfWomenInMiningRoute
   '/news/$slug': typeof NewsSlugRoute
   '/wim100/faqs': typeof Wim100FaqsRoute
   '/wim100/timeline': typeof Wim100TimelineRoute
@@ -286,6 +296,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/wim100'
     | '/wimvoice'
+    | '/education/history-of-women-in-mining'
     | '/news/$slug'
     | '/wim100/faqs'
     | '/wim100/timeline'
@@ -314,6 +325,7 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/wimvoice'
+    | '/education/history-of-women-in-mining'
     | '/news/$slug'
     | '/wim100/faqs'
     | '/wim100/timeline'
@@ -343,6 +355,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/wim100'
     | '/wimvoice'
+    | '/education/history-of-women-in-mining'
     | '/news/$slug'
     | '/wim100/faqs'
     | '/wim100/timeline'
@@ -357,7 +370,7 @@ export interface RootRouteChildren {
   CaseStudiesRoute: typeof CaseStudiesRoute
   CodeOfConductRoute: typeof CodeOfConductRoute
   ContactRoute: typeof ContactRoute
-  EducationRoute: typeof EducationRoute
+  EducationRoute: typeof EducationRouteWithChildren
   EventsRoute: typeof EventsRoute
   GalleriesRoute: typeof GalleriesRoute
   GlobalOutreachRoute: typeof GlobalOutreachRoute
@@ -566,8 +579,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsSlugRouteImport
       parentRoute: typeof NewsRoute
     }
+    '/education/history-of-women-in-mining': {
+      id: '/education/history-of-women-in-mining'
+      path: '/history-of-women-in-mining'
+      fullPath: '/education/history-of-women-in-mining'
+      preLoaderRoute: typeof EducationHistoryOfWomenInMiningRouteImport
+      parentRoute: typeof EducationRoute
+    }
   }
 }
+
+interface EducationRouteChildren {
+  EducationHistoryOfWomenInMiningRoute: typeof EducationHistoryOfWomenInMiningRoute
+}
+
+const EducationRouteChildren: EducationRouteChildren = {
+  EducationHistoryOfWomenInMiningRoute: EducationHistoryOfWomenInMiningRoute,
+}
+
+const EducationRouteWithChildren = EducationRoute._addFileChildren(
+  EducationRouteChildren,
+)
 
 interface NewsRouteChildren {
   NewsSlugRoute: typeof NewsSlugRoute
@@ -602,7 +634,7 @@ const rootRouteChildren: RootRouteChildren = {
   CaseStudiesRoute: CaseStudiesRoute,
   CodeOfConductRoute: CodeOfConductRoute,
   ContactRoute: ContactRoute,
-  EducationRoute: EducationRoute,
+  EducationRoute: EducationRouteWithChildren,
   EventsRoute: EventsRoute,
   GalleriesRoute: GalleriesRoute,
   GlobalOutreachRoute: GlobalOutreachRoute,

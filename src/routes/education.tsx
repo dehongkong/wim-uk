@@ -25,6 +25,7 @@ const HUB = [
   { to: "/careers" as const, kicker: "Career Opportunities", title: "Careers in mining", body: "Why the sector needs women, plus the industries, roles, employers and entry routes that exist today." },
   { to: "/wimvoice" as const, kicker: "#WIMvoice", title: "Speaker programme", body: "Increase female speaker representation on the global mining conference circuit and access presentation coaching." },
   { to: "/global-outreach" as const, kicker: "Global Outreach", title: "30+ sister organisations", body: "WIM UK works with peer Women in Mining bodies worldwide." },
+  { to: "/education/history-of-women-in-mining" as const, kicker: "History", title: "Women in mining: a history", body: "From pre-1842 coal pits and pit brow lasses to the modern era of women in geology, engineering and leadership." },
 ];
 
 function EducationPage() {
