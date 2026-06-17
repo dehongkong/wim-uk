@@ -61,10 +61,12 @@ const SCHOLARSHIPS = [
 ];
 
 const STATS = [
-  { v: "4×", l: "global lithium demand by 2040" },
-  { v: "2×", l: "copper demand by 2035" },
-  { v: "70%", l: "of cobalt used in clean-energy tech" },
-  { v: "3 bn t", l: "of minerals needed for net-zero" },
+  { v: "26%", l: "of Anglo American's total workforce are women", src: "Anglo American · Sustainability Report" },
+  { v: "34%", l: "of management positions at Anglo American held by women", src: "Anglo American · Sustainability Report" },
+  { v: "12–24%", l: "women across Teck Resources' workforce — upward trend (2011–2025)", src: "Teck Resources · ESG disclosures" },
+  { v: "33%", l: "women on the executive committee at Glencore's Cerrejón mine, Colombia", src: "Glencore · Cerrejón" },
+  { v: "90%", l: "of women in mining report no sexual harassment — vs 45% in finance", src: "EY · Women in Mining report" },
+  { v: "6", l: "Glencore women recognised in the WIM100 Global Inspirational Women edition", src: "WIM100 · Glencore" },
 ];
 
 const JOBS: { role: string; company: string; domain: string; place: string }[] = [
@@ -276,14 +278,17 @@ function Page() {
       <section className="px-6 border-t border-rule bg-foreground text-background">
         <div className="mx-auto max-w-[1200px] py-24 grid lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6 space-y-6">
-            <div className="kicker opacity-70">05 — Why it matters</div>
+            <div className="kicker opacity-70">05 — Why it matters · Sourced from partners</div>
             <h2 className="font-display font-semibold text-3xl lg:text-5xl leading-[1.05] tracking-tight">
-              The materials of the energy transition come from mining.
+              Real numbers from inside the industry.
             </h2>
             <p className="opacity-75 text-lg leading-relaxed max-w-lg">
-              Net-zero is a materials problem before it is anything else.
-              Lithium, copper, cobalt, nickel, rare earths — every one of them
-              comes out of the ground. The question is who decides how.
+              Every figure below is drawn directly from a WIM UK partner's own
+              public disclosures — not estimates, not industry averages. This is
+              where the sector is today, and where it still has to go.
+            </p>
+            <p className="text-xs uppercase tracking-[0.18em] opacity-60">
+              Sources cited per figure
             </p>
           </div>
 
@@ -295,10 +300,13 @@ function Page() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.0, delay: 0.15 + i * 0.1, ease: EASE }}
-                className="bg-foreground p-8"
+                className="bg-foreground p-8 flex flex-col"
               >
-                <div className="font-display text-5xl lg:text-6xl font-semibold tracking-tight">{s.v}</div>
-                <div className="mt-3 text-sm opacity-75 leading-snug">{s.l}</div>
+                <div className="font-display text-4xl lg:text-5xl font-semibold tracking-tight">{s.v}</div>
+                <div className="mt-3 text-sm opacity-80 leading-snug flex-1">{s.l}</div>
+                <div className="mt-4 pt-3 border-t border-background/20 text-[10px] uppercase tracking-[0.16em] opacity-60">
+                  {s.src}
+                </div>
               </motion.div>
             ))}
           </div>
