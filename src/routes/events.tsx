@@ -58,11 +58,11 @@ function Page() {
             <div className="lg:col-span-6 space-y-4">
               <Kicker label="Featured / Next Up" />
               <h2 className="font-display font-semibold text-3xl lg:text-5xl tracking-tight">
-                Annual Dinner <span className="gradient-text">2026.</span>
+                Summer Drinks <span className="gradient-text">Reception.</span>
               </h2>
             </div>
             <p className="lg:col-span-6 text-muted-foreground text-base lg:text-lg leading-relaxed">
-              The centrepiece of the WIM UK calendar — 600 leaders, partners and rising voices across mining and metals, in one room for one night.
+              Please join us for our annual summer drinks event, kindly hosted this year by Bird &amp; Bird LLP. Meet the WIM UK Board, EXCO, volunteers and partners. Tickets are limited and allocated first come, first served.
             </p>
           </div>
 
@@ -74,16 +74,21 @@ function Page() {
             className="rounded-2xl bg-foreground text-background p-10 lg:p-16 grid lg:grid-cols-12 gap-10"
           >
             <div className="lg:col-span-3 space-y-3">
-              <div className="font-display text-5xl lg:text-6xl font-bold tracking-tight">14<span className="gradient-text">.10</span></div>
-              <div className="kicker opacity-70">October 2026</div>
+              <div className="font-display text-5xl lg:text-6xl font-bold tracking-tight">08<span className="gradient-text">.07</span></div>
+              <div className="kicker opacity-70">July 2026 · 6–8 PM</div>
             </div>
             <div className="lg:col-span-6 space-y-3">
-              <h3 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight">A night for the network.</h3>
-              <p className="opacity-80 max-w-md">Black tie. Keynote by the WIM100 honoree of the year. Hosted at The Savoy.</p>
+              <h3 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight">Bird &amp; Bird LLP, London.</h3>
+              <p className="opacity-80 max-w-md">12 New Fetter Lane, London EC4A 1JP. Event may be recorded and photographed.</p>
             </div>
             <div className="lg:col-span-3 flex lg:items-end lg:justify-end">
-              <a href="#" className="inline-flex items-center gap-2 font-display text-[11px] tracking-[0.22em] uppercase border border-background/80 rounded-full px-5 py-3 hover:bg-background hover:text-foreground transition-colors">
-                Reserve a table <ArrowRight className="w-3.5 h-3.5" />
+              <a
+                href="https://www.eventbrite.com/e/1980174314680?aff=oddtdtcreator"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-display text-[11px] tracking-[0.22em] uppercase border border-background/80 rounded-full px-5 py-3 hover:bg-background hover:text-foreground transition-colors"
+              >
+                RSVP on Eventbrite <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </motion.div>
