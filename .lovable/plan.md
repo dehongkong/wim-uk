@@ -1,31 +1,23 @@
-## Problems
+## Plan
 
-1. **WIM100 sub-pages render the parent page.** `/wim100/faqs` and `/wim100/timeline` route files exist, but the URL `/wim100/timeline` still shows the WIM100 overview content. Cause: `wim100.tsx` is being treated as a layout (it has children: `wim100.faqs.tsx`, `wim100.timeline.tsx`) but its component doesn't render `<Outlet />`. So the parent leaf component swallows the child output.
-2. **Join Us button** in the nav links to `/contact`, which is a long contact-directory page. The user expects a real "Join Us" landing experience, not a list of departments.
+1. **Stop using favicon-style logo fetching for partner cards**
+   - Update the partner-logo component so it can render curated SVG/asset logos first, instead of blurry external favicon images.
+   - Keep a text fallback only when a proper logo is unavailable.
 
-## Fix
+2. **Add sharp logo overrides for the visible partner list**
+   - Start with the logo called out in the screenshot: **British Gypsum**.
+   - Add curated SVG-style logo data/markup for other partner logos that currently render blurry from the generic fetcher.
+   - Keep each logo centered, fully visible, and sized consistently within the grid.
 
-### 1. Split WIM100 into layout + index
+3. **Fix partner links while touching the data**
+   - Ensure each partner logo links to the real partner website where known, including British Gypsum.
+   - Avoid linking logo cards to irrelevant/profile/mugshot-style sources.
 
-- Rename `src/routes/wim100.tsx` → `src/routes/wim100.index.tsx` (keeps `createFileRoute("/wim100")` and the existing overview UI untouched).
-- Create a new minimal layout `src/routes/wim100.tsx` that exports a route at `/wim100` whose component is just `<Outlet />`.
+4. **Verify the partners page visually**
+   - Check the `/partners` page after implementation and confirm the logos are no longer soft/pixelated at the displayed size.
 
-After this, `/wim100` renders the overview (from `wim100.index.tsx`), `/wim100/faqs` renders the FAQ page, and `/wim100/timeline` renders the timeline page — all three sub-routes work independently.
+## Technical notes
 
-No content changes to the existing overview, FAQ, or timeline pages.
-
-### 2. Add a dedicated Join Us page
-
-- Create `src/routes/join.tsx` at path `/join` with `head()` metadata (title, description, og tags) and a focused membership/get-involved page:
-  - Intro: who WIM UK is and why to join (volunteers, members, partners, students).
-  - Three pathways as cards with CTAs to existing routes: **Become a member / volunteer** → mailto info@, **Partner with us** → `/partners`, **Students & scholarships** → `/students`.
-  - "Stay in touch" section: newsletter signup placeholder (mailto link to info@) + social links.
-  - Final "Department contacts" CTA linking to `/contact` for users who want a specific team.
-- Update `src/components/site/Nav.tsx`: change the `Join Us` button's `to` from `/contact` to `/join`. Mobile/tablet behaviour unchanged.
-
-Page uses the existing `PageShell` + `Section` + `Kicker` components so it matches site styling. Single mining-context woman photo from the existing unused-image pool (no duplicates with current 17 photos) to keep the photo-coverage rule.
-
-## Out of scope
-
-- No copy or layout changes to `/wim100`, `/wim100/faqs`, `/wim100/timeline`, `/partners`, or `/contact`.
-- No new backend / forms — newsletter signup is a mailto link for now.
+- Files expected to change: `src/components/site/BrandLogo.tsx` and `src/routes/partners.tsx`.
+- No backend, database, or new form logic needed.
+- I will not embed the uploaded screenshot as a site asset; it is only a reference for the blurriness issue.

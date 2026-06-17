@@ -43,7 +43,7 @@ const TIERS: { name: string; note: string; brands: Brand[] }[] = [
     brands: [
       { name: "Deswik", domain: "deswik.com" },
       { name: "World Gold Council", domain: "gold.org" },
-      { name: "British Gypsum", domain: "british-gypsum.com" },
+      { name: "British Gypsum", domain: "british-gypsum.com", url: "https://www.british-gypsum.com/" },
       { name: "Emperor", domain: "emperor.works" },
       { name: "Imerys", domain: "imerys.com" },
     ],
