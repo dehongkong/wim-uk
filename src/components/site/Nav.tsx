@@ -12,6 +12,7 @@ const GROUPS: Group[] = [
     items: [
       { label: "About WIM UK", to: "/about" },
       { label: "The Team", to: "/team" },
+      { label: "Global Outreach", to: "/global-outreach" },
       { label: "Code of Conduct", to: "/code-of-conduct" },
       { label: "Contact", to: "/contact" },
     ],
@@ -33,7 +34,6 @@ const GROUPS: Group[] = [
       { label: "Education overview", to: "/education", featured: true },
       { label: "Scholarships & Students", to: "/students", featured: true },
       { label: "#WIMvoice", to: "/wimvoice" },
-      { label: "Global Outreach", to: "/global-outreach" },
     ],
   },
   {
