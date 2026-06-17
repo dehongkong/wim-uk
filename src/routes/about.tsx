@@ -61,7 +61,7 @@ function AboutPage() {
           <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule">
             <img
               src="https://images.pexels.com/photos/8770088/pexels-photo-8770088.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Three women reviewing engineering blueprints together on site"
+              alt="WIM UK members collaborating"
               loading="lazy"
               className="w-full h-[320px] lg:h-[460px] object-cover object-top"
             />
