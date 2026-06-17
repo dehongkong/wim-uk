@@ -38,7 +38,7 @@ const STUDIES: Study[] = [
     summary:
       "Elizabeth Broderick's external review of Rio Tinto's workplace culture documented bullying, sexual harassment, racism and 21 cases of actual or attempted rape over five years. Published in full by the company.",
     source: "Rio Tinto · Elizabeth Broderick & Co.",
-    url: "https://www.riotinto.com/en/news/inclusion-diversity-equity/everyday-respect",
+    url: "https://www.riotinto.com/en/sustainability/respect-inclusion-diversity/everyday-respect",
   },
   {
     kicker: "Parliamentary Inquiry",
