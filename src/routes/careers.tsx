@@ -361,9 +361,16 @@ function Page() {
       </section>
 
       <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
-        <DialogContent className="max-w-3xl w-[calc(100%-1.5rem)] p-0 overflow-hidden gap-0 sm:rounded-2xl max-h-[90vh] grid grid-rows-[auto_1fr]">
+        <DialogContent className="max-w-3xl w-[calc(100%-1.5rem)] p-0 gap-0 sm:rounded-2xl max-h-[90vh] overflow-y-auto [&>button:last-child]:hidden">
           {open && (
             <>
+              <DialogClose
+                aria-label="Close"
+                className="fixed sm:absolute top-3 right-3 z-50 h-10 w-10 inline-flex items-center justify-center rounded-full bg-white text-black shadow-lg ring-1 ring-black/15 hover:scale-105 active:scale-95 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+              >
+                <X className="h-5 w-5" strokeWidth={2.5} />
+              </DialogClose>
+
               <div className="relative aspect-[21/9] bg-secondary">
                 <img
                   src={open.image}
@@ -378,7 +385,7 @@ function Page() {
                 </div>
               </div>
 
-              <div className="p-6 lg:p-8 space-y-7 overflow-y-auto">
+              <div className="p-6 lg:p-8 space-y-7">
                 <div>
                   <DialogTitle className="font-display text-2xl lg:text-3xl font-semibold tracking-tight">
                     {open.title}
@@ -459,6 +466,7 @@ function Page() {
           )}
         </DialogContent>
       </Dialog>
+
 
       <Footer />
     </div>
