@@ -4,7 +4,7 @@ import { Kicker } from "@/components/site/Kicker";
 
 const URL = "https://wim-uk.lovable.app/education/history-of-women-in-mining";
 
-export const Route = createFileRoute("/education/history-of-women-in-mining")({
+export const Route = createFileRoute("/education_/history-of-women-in-mining")({
   head: () => ({
     meta: [
       { title: "History of Women in Mining — Women in Mining UK" },
