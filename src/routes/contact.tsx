@@ -12,6 +12,25 @@ export const Route = createFileRoute("/contact")({
       { property: "og:url", content: "https://wim-uk.lovable.app/contact" },
     ],
     links: [{ rel: "canonical", href: "https://wim-uk.lovable.app/contact" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "Women in Mining UK",
+          url: "https://wim-uk.lovable.app/contact",
+          email: "info@womeninmining.org.uk",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "55 Baker Street",
+            addressLocality: "London",
+            postalCode: "W1U 7EU",
+            addressCountry: "GB",
+          },
+        }),
+      },
+    ],
   }),
   component: ContactPage,
 });
