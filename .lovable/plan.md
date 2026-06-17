@@ -1,31 +1,53 @@
-## Problems
+## Problem
 
-1. **WIM100 sub-pages render the parent page.** `/wim100/faqs` and `/wim100/timeline` route files exist, but the URL `/wim100/timeline` still shows the WIM100 overview content. Cause: `wim100.tsx` is being treated as a layout (it has children: `wim100.faqs.tsx`, `wim100.timeline.tsx`) but its component doesn't render `<Outlet />`. So the parent leaf component swallows the child output.
-2. **Join Us button** in the nav links to `/contact`, which is a long contact-directory page. The user expects a real "Join Us" landing experience, not a list of departments.
+The current `BrandLogo` chain (Clearbit → Google favicon → wordmark) still produces blurry marks for many partners because:
+- Clearbit (post-HubSpot) returns nothing for smaller UK orgs (Minerals Matter, British Gypsum, UK Mining Conference, etc.), so they fall through to a 16-32px favicon upscaled to 56px.
+- Even when Clearbit has the brand, the PNG is rasterised at a fixed size and looks soft at retina.
+- All logos render directly on the card background — transparent marks lose contrast and dark wordmarks disappear on dark surfaces.
 
-## Fix
+## Plan
 
-### 1. Split WIM100 into layout + index
+Keep `BrandLogo` as the single component and keep every existing partner. Only sharpen rendering. No content changes.
 
-- Rename `src/routes/wim100.tsx` → `src/routes/wim100.index.tsx` (keeps `createFileRoute("/wim100")` and the existing overview UI untouched).
-- Create a new minimal layout `src/routes/wim100.tsx` that exports a route at `/wim100` whose component is just `<Outlet />`.
+### 1. Per-brand high-res override map
 
-After this, `/wim100` renders the overview (from `wim100.index.tsx`), `/wim100/faqs` renders the FAQ page, and `/wim100/timeline` renders the timeline page — all three sub-routes work independently.
+Add `src/lib/brand-logos.ts` exporting a `domain → logoUrl` map of Wikimedia Commons SVG / official press-kit SVG URLs for the brands that currently look worst. Initial coverage (all stable Wikimedia URLs):
 
-No content changes to the existing overview, FAQ, or timeline pages.
+- angloamerican.com, glencore.com, ey.com, teck.com
+- bcg.com, bmo.com
+- gold.org (World Gold Council), imerys.com
+- iod.com, fasken.com
+- mining-journal.com / aspermont.com, live.ft.com (FT), lme.com
+- mkango.ca, coppermark.org, internationaltin.org
 
-### 2. Add a dedicated Join Us page
+SVGs scale losslessly at any size — this fixes the "blurry at 56-96px" issue for the brands users notice most.
 
-- Create `src/routes/join.tsx` at path `/join` with `head()` metadata (title, description, og tags) and a focused membership/get-involved page:
-  - Intro: who WIM UK is and why to join (volunteers, members, partners, students).
-  - Three pathways as cards with CTAs to existing routes: **Become a member / volunteer** → mailto info@, **Partner with us** → `/partners`, **Students & scholarships** → `/students`.
-  - "Stay in touch" section: newsletter signup placeholder (mailto link to info@) + social links.
-  - Final "Department contacts" CTA linking to `/contact` for users who want a specific team.
-- Update `src/components/site/Nav.tsx`: change the `Join Us` button's `to` from `/contact` to `/join`. Mobile/tablet behaviour unchanged.
+### 2. New fallback chain in `BrandLogo`
 
-Page uses the existing `PageShell` + `Section` + `Kicker` components so it matches site styling. Single mining-context woman photo from the existing unused-image pool (no duplicates with current 17 photos) to keep the photo-coverage rule.
+Stages, in order, each with `onError` advancing to the next:
 
-## Out of scope
+1. Override SVG from the map (if present for `domain`).
+2. Logo.dev public CDN: `https://img.logo.dev/{domain}?token=pk_X-1ZO13GSgeOoUrIuJ6GMQ&size=256&format=png` — Logo.dev exposes a free public token in their docs; it returns sharp 256px PNGs and covers far more brands than Clearbit today.
+3. Clearbit (`logo.clearbit.com/{domain}`) — kept as a third source since it still works for the majors.
+4. Google `faviconV2` at `size=256`.
+5. Typographic wordmark (current final fallback).
 
-- No copy or layout changes to `/wim100`, `/wim100/faqs`, `/wim100/timeline`, `/partners`, or `/contact`.
-- No new backend / forms — newsletter signup is a mailto link for now.
+### 3. Display polish
+
+Wrap the `<img>` in a white rounded tile (`bg-white rounded-xl p-3 shadow-sm`) sized to the requested `size`, with `object-contain` so:
+- Transparent or dark logos remain legible on the dark partner cards.
+- Different aspect ratios (wide wordmarks vs square marks) sit consistently.
+- Padding prevents edge-clipping that currently makes some marks look cropped.
+
+The `<span>` brand-name caption below stays unchanged.
+
+### Out of scope
+
+- No edits to `partners.tsx` data, ordering, copy, or section layout.
+- No removal of any partner.
+- No new dependencies, no secrets, no backend.
+
+## Files
+
+- new: `src/lib/brand-logos.ts`
+- edit: `src/components/site/BrandLogo.tsx`
