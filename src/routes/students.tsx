@@ -70,19 +70,24 @@ function StudentsPage() {
       intro="WIM UK funds postgraduate scholarships, runs paid summer internships with industry partners and supports student chapters across UK universities."
     >
       <Section>
-        <figure className="overflow-hidden rounded-2xl border border-rule mb-12">
-          <img
-            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80&auto=format&fit=crop"
-            alt="University students on campus"
-            loading="lazy"
-            className="w-full h-[280px] lg:h-[380px] object-cover"
-          />
-        </figure>
-        <div className="space-y-3 mb-10">
-          <Kicker label="Scholarships 2026" />
-          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
-            Four scholarships, three universities.
-          </h2>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <div className="lg:col-span-7 space-y-3">
+            <Kicker label="Scholarships 2026" />
+            <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+              Four scholarships, three universities.
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              From St Andrews to Camborne, WIM UK funds postgraduate places for women entering the mining and metals sector — covering tuition, research and living costs.
+            </p>
+          </div>
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule order-first lg:order-last">
+            <img
+              src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80&auto=format&fit=crop"
+              alt="University students on campus"
+              loading="lazy"
+              className="w-full h-[280px] lg:h-[360px] object-cover"
+            />
+          </figure>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {SCHOLARSHIPS.map((s) => (

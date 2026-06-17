@@ -36,6 +36,23 @@ function WimVoicePage() {
       intro="#WIMvoice works with conference organisers to promote greater visibility for women in mining on the global conference circuit, and supports female executives with presentation coaching."
     >
       <Section>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1400&q=80&auto=format&fit=crop"
+              alt="Speaker on a conference stage"
+              loading="lazy"
+              className="w-full h-[300px] lg:h-[380px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-6 space-y-3">
+            <Kicker label="On stage" />
+            <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">From boardroom to keynote.</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              We back women across the sector to step up to the microphone — and work with conference organisers to make sure they're on the bill.
+            </p>
+          </div>
+        </div>
         <div className="grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7 space-y-5">
             <Kicker label="What we do" />

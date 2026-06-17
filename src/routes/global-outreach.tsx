@@ -62,23 +62,31 @@ function GlobalPage() {
       intro="The Global Outreach Committee forges relationships with WIM groups, industry associations and government bodies worldwide — and supports the establishment of new grassroots national and regional WIM groups."
     >
       <Section>
-        <div className="grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 space-y-4">
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=1200&q=80&auto=format&fit=crop"
+              alt="World map showing global connections"
+              loading="lazy"
+              className="w-full h-[300px] lg:h-[420px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 space-y-4">
             <Kicker label="What we do" />
             <h2 className="font-display font-semibold text-3xl tracking-tight">More than 30 partner organisations.</h2>
-          </div>
-          <div className="lg:col-span-7 text-muted-foreground leading-relaxed space-y-4">
-            <p>The Global Outreach Committee is also responsible for the WIM100 publications, maintains the global mining events calendar and curates the #WIMvoice speakers list.</p>
-            <p>
-              Connect with us —{" "}
-              <a href="mailto:globaloutreach@womeninmining.org.uk" className="text-primary underline underline-offset-4">
-                globaloutreach@womeninmining.org.uk
-              </a>
-            </p>
-            <p>
-              Explore <Link to="/wimvoice" className="text-primary underline underline-offset-4">#WIMvoice</Link> and the{" "}
-              <Link to="/wim100" className="text-primary underline underline-offset-4">WIM100 publication</Link>.
-            </p>
+            <div className="text-muted-foreground leading-relaxed space-y-4">
+              <p>The Global Outreach Committee is also responsible for the WIM100 publications, maintains the global mining events calendar and curates the #WIMvoice speakers list.</p>
+              <p>
+                Connect with us —{" "}
+                <a href="mailto:globaloutreach@womeninmining.org.uk" className="text-primary underline underline-offset-4">
+                  globaloutreach@womeninmining.org.uk
+                </a>
+              </p>
+              <p>
+                Explore <Link to="/wimvoice" className="text-primary underline underline-offset-4">#WIMvoice</Link> and the{" "}
+                <Link to="/wim100" className="text-primary underline underline-offset-4">WIM100 publication</Link>.
+              </p>
+            </div>
           </div>
         </div>
       </Section>

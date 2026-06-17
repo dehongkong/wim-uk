@@ -33,12 +33,22 @@ function InternshipsPage() {
       intro="Six to eight week paid internships at minimum UK national living wage with five industry partners. Applications for 2026 are now closed; shortlisted candidates were notified end of May 2026."
     >
       <Section>
-        <div className="border border-rule rounded-2xl bg-secondary p-8 mb-10">
-          <div className="kicker text-primary mb-2">Status</div>
-          <p className="font-display text-xl">
-            Applications closed — deadline was 30 April 2026, 11:59 PM BST.
-            Shortlisted candidates notified end of May 2026.
-          </p>
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+          <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
+            <img
+              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=crop"
+              alt="Engineer on site wearing a hardhat"
+              loading="lazy"
+              className="w-full h-[300px] lg:h-[400px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-7 border border-rule rounded-2xl bg-secondary p-8">
+            <div className="kicker text-primary mb-2">Status</div>
+            <p className="font-display text-xl">
+              Applications closed — deadline was 30 April 2026, 11:59 PM BST.
+              Shortlisted candidates notified end of May 2026.
+            </p>
+          </div>
         </div>
 
         <div className="space-y-3 mb-10">
