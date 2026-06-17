@@ -124,13 +124,16 @@ function Page() {
                   <MapPin className="w-4 h-4 text-primary" /> {e.place}
                 </div>
                 <div className="lg:col-span-1 lg:text-right">
-                  <a href="#" aria-label={`Register for ${e.title}`} className="inline-flex w-10 h-10 rounded-full border border-rule items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors">
+                  <a href={e.url} target="_blank" rel="noopener noreferrer" aria-label={`Register for ${e.title}`} className="inline-flex w-10 h-10 rounded-full border border-rule items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors">
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
               </motion.article>
             ))}
           </div>
+          <p className="mt-10 text-sm text-muted-foreground">
+            Event enquiries — <a href="mailto:help@womeninmining.org.uk" className="underline underline-offset-4 hover:text-primary">help@womeninmining.org.uk</a>
+          </p>
         </div>
       </section>
 
