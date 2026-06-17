@@ -136,8 +136,8 @@ function HistoryPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/8487718/pexels-photo-8487718.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman mining engineer in hi-vis and hard hat at an industrial site"
+              src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Pit_brow_women.jpg"
+              alt="Archive photograph of two Victorian pit brow women in Wigan, holding picks and pit-head tools"
               loading="lazy"
               className="w-full h-[280px] lg:h-[420px] object-cover object-top"
             />

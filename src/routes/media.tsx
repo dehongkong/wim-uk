@@ -37,10 +37,10 @@ function MediaPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/8486902/pexels-photo-8486902.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman in hi-vis and hard hat holding a safety signal flag"
+              src="https://images.pexels.com/photos/6953869/pexels-photo-6953869.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Woman being interviewed at a microphone with a laptop and notebook on the table"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[360px] object-cover object-top"
+              className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">

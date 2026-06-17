@@ -39,10 +39,10 @@ function GalleriesPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/279949/pexels-photo-279949.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman mechanic in cap and overalls working under a vehicle"
+              src="https://images.pexels.com/photos/7648027/pexels-photo-7648027.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Attendees seated and listening at a professional conference session"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[360px] object-cover object-top"
+              className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">
