@@ -1,55 +1,30 @@
-## Goals
+## Problem
 
-1. Every site photo features women (mining/industry/professional contexts).
-2. Homepage image stops feeling like a random banner — integrated into a meaningful section instead.
-3. ~75% of user-facing pages carry at least one photo.
-4. No image URL repeats anywhere on the site.
+The current photos are generic studio portraits (often cropped to half-face) and have nothing to do with mining. Need: **women in mining contexts**, **full face visible**, **unique per page**.
 
-## Page coverage audit
+## Approach
 
-User-facing content pages (excluding legal/utility: privacy, terms, code-of-conduct, contact, news.$slug template): ~22 pages.
-Target: 75% → ~17 pages with a photo.
+### 1. Source mining-context photos of women
+Search Unsplash specifically for women in: hard hats, hi-vis vests, on mine sites, in core/sample labs, geologists in the field, engineers reviewing site plans, women operating heavy equipment, women in workshop/refinery settings. Studio "businesswoman" headshots are out — those are the "mugshots" the user is rejecting.
 
-Currently with photos (8): index, about, events, students, internships, global-outreach, wim100, wimvoice.
-Need to add photos to ~9 more pages.
+For each candidate Unsplash ID I'll:
+- Fetch the raw image first with `curl` and inspect with `image_tools--zoom_image` to confirm: (a) it's a woman, (b) face is fully in frame, (c) clear mining/industrial context.
+- Only use IDs that pass all three checks. Discard the rest.
 
-## Changes
+### 2. Framing so faces aren't cropped
+- Use `object-cover` with `object-[center_top]` or `object-center` based on where the subject sits in each photo.
+- Use a less tall container (e.g. `aspect-[4/3]` or `h-[340px]`) instead of forcing very wide crops that chop heads.
+- For images where the woman is off-centre, add `object-[position]` Tailwind arbitrary values per image.
 
-### 1. Audit & swap existing photos for women-focused ones
-Review each current image and replace any that aren't clearly women-led with a unique Unsplash photo of women in mining / lab / fieldwork / boardroom / classroom contexts. Keep `about` (women collaborating) and `wim100` (woman portrait) as-is — they already qualify.
+### 3. Pages to update (all 17 currently with photos)
+Replace every image on: index (news cover), about, wim100, events, students, internships, global-outreach, wimvoice, team, partners, education, career-guides, case-studies, media, news, reports, galleries. Each gets a unique mining-context woman photo.
 
-Replace where the subject isn't clearly a woman:
-- `events.tsx` — woman speaking on stage at a conference
-- `students.tsx` — female student in lab/field gear
-- `internships.tsx` — young woman professional in workplace
-- `global-outreach.tsx` — woman engineer on-site (hard hat)
-- `wimvoice.tsx` — woman speaking at a podium/keynote
+### 4. Verification step (non-skippable)
+After edits, take browser screenshots of each affected page at the current mobile viewport and at desktop, then `image_tools--zoom_image` onto the photo region to confirm full face + mining context. If any photo fails the check, swap it and re-verify before declaring done.
 
-### 2. Homepage redesign (remove isolated banner)
-Drop the standalone hero image. Instead, integrate a portrait-style photo of a woman engineer/geologist into the **"Five pillars / What we do"** section as a side-by-side layout (image left, text right), so it reads as editorial content rather than decoration. Uses a distinct image not used elsewhere.
+### 5. Update alt text
+Alt text describes the actual scene (e.g. "Woman geologist inspecting drill core on site") — not generic "woman professional".
 
-### 3. Add photos to additional pages (one unique image each)
-Each placed as a side-by-side `grid lg:grid-cols-12` block matching existing pattern (`overflow-hidden rounded-2xl border border-rule`):
-
-- `team.tsx` — women in a team meeting
-- `partners.tsx` — woman shaking hands / partnership moment
-- `education.tsx` — woman lecturer / student in classroom
-- `careers.tsx` — woman professional in mining workwear
-- `career-guides.tsx` — woman reading/working at desk
-- `case-studies.tsx` — woman leader portrait
-- `media.tsx` — woman being interviewed / on camera
-- `news.tsx` — woman journalist / newsroom
-- `reports.tsx` — woman analyst reviewing documents
-- `galleries.tsx` — already photo-heavy by nature; verify and add a hero woman photo if missing
-
-After this: 17–18 of ~22 pages have photos (~77%).
-
-### 4. No-duplicates guarantee
-Maintain a single source-of-truth list of Unsplash photo IDs used. Each ID appears in exactly one route file. I'll verify with `rg "images.unsplash" src/routes/` after edits — every match must be unique.
-
-## Technical notes
-
-- All images: Unsplash, `?w=1200&q=80&auto=format&fit=crop`, `loading="lazy"` (except homepage which stays `eager`).
-- Alt text describes the woman/subject for accessibility.
-- New side-by-side blocks follow the existing pattern already used in `about`, `events`, `wim100`, etc., so styling stays consistent.
-- No layout/business-logic changes — purely presentational additions.
+## Out of scope
+- No layout changes beyond image src, alt, height/object-position.
+- No new pages, no copy changes.
