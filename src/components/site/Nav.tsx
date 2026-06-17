@@ -7,7 +7,7 @@ const NAV = [
   { label: "Global Outreach", to: "/global-outreach" },
   { label: "Events", to: "/events" },
   { label: "Education", to: "/education" },
-  { label: "Careers", to: "/careers" },
+  { label: "Career Opportunities", to: "/careers" },
   { label: "Media", to: "/media" },
 ] as const;
 

@@ -25,7 +25,7 @@ export function Footer() {
             { label: "Events", to: "/events" },
           ]} />
           <FooterCol title="Resources" links={[
-            { label: "Careers", to: "/careers" },
+            { label: "Career Opportunities", to: "/careers" },
             { label: "Education", to: "/education" },
             { label: "Media", to: "/media" },
             { label: "Global Outreach", to: "/global-outreach" },
