@@ -23,10 +23,20 @@ export const Route = createFileRoute("/events")({
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const EVENTS = [
-  { date: "OCT 14", title: "Annual Dinner 2026", place: "The Savoy, London", note: "An evening with industry leaders, partners and the WIM UK community." },
-  { date: "NOV 02", title: "Critical Minerals Forum", place: "Imperial College, London", note: "Roundtable on supply-chain resilience and the role of women leaders." },
-  { date: "JAN 22", title: "Mentorship Launch", place: "Online", note: "Kick-off for the 2026 mentorship cohort, pairing 120 women across the industry." },
-  { date: "MAR 09", title: "International Women's Day Breakfast", place: "Mansion House, London", note: "Cross-industry breakfast hosted with partner chapters." },
+  {
+    date: "JUN 10",
+    title: "UK Mining Conference in Cornwall",
+    place: "Cornwall",
+    note: "Two-day conference (10–11 June) on sustainable mining, critical minerals and the energy transition. WIM UK is a conference partner.",
+    url: "https://ukminingconference.co.uk/apply-to-participate/",
+  },
+  {
+    date: "JUL 08",
+    title: "WIM UK Summer Drinks Reception",
+    place: "Bird & Bird LLP, London",
+    note: "Annual summer drinks with the WIM UK Board, EXCO, volunteers and partners. 6:00–8:00 PM. Registration essential.",
+    url: "https://www.eventbrite.com/e/1980174314680?aff=oddtdtcreator",
+  },
 ];
 
 function Page() {
@@ -48,11 +58,11 @@ function Page() {
             <div className="lg:col-span-6 space-y-4">
               <Kicker label="Featured / Next Up" />
               <h2 className="font-display font-semibold text-3xl lg:text-5xl tracking-tight">
-                Annual Dinner <span className="gradient-text">2026.</span>
+                Summer Drinks <span className="gradient-text">Reception.</span>
               </h2>
             </div>
             <p className="lg:col-span-6 text-muted-foreground text-base lg:text-lg leading-relaxed">
-              The centrepiece of the WIM UK calendar — 600 leaders, partners and rising voices across mining and metals, in one room for one night.
+              Please join us for our annual summer drinks event, kindly hosted this year by Bird &amp; Bird LLP. Meet the WIM UK Board, EXCO, volunteers and partners. Tickets are limited and allocated first come, first served.
             </p>
           </div>
 
@@ -64,16 +74,21 @@ function Page() {
             className="rounded-2xl bg-foreground text-background p-10 lg:p-16 grid lg:grid-cols-12 gap-10"
           >
             <div className="lg:col-span-3 space-y-3">
-              <div className="font-display text-5xl lg:text-6xl font-bold tracking-tight">14<span className="gradient-text">.10</span></div>
-              <div className="kicker opacity-70">October 2026</div>
+              <div className="font-display text-5xl lg:text-6xl font-bold tracking-tight">08<span className="gradient-text">.07</span></div>
+              <div className="kicker opacity-70">July 2026 · 6–8 PM</div>
             </div>
             <div className="lg:col-span-6 space-y-3">
-              <h3 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight">A night for the network.</h3>
-              <p className="opacity-80 max-w-md">Black tie. Keynote by the WIM100 honoree of the year. Hosted at The Savoy.</p>
+              <h3 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight">Bird &amp; Bird LLP, London.</h3>
+              <p className="opacity-80 max-w-md">12 New Fetter Lane, London EC4A 1JP. Event may be recorded and photographed.</p>
             </div>
             <div className="lg:col-span-3 flex lg:items-end lg:justify-end">
-              <a href="#" className="inline-flex items-center gap-2 font-display text-[11px] tracking-[0.22em] uppercase border border-background/80 rounded-full px-5 py-3 hover:bg-background hover:text-foreground transition-colors">
-                Reserve a table <ArrowRight className="w-3.5 h-3.5" />
+              <a
+                href="https://www.eventbrite.com/e/1980174314680?aff=oddtdtcreator"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-display text-[11px] tracking-[0.22em] uppercase border border-background/80 rounded-full px-5 py-3 hover:bg-background hover:text-foreground transition-colors"
+              >
+                RSVP on Eventbrite <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </motion.div>
@@ -109,13 +124,16 @@ function Page() {
                   <MapPin className="w-4 h-4 text-primary" /> {e.place}
                 </div>
                 <div className="lg:col-span-1 lg:text-right">
-                  <a href="#" aria-label={`Register for ${e.title}`} className="inline-flex w-10 h-10 rounded-full border border-rule items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors">
+                  <a href={e.url} target="_blank" rel="noopener noreferrer" aria-label={`Register for ${e.title}`} className="inline-flex w-10 h-10 rounded-full border border-rule items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors">
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
               </motion.article>
             ))}
           </div>
+          <p className="mt-10 text-sm text-muted-foreground">
+            Event enquiries — <a href="mailto:help@womeninmining.org.uk" className="underline underline-offset-4 hover:text-primary">help@womeninmining.org.uk</a>
+          </p>
         </div>
       </section>
 

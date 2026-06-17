@@ -45,11 +45,45 @@ const PROGRAMMES = [
   },
 ];
 
-const SCHOLARSHIPS = [
+const SCHOLARSHIPS: { name: string; amount: string; who: string; deadline: string; url?: string }[] = [
+  {
+    name: "MSc Applied Environmental Sciences — University of St Andrews",
+    amount: "Tuition support",
+    who: "Postgraduates entering the WIM UK award at St Andrews",
+    deadline: "16 Jun",
+    url: "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/environmental-science-msc-awards---women-in-mining-wim-uk/",
+  },
   { name: "WIM UK Undergraduate Bursary", amount: "£8,000", who: "UK undergraduates · 3 awarded annually", deadline: "Apr 2026" },
   { name: "Critical Minerals MSc Scholarship", amount: "£12,000", who: "Postgraduates in critical-mineral fields", deadline: "Jun 2026" },
   { name: "Paid Summer Internship Programme", amount: "10 weeks · paid", who: "First & second-year undergraduates", deadline: "Feb 2026" },
   { name: "Schools Mentor Match", amount: "Free", who: "Year 12 & 13 students considering STEM", deadline: "Rolling" },
+];
+
+const INTERNSHIP_BLOGS = [
+  {
+    year: "2025",
+    host: "Circulor",
+    name: "Iris Aïcha MacMillan Baker",
+    excerpt:
+      "Two months at Circulor, a startup tracing raw materials through the EV battery supply chain — fieldwork, data and a first look at responsible sourcing in practice.",
+    url: "https://www.womeninmining.org.uk/2025-summer-internship-at-circulor-iris-aicha-macmillan-baker/",
+  },
+  {
+    year: "2025",
+    host: "International Tin Association",
+    name: "Defne Abali",
+    excerpt:
+      "Eight weeks mapping global tin resources at the ITA — building a public-facing dataset and learning the policy side of a critical mineral.",
+    url: "https://www.womeninmining.org.uk/2025-summer-internship-at-international-tin-association-defne-abali-2/",
+  },
+  {
+    year: "2024",
+    host: "The Copper Mark",
+    name: "Emily Falconer",
+    excerpt:
+      "Outreach and research at The Copper Mark, the assurance framework for responsible copper production — reflections on standards, audits and trust.",
+    url: "https://www.womeninmining.org.uk/women-in-mining-uk-2024-summer-internship-at-the-copper-mark-emily-falconer/",
+  },
 ];
 
 function Page() {
@@ -135,7 +169,12 @@ function Page() {
                 transition={{ duration: 0.9, delay: 0.1 + i * 0.07, ease: EASE }}
                 className="border-b border-rule"
               >
-                <a href="#" className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline py-6 group">
+                <a
+                  href={s.url ?? "#"}
+                  target={s.url ? "_blank" : undefined}
+                  rel={s.url ? "noopener noreferrer" : undefined}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline py-6 group"
+                >
                   <div className="sm:col-span-5 font-display text-xl sm:text-2xl font-semibold tracking-tight group-hover:underline underline-offset-4 decoration-1">
                     {s.name}
                   </div>
@@ -147,6 +186,55 @@ function Page() {
               </motion.li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* INTERNSHIP BLOGS */}
+      <section className="px-6 border-t border-rule">
+        <div className="mx-auto max-w-[1200px] py-24">
+          <div className="grid lg:grid-cols-12 gap-10 mb-12">
+            <div className="lg:col-span-5 space-y-4">
+              <Kicker label="03 — Internship blogs" />
+              <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+                In their own words.
+              </h2>
+            </div>
+            <p className="lg:col-span-6 lg:col-start-7 text-muted-foreground text-lg leading-relaxed">
+              Recent WIM UK summer interns write about the work they did, the
+              companies that hosted them and what they took away.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+            {INTERNSHIP_BLOGS.map((b, i) => (
+              <motion.a
+                key={b.url}
+                href={b.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease: EASE }}
+                whileHover={{ y: -4 }}
+                className="group flex flex-col rounded-2xl border border-rule bg-card p-7 min-h-[320px] hover:border-foreground/40 hover:shadow-xl transition-all"
+              >
+                <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] font-display">
+                  <span className="text-primary">{b.host}</span>
+                  <span className="text-muted-foreground">{b.year}</span>
+                </div>
+                <h3 className="font-display text-xl lg:text-2xl font-semibold leading-[1.2] tracking-tight mt-6">
+                  {b.name}
+                </h3>
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed flex-1">
+                  {b.excerpt}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-[12px] tracking-[0.18em] uppercase font-display text-foreground group-hover:gap-2.5 transition-all">
+                  Read the blog <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </motion.a>
+            ))}
+          </div>
         </div>
       </section>
 
