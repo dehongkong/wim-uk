@@ -40,6 +40,14 @@ function Wim100Page() {
       intro="WIM100 is our biennial publication celebrating female talent in mining and metals worldwide. The 2026 edition (7th) received over 1,200 nominations from more than 60 countries and is now in judgement stage."
     >
       <Section>
+        <figure className="overflow-hidden rounded-2xl border border-rule mb-12">
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1600&q=80&auto=format&fit=crop"
+            alt="Professional woman portrait"
+            loading="lazy"
+            className="w-full h-[300px] lg:h-[420px] object-cover object-top"
+          />
+        </figure>
         <div className="grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-6 space-y-4">
             <Kicker label="2026 status" />
