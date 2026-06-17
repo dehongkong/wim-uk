@@ -5,6 +5,10 @@ import { Megaphone, Compass, Network, GraduationCap, Sparkles, ArrowRight } from
 import heroImg from "@/assets/hero-women-mining.jpg";
 import oreImg from "@/assets/feature-ore.jpg";
 import leaderImg from "@/assets/feature-leader.jpg";
+import { TopBar } from "@/components/site/TopBar";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { Kicker } from "@/components/site/Kicker";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,58 +29,17 @@ export const Route = createFileRoute("/")({
   component: AboutPage,
 });
 
-const NAV = [
-  "About WIM UK",
-  "Partners",
-  "WIM100",
-  "Global Outreach",
-  "Events",
-  "Education",
-  "Careers",
-  "Media",
-];
-
 const PILLARS = [
-  {
-    no: "01",
-    word: "Advocate",
-    sub: "for women",
-    icon: Megaphone,
-    body:
-      "We speak for women in the mining sector, informing industry participants and decision-makers of the challenges and opportunities women find in pursuing careers in mining companies and mining-related businesses.",
-  },
-  {
-    no: "02",
-    word: "Lead",
-    sub: "with research",
-    icon: Compass,
-    body:
-      "Through partnerships with leading mining companies, WIM UK provides thought leadership, analysis and research on the business case for diversity, inclusion and the economic advancement of women across the sector.",
-  },
-  {
-    no: "03",
-    word: "Connect",
-    sub: "the network",
-    icon: Network,
-    body:
-      "Our strong network is used to progress professional goals and career aspirations. Membership is complimentary — open to both women and men working in or alongside the industry.",
-  },
-  {
-    no: "04",
-    word: "Promote",
-    sub: "the next generation",
-    icon: GraduationCap,
-    body:
-      "Through our work with universities and other organisations, WIM UK raises awareness of mining as a career choice for women and supports the next generation of industry talent.",
-  },
-  {
-    no: "05",
-    word: "Celebrate",
-    sub: "achievement",
-    icon: Sparkles,
-    body:
-      "We share female success stories with the 100 Global Inspirational Women in Mining publications and through our channels, making achievement visible across the industry.",
-  },
+  { no: "01", word: "Advocate", sub: "for women", icon: Megaphone,
+    body: "We speak for women in the mining sector, informing industry participants and decision-makers of the challenges and opportunities women find in pursuing careers in mining companies and mining-related businesses." },
+  { no: "02", word: "Lead", sub: "with research", icon: Compass,
+    body: "Through partnerships with leading mining companies, WIM UK provides thought leadership, analysis and research on the business case for diversity, inclusion and the economic advancement of women across the sector." },
+  { no: "03", word: "Connect", sub: "the network", icon: Network,
+    body: "Our strong network is used to progress professional goals and career aspirations. Membership is complimentary — open to both women and men working in or alongside the industry." },
+  { no: "04", word: "Promote", sub: "the next generation", icon: GraduationCap,
+    body: "Through our work with universities and other organisations, WIM UK raises awareness of mining as a career choice for women and supports the next generation of industry talent." },
+  { no: "05", word: "Celebrate", sub: "achievement", icon: Sparkles,
+    body: "We share female success stories with the 100 Global Inspirational Women in Mining publications and through our channels, making achievement visible across the industry." },
 ];
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -95,96 +58,24 @@ function AboutPage() {
   );
 }
 
-function TopBar() {
-  return (
-    <div className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-[1200px] px-6 py-2 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase font-display">
-        <span>Founded 2006 · London</span>
-        <div className="hidden sm:flex items-center gap-5">
-          <a href="#" className="hover:opacity-70">Twitter</a>
-          <a href="#" className="hover:opacity-70">LinkedIn</a>
-          <a href="#" className="hover:opacity-70">Instagram</a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Nav() {
-  return (
-    <header className="sticky top-0 z-40 bg-background/85 backdrop-blur border-b border-rule">
-      <div className="mx-auto max-w-[1200px] px-6 py-5 flex items-center justify-between">
-        <a href="/" className="flex items-center gap-3" aria-label="Women in Mining UK">
-          <Mark />
-          <span className="font-display font-bold leading-[0.95] text-[15px] tracking-tight">
-            Women
-            <br />
-            in Mining
-          </span>
-        </a>
-        <nav className="hidden lg:flex items-center gap-7 font-display text-[13px] tracking-wide">
-          {NAV.map((item, i) => (
-            <a
-              key={item}
-              href="#"
-              className={`hover:text-primary transition-colors ${
-                i === 0 ? "text-primary" : "text-foreground"
-              }`}
-            >
-              {item}
-            </a>
-          ))}
-        </nav>
-        <a href="#join" className="btn-pill text-[11px]">
-          Join Us
-        </a>
-      </div>
-    </header>
-  );
-}
-
-function Mark() {
-  return (
-    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M4 6 L12 34 L20 14 L28 34 L36 6" stroke="currentColor" strokeWidth="2.4" fill="none" className="text-primary" />
-    </svg>
-  );
-}
-
-function Kicker({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="h-px w-12 bg-primary" />
-      <span className="kicker text-primary">{label}</span>
-    </div>
-  );
-}
-
 function Hero() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(heroRef, { once: true });
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start end", "end start"],
-  });
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const lineWidth = useTransform(scrollYProgress, [0, 0.5], ["0%", "100%"]);
 
   return (
-    <section ref={heroRef} className="py-24 lg:py-32 px-6">
+    <section ref={ref} className="py-24 lg:py-32 px-6">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-8 space-y-7">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.5 }}
-            >
+            <motion.div initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.8, delay: 0.2 }}>
               <Kicker label="About / Women in Mining UK" />
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
+              transition={{ duration: 1.2, delay: 0.35, ease: EASE }}
               className="font-display font-semibold text-[2.6rem] sm:text-[3.6rem] lg:text-[5rem] leading-[0.98] tracking-[-0.035em]"
             >
               An inclusive community
@@ -197,7 +88,7 @@ function Hero() {
             className="lg:col-span-4"
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
+            transition={{ duration: 1.1, delay: 0.6, ease: EASE }}
           >
             <p className="text-muted-foreground text-base lg:text-lg leading-relaxed">
               Advancing collaboration, insight and leadership to shape the industry
@@ -216,7 +107,7 @@ function Hero() {
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={inView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
+          transition={{ duration: 1.3, delay: 0.75, ease: EASE }}
           className="mt-16 overflow-hidden rounded-2xl border border-rule"
         >
           <img
@@ -267,7 +158,7 @@ function Mission() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, ease: EASE }}
+            transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
             className="drop-cap text-[1.15rem] lg:text-[1.25rem] leading-[1.65]"
           >
             Founded in 2006, Women in Mining UK advocates and speaks for women in the
@@ -310,7 +201,7 @@ function Pillars() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: EASE }}
+            transition={{ duration: 1.0, delay: 0.15, ease: EASE }}
             className="font-display font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-tight max-w-[20ch] mx-auto"
           >
             Five commitments that guide our work.
@@ -327,7 +218,7 @@ function Pillars() {
                 initial={{ opacity: 0, y: 40, scale: 0.97 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.8, delay: i * 0.08, ease: EASE }}
+                transition={{ duration: 1.1, delay: 0.15 + i * 0.12, ease: EASE }}
                 whileHover={{ y: -6 }}
                 className={`group relative rounded-2xl border border-rule overflow-hidden transition-colors ${
                   isLarge ? "bg-primary/[0.04] p-10 sm:p-12" : "bg-card p-8 sm:p-10"
@@ -356,7 +247,7 @@ function Pillars() {
             initial={{ opacity: 0, y: 40, scale: 0.97 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
+            transition={{ duration: 1.1, delay: 0.75, ease: EASE }}
             whileHover={{ y: -6 }}
             className="group relative rounded-2xl overflow-hidden bg-primary text-primary-foreground p-10 sm:p-12 flex flex-col justify-between min-h-[260px]"
           >
@@ -393,7 +284,7 @@ function Founded() {
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: EASE }}
+          transition={{ duration: 1.2, delay: 0.15, ease: EASE }}
           className="col-span-12 lg:col-span-5"
         >
           <div className="rounded-2xl overflow-hidden border border-rule">
@@ -412,7 +303,7 @@ function Founded() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
+          transition={{ duration: 1.2, delay: 0.3, ease: EASE }}
           className="col-span-12 lg:col-span-7 lg:pl-8 space-y-7"
         >
           <Kicker label="Since 2006" />
@@ -441,71 +332,8 @@ function Founded() {
 function Fact({ k, v }: { k: string; v: string }) {
   return (
     <div>
-      <dt className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground font-display">
-        {k}
-      </dt>
+      <dt className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground font-display">{k}</dt>
       <dd className="font-display text-2xl lg:text-3xl mt-2 tracking-tight">{v}</dd>
     </div>
-  );
-}
-
-function Footer() {
-  return (
-    <footer id="join" className="bg-foreground text-background">
-      <div className="mx-auto max-w-[1200px] px-6 py-20">
-        <div className="grid grid-cols-12 gap-10">
-          <div className="col-span-12 lg:col-span-6">
-            <h3 className="font-display font-semibold text-4xl lg:text-6xl leading-[1.02] tracking-tight max-w-[14ch]">
-              Be part of <span className="gradient-text">what's next.</span>
-            </h3>
-            <p className="mt-6 max-w-md opacity-75">
-              Membership is complimentary. Add your voice to a network shaping the future
-              of mining and metals.
-            </p>
-            <a href="#" className="btn-pill mt-8">
-              Join Women in Mining <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-          <div className="col-span-6 lg:col-span-2">
-            <div className="kicker opacity-60 mb-4">Explore</div>
-            <ul className="space-y-2 font-display text-[14px]">
-              {["About", "Partners", "WIM100", "Events"].map((l) => (
-                <li key={l}>
-                  <a href="#" className="hover:text-primary">{l}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="col-span-6 lg:col-span-2">
-            <div className="kicker opacity-60 mb-4">Resources</div>
-            <ul className="space-y-2 font-display text-[14px]">
-              {["Careers", "Education", "Media", "Global Outreach"].map((l) => (
-                <li key={l}>
-                  <a href="#" className="hover:text-primary">{l}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="col-span-12 lg:col-span-2">
-            <div className="kicker opacity-60 mb-4">Follow</div>
-            <ul className="space-y-2 font-display text-[14px]">
-              {["Twitter", "LinkedIn", "Facebook", "Instagram"].map((l) => (
-                <li key={l}>
-                  <a href="#" className="hover:text-primary">{l}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="mt-16 pt-8 border-t border-background/15 flex flex-wrap items-center justify-between gap-4 text-[12px] opacity-65 font-display tracking-wide">
-          <p>© 2026 Women in Mining UK. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-primary">Terms &amp; Conditions</a>
-            <a href="#" className="hover:text-primary">Privacy Policy</a>
-            <a href="#" className="hover:text-primary">Code of Conduct</a>
-          </div>
-        </div>
-      </div>
-    </footer>
   );
 }
