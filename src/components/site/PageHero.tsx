@@ -28,14 +28,14 @@ export function PageHero({ kicker, title, accent, intro }: Props) {
           <div className="lg:col-span-8 space-y-7">
             <motion.div
               initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
               <Kicker label={kicker} />
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 0.35, ease: EASE }}
               className="font-display font-semibold text-[2.6rem] sm:text-[3.6rem] lg:text-[5rem] leading-[0.98] tracking-[-0.035em]"
             >
@@ -47,7 +47,7 @@ export function PageHero({ kicker, title, accent, intro }: Props) {
             <motion.div
               className="lg:col-span-4"
               initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, delay: 0.6, ease: EASE }}
             >
               <p className="text-muted-foreground text-base lg:text-lg leading-relaxed">
