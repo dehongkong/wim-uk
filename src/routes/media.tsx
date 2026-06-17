@@ -19,9 +19,9 @@ export const Route = createFileRoute("/media")({
 
 const TILES = [
   { to: "/news" as const, kicker: "News", title: "Latest announcements", body: "Partnerships, board appointments, scholarship launches and WIM100 milestones." },
+  { to: "/case-studies" as const, kicker: "Case Studies", title: "Verified research", body: "Rio Tinto Everyday Respect, BHP, McKinsey, PwC, EY × WIM UK — every entry linked to its publisher." },
   { to: "/reports" as const, kicker: "Reports", title: "Downloadable research", body: "Every WIM100 edition (2013–2024) plus the EY Mentoring Guide and Mining for Talent series." },
   { to: "/galleries" as const, kicker: "Galleries", title: "Event photography", body: "Symposiums, drinks receptions, conferences and partnership events." },
-  { to: "/events" as const, kicker: "Events", title: "Calendar", body: "Upcoming and past WIM UK events, with subscribe links for Google / iCal / Outlook." },
 ];
 
 const CASE_STUDIES = [
