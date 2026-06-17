@@ -25,12 +25,54 @@ const TILES = [
 ];
 
 const CASE_STUDIES = [
-  { kicker: "Research", date: "May 2026", title: "The gender pay gap in UK mining: 2026 update", body: "A decade after our first audit, the gap has narrowed — but the gap at the top has barely moved." },
-  { kicker: "Op-ed", date: "Apr 2026", title: "Why critical minerals need a critical mass of women", body: "Lithium, copper and rare earths can't be decarbonised by the same teams that built the old supply chain." },
-  { kicker: "Interview", date: "Mar 2026", title: "In conversation with the 2024 WIM100 honourees", body: "Five honourees on what changed in their careers after recognition — and what still hasn't." },
-  { kicker: "Report", date: "Feb 2026", title: "Boardroom diversity in the FTSE mining cohort", body: "Annual benchmark of female representation on the boards of UK-listed miners and royalty companies." },
-  { kicker: "Feature", date: "Jan 2026", title: "From core sample to C-suite: five career arcs", body: "Five WIM UK members trace their route from graduate geologist to executive leadership." },
-  { kicker: "Briefing", date: "Dec 2025", title: "WIM UK 2025 annual review", body: "Membership, programmes, scholarships awarded and the year ahead — at a glance." },
+  {
+    kicker: "Independent Review",
+    date: "2022",
+    title: "Everyday Respect — Rio Tinto",
+    body: "Elizabeth Broderick's external review of Rio Tinto's workplace culture documented bullying, sexual harassment, racism and 21 cases of actual or attempted rape over five years. Published in full by the company.",
+    source: "Rio Tinto · Elizabeth Broderick & Co.",
+    url: "https://www.riotinto.com/en/sustainability/respect-inclusion-diversity/everyday-respect",
+  },
+  {
+    kicker: "Parliamentary Inquiry",
+    date: "2022",
+    title: "\u201CEnough is Enough\u201D — Sexual harassment in WA mining",
+    body: "Western Australian parliamentary inquiry found sexual harassment was generally accepted and overlooked across FIFO mining operations, with women routinely facing assault, intimidation and unsafe accommodation.",
+    source: "Parliament of Western Australia",
+    url: "https://www.parliament.wa.gov.au/Parliament/commit.nsf/($All)/EF1DF1A3F5DF74A848258869000E6B32?opendocument=",
+  },
+  {
+    kicker: "Industry Disclosure",
+    date: "2024",
+    title: "Sexual Harassment — BHP",
+    body: "BHP publicly discloses substantiated cases of sexual harassment and assault across its operations and outlines its prevention, response and support program — a first-of-its-kind transparency move from a major miner.",
+    source: "BHP Sustainability",
+    url: "https://www.bhp.com/sustainability/safety-health/sexual-harassment",
+  },
+  {
+    kicker: "Global Survey",
+    date: "2021",
+    title: "Why women are leaving the mining industry — McKinsey",
+    body: "Survey of over 1,000 women in mining across 12 countries: women are far more likely than men to report harassment, slower advancement and unequal pay — and are leaving the sector at materially higher rates.",
+    source: "McKinsey & Company",
+    url: "https://www.mckinsey.com/industries/metals-and-mining/our-insights/why-women-are-leaving-the-mining-industry-and-what-mining-companies-can-do-about-it",
+  },
+  {
+    kicker: "Sector Benchmark",
+    date: "2023",
+    title: "Mine 2023: Diversity in the boardroom — PwC",
+    body: "PwC's annual review of the world's 40 largest miners found women still hold under a third of board seats and a small minority of executive roles, with progress slowing year-on-year.",
+    source: "PwC Global",
+    url: "https://www.pwc.com/gx/en/industries/energy-utilities-resources/publications/mine.html",
+  },
+  {
+    kicker: "Industry Study",
+    date: "2016",
+    title: "Has mining discovered its next great resource? — EY × WIM UK",
+    body: "Landmark EY and Women in Mining UK study of the top 30 listed miners: women held just 9% of board seats and a fraction of executive roles, with a clear business case for closing the gap.",
+    source: "EY × WIM UK · hosted by IWiM",
+    url: "https://internationalwim.org/iwim-reports/has-mining-discovered-its-next-great-resource/",
+  },
 ];
 
 function MediaPage() {
