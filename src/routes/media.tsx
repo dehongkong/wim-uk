@@ -100,7 +100,9 @@ function MediaPage() {
       <Section>
         <Kicker label="Featured case study" />
         <a
-          href="#"
+          href={CASE_STUDIES[0].url}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-6 block rounded-2xl border border-rule bg-card p-10 lg:p-14 grid lg:grid-cols-12 gap-10 items-end hover:border-primary/40 transition-colors group"
         >
           <div className="lg:col-span-8 space-y-5">
@@ -111,6 +113,9 @@ function MediaPage() {
             <p className="text-muted-foreground text-base lg:text-lg leading-relaxed max-w-2xl">
               {CASE_STUDIES[0].body}
             </p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-display">
+              Source: {CASE_STUDIES[0].source}
+            </p>
           </div>
           <div className="lg:col-span-4 lg:text-right">
             <span className="inline-flex items-center gap-2 font-display text-[12px] tracking-[0.22em] uppercase text-primary group-hover:gap-3 transition-all">
@@ -120,20 +125,30 @@ function MediaPage() {
         </a>
       </Section>
 
-      {/* Case studies / editorial */}
+      {/* Case studies / research */}
       <Section>
         <div className="space-y-3 mb-10">
-          <Kicker label="Case studies / Editorial" />
-          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Research, op-eds and interviews.</h2>
+          <Kicker label="Case studies / Research" />
+          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">The record of women in mining.</h2>
+          <p className="text-sm text-muted-foreground max-w-xl">Every entry links to the original publisher — nothing here is paraphrased without a citation.</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {CASE_STUDIES.slice(1).map((a) => (
-            <a key={a.title} href="#" className="block rounded-2xl border border-rule bg-card p-7 hover:border-primary/40 transition-colors group">
+            <a
+              key={a.title}
+              href={a.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-2xl border border-rule bg-card p-7 hover:border-primary/40 transition-colors group"
+            >
               <div className="kicker text-primary">{a.kicker} · {a.date}</div>
               <h3 className="font-display text-xl font-semibold leading-[1.15] tracking-tight mt-5">{a.title}</h3>
               <p className="mt-3 text-muted-foreground leading-relaxed text-[15px]">{a.body}</p>
-              <div className="mt-6 inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase text-muted-foreground group-hover:text-primary transition-colors font-display">
-                Read <ArrowRight className="w-3.5 h-3.5" />
+              <div className="mt-6 pt-4 border-t border-rule flex items-center justify-between gap-3">
+                <span className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground font-display">{a.source}</span>
+                <span className="inline-flex items-center gap-1.5 text-[12px] tracking-[0.18em] uppercase text-foreground group-hover:text-primary transition-colors font-display">
+                  Read <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </a>
           ))}
