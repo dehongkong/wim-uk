@@ -55,8 +55,6 @@ export function PageHero({ kicker, title, accent, intro }: Props) {
           )}
         </div>
 
-
-        <motion.div style={{ width: lineWidth }} className="h-px bg-foreground/30 mt-16" />
       </div>
     </section>
   );
