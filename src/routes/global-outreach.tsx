@@ -6,7 +6,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Kicker } from "@/components/site/Kicker";
 import { PageHero } from "@/components/site/PageHero";
-import heroImg from "@/assets/hero-global.jpg";
+
 
 export const Route = createFileRoute("/global-outreach")({
   head: () => ({
@@ -39,9 +39,8 @@ function Page() {
         title={<>One network,</>}
         accent="four continents."
         intro="WIM UK works alongside sister chapters and partner organisations to make sure progress for women in mining is a global standard, not a regional exception."
-        image={heroImg}
-        imageAlt="Earth from space with city lights showing global network"
       />
+
 
       <section className="py-24 px-6 bg-secondary border-y border-rule">
         <div className="mx-auto max-w-[1200px]">
