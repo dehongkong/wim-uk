@@ -8,30 +8,38 @@ type Props = {
 };
 
 /**
- * Renders the real brand icon via Google's favicon service (high-res 256px PNG).
- * Falls back to a typographic wordmark if the request ever fails.
+ * Renders the real brand mark.
+ * Primary: Clearbit Logo API — sharp, transparent PNGs sourced from the
+ * brand's actual logo (not a favicon scrape), so they don't pixelate when
+ * displayed at 56-96px.
+ * Fallback 1: Google's high-res favicon service.
+ * Fallback 2: typographic wordmark.
  */
 export function BrandLogo({ name, domain, size = 56, className = "" }: Props) {
-  const [failed, setFailed] = useState(false);
-  const src = `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=256`;
+  const [stage, setStage] = useState<0 | 1 | 2>(0);
+
+  // 3x for retina sharpness.
+  const px = Math.max(128, size * 3);
+  const clearbit = `https://logo.clearbit.com/${domain}?size=${px}&format=png`;
+  const gfavicon = `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=256`;
 
   return (
     <div className={`flex flex-col items-center justify-center gap-3 ${className}`}>
-      {!failed ? (
+      {stage < 2 ? (
         <img
-          src={src}
+          src={stage === 0 ? clearbit : gfavicon}
           alt={`${name} logo`}
           width={size}
           height={size}
           loading="lazy"
-          onError={() => setFailed(true)}
+          onError={() => setStage((s) => (s === 0 ? 1 : 2))}
           className="object-contain"
           style={{ height: size, width: size }}
         />
       ) : (
         <span
-          className="font-display font-semibold text-foreground leading-none"
-          style={{ fontSize: size * 0.45 }}
+          className="font-display font-semibold text-foreground leading-none text-center"
+          style={{ fontSize: size * 0.32 }}
         >
           {name}
         </span>
