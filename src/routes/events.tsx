@@ -62,8 +62,8 @@ function EventsPage() {
           </div>
           <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule order-first lg:order-last">
             <img
-              src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=80&auto=format&fit=crop"
-              alt="Audience at an industry conference"
+              src="https://images.unsplash.com/photo-1521119989659-a83eee488004?w=1400&q=80&auto=format&fit=crop"
+              alt="Woman speaker on a conference stage"
               loading="lazy"
               className="w-full h-[280px] lg:h-[380px] object-cover"
             />
