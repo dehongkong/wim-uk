@@ -8,7 +8,7 @@ type Props = {
   kicker: string;
   title: React.ReactNode;
   accent?: string;
-  intro: string;
+  intro?: string;
 };
 
 export function PageHero({ kicker, title, accent, intro }: Props) {
@@ -42,17 +42,20 @@ export function PageHero({ kicker, title, accent, intro }: Props) {
               {accent && <> {accent}</>}
             </motion.h1>
           </div>
-          <motion.div
-            className="lg:col-span-4"
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.1, delay: 0.6, ease: EASE }}
-          >
-            <p className="text-muted-foreground text-base lg:text-lg leading-relaxed">
-              {intro}
-            </p>
-          </motion.div>
+          {intro && (
+            <motion.div
+              className="lg:col-span-4"
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.1, delay: 0.6, ease: EASE }}
+            >
+              <p className="text-muted-foreground text-base lg:text-lg leading-relaxed">
+                {intro}
+              </p>
+            </motion.div>
+          )}
         </div>
+
 
         <motion.div style={{ width: lineWidth }} className="h-px bg-foreground/30 mt-16" />
       </div>

@@ -47,16 +47,16 @@ const STUDIES: Study[] = [
     summary:
       "Western Australian parliamentary inquiry found sexual harassment was generally accepted and overlooked across FIFO mining operations, with women routinely facing assault, intimidation and unsafe accommodation.",
     source: "Parliament of Western Australia",
-    url: "https://www.parliament.wa.gov.au/Parliament/commit.nsf/(Report+Lookup+by+Com+ID)/D4E723690237DD13482588E5000A2C5E/$file/20220622+-+Final+Report+-+web+version.pdf",
+    url: "https://www.parliament.wa.gov.au/Parliament/commit.nsf/($All)/EF1DF1A3F5DF74A848258869000E6B32?opendocument=",
   },
   {
-    kicker: "Industry Report",
+    kicker: "Industry Disclosure",
     year: "2024",
-    title: "BHP Workplace Behaviour Report",
+    title: "Sexual Harassment — BHP",
     summary:
-      "BHP became the first major miner to publish substantiated cases of sexual harassment, assault and racism — disclosing internal data to drive accountability across the industry.",
-    source: "BHP Annual Reporting Suite",
-    url: "https://www.bhp.com/sustainability/our-approach/reporting-suite",
+      "BHP publicly discloses substantiated cases of sexual harassment and assault across its operations and outlines its prevention, response and support program — a first-of-its-kind transparency move from a major miner.",
+    source: "BHP Sustainability",
+    url: "https://www.bhp.com/sustainability/safety-health/sexual-harassment",
   },
   {
     kicker: "Global Survey",
@@ -77,14 +77,15 @@ const STUDIES: Study[] = [
     url: "https://www.pwc.com/gx/en/industries/energy-utilities-resources/publications/mine.html",
   },
   {
-    kicker: "Sector Survey",
-    year: "2023",
-    title: "Women in mining: a chance to grow — EY",
+    kicker: "Industry Study",
+    year: "2016",
+    title: "Has mining discovered its next great resource? — EY × WIM UK",
     summary:
-      "EY's global mining diversity study quantifies the pay gap, attrition risk and harassment burden carried by women in operational and corporate roles, with recommendations for boards.",
-    source: "EY Global Mining & Metals",
-    url: "https://www.ey.com/en_gl/insights/mining-metals/women-in-mining-can-a-chance-to-grow",
+      "Landmark EY and Women in Mining UK study of the top 30 listed miners: women held just 9% of board seats and a fraction of executive roles, with a clear business case for closing the gap.",
+    source: "EY × WIM UK · hosted by IWiM",
+    url: "https://internationalwim.org/iwim-reports/has-mining-discovered-its-next-great-resource/",
   },
+
 ];
 
 function Page() {
@@ -96,7 +97,6 @@ function Page() {
         kicker="Research & Case Studies"
         title={<>The record of</>}
         accent="women in mining."
-        intro="Independent reviews, parliamentary inquiries and named industry research documenting discrimination, harassment and the gender gap — collected, summarised and linked to source."
       />
 
       <section className="py-16 lg:py-20 px-6">
