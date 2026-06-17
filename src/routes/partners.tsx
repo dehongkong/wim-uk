@@ -122,10 +122,10 @@ function Page() {
         <div className="mx-auto max-w-[1200px] grid lg:grid-cols-12 gap-10 items-center">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1200&q=80&auto=format&fit=crop"
-              alt="Women shaking hands at a partnership meeting"
+              src="https://images.pexels.com/photos/3862371/pexels-photo-3862371.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Woman site engineer in branded hard hat and hi-vis smiling on site"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[360px] object-cover"
+              className="w-full h-[280px] lg:h-[360px] object-cover object-top"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">
