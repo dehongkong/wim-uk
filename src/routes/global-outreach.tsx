@@ -68,7 +68,7 @@ function GlobalPage() {
               src="https://images.pexels.com/photos/37039484/pexels-photo-37039484.jpeg?auto=compress&cs=tinysrgb&w=1400"
               alt="Woman quarry worker breaking and sorting stone outdoors"
               loading="lazy"
-              className="w-full h-[300px] lg:h-[420px] object-cover object-top"
+              className="w-full h-[300px] lg:h-[420px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-4">

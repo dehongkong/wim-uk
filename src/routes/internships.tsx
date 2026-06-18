@@ -36,10 +36,10 @@ function InternshipsPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/8487754/pexels-photo-8487754.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Young woman apprentice in yellow hard hat and hi-vis smiling on site"
+              src="https://images.pexels.com/photos/1108101/pexels-photo-1108101.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Young woman apprentice in PPE working hands-on with machinery in an industrial workshop"
               loading="lazy"
-              className="w-full h-[300px] lg:h-[400px] object-cover object-top"
+              className="w-full h-[300px] lg:h-[400px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 border border-rule rounded-2xl bg-secondary p-8">

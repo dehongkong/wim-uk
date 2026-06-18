@@ -325,7 +325,7 @@ function LatestNews() {
                 src="https://images.pexels.com/photos/32594486/pexels-photo-32594486.jpeg?auto=compress&cs=tinysrgb&w=1400"
                 alt="Woman geologist standing in an underground mine tunnel wearing helmet and hi-vis"
                 loading="lazy"
-                className="w-full h-[220px] lg:h-[280px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-[220px] lg:h-[280px] object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
             <div className="p-8 lg:p-10">
