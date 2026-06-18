@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
 import { Kicker } from "@/components/site/Kicker";
+import pitBrowImage from "@/assets/woman-pit-brow-archival.jpg.asset.json";
 
 const URL = "https://wim-uk.lovable.app/education/history-of-women-in-mining";
 
@@ -136,10 +137,10 @@ function HistoryPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/0/05/The_Employment_of_Women_in_Britain%2C_1914-1918_Q28301.jpg"
-              alt="Archive photograph of a British woman operating heavy industrial machinery during the First World War"
+              src={pitBrowImage.url}
+              alt="Archival-style black-and-white photograph of a woman sorting coal at a colliery picking belt, with a miner's safety lamp and shovel"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[420px] object-cover object-[35%_35%]"
+              className="w-full h-[280px] lg:h-[420px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">
