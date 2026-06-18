@@ -37,11 +37,14 @@ function MediaPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/6953869/pexels-photo-6953869.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman being interviewed at a microphone with a laptop and notebook on the table"
+              src="https://www.womeninmining.org.uk/wp-content/uploads/2018/11/4_181128-WIM-Mines-and-Money-copyright-Charlotte-Knee-Photography-2-2.jpg"
+              alt="WIM UK panel at Mines and Money London, November 2018"
               loading="lazy"
               className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
+            <figcaption className="px-4 py-2 text-[11px] text-muted-foreground border-t border-rule">
+              WIM UK at Mines and Money London · 2018 · © Charlotte Knee Photography
+            </figcaption>
           </figure>
           <div className="lg:col-span-7 space-y-3">
             <Kicker label="For press &amp; partners" />

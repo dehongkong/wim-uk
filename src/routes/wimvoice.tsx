@@ -39,11 +39,14 @@ function WimVoicePage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/7648050/pexels-photo-7648050.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman presenter standing at the front of a conference room delivering a talk to a seated audience"
+              src="https://www.womeninmining.org.uk/wp-content/uploads/2025/06/241128-WIM-100-Symposium-IOD-copyright-Charlotte-Knee-Photography-227-1024x682.jpg"
+              alt="Speaker presenting at the WIM100 Symposium, Institute of Directors, London"
               loading="lazy"
               className="w-full h-[300px] lg:h-[380px] object-cover object-center"
             />
+            <figcaption className="px-4 py-2 text-[11px] text-muted-foreground border-t border-rule">
+              WIM100 Symposium · IOD London · © Charlotte Knee Photography
+            </figcaption>
           </figure>
           <div className="lg:col-span-6 space-y-3">
             <Kicker label="On stage" />
