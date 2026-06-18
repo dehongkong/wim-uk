@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "asset_id": "c7a4081d-357e-4963-a01b-f802ea1358cc",
+  "asset_id": "8e2ce46f-349b-4aa7-b6c9-0a977b9e8e55",
   "project_id": "082466ed-3a46-4fa4-a451-c87c4d1331dd",
-  "url": "/__l5e/assets-v1/c7a4081d-357e-4963-a01b-f802ea1358cc/sevenoaks-2.mp4",
-  "r2_key": "a/v1/082466ed-3a46-4fa4-a451-c87c4d1331dd/c7a4081d-357e-4963-a01b-f802ea1358cc/sevenoaks-2.mp4",
-  "original_filename": "sevenoaks-2.mp4",
-  "size": 2190425,
+  "url": "/__l5e/assets-v1/8e2ce46f-349b-4aa7-b6c9-0a977b9e8e55/sevenoaks-2-hd.mp4",
+  "r2_key": "a/v1/082466ed-3a46-4fa4-a451-c87c4d1331dd/8e2ce46f-349b-4aa7-b6c9-0a977b9e8e55/sevenoaks-2-hd.mp4",
+  "original_filename": "sevenoaks-2-hd.mp4",
+  "size": 6014484,
   "content_type": "video/mp4",
-  "created_at": "2026-06-18T21:57:06Z"
+  "created_at": "2026-06-18T23:22:06Z"
 }
