@@ -62,11 +62,14 @@ function EventsPage() {
           </div>
           <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-rule order-first lg:order-last">
             <img
-              src="https://images.pexels.com/photos/8761343/pexels-photo-8761343.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Women networking and listening at a professional conference event"
+              src="https://www.womeninmining.org.uk/wp-content/uploads/2025/06/241128-WIM-100-Symposium-IOD-copyright-Charlotte-Knee-Photography-326-1024x682.jpg"
+              alt="WIM UK members networking at the WIM100 Symposium, Institute of Directors, London"
               loading="lazy"
               className="w-full h-[280px] lg:h-[380px] object-cover object-center"
             />
+            <figcaption className="px-4 py-2 text-[11px] text-muted-foreground border-t border-rule">
+              WIM100 Symposium · IOD London · © Charlotte Knee Photography
+            </figcaption>
           </figure>
         </div>
         <ul className="space-y-4">

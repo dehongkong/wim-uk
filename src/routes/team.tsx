@@ -63,11 +63,14 @@ function TeamPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/8486895/pexels-photo-8486895.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Two women engineers in hi-vis vests and hard hats standing together"
+              src="https://www.womeninmining.org.uk/wp-content/uploads/2024/12/241128-WIM100-group-shot-1024x681.jpg"
+              alt="WIM UK board, committee and members at the WIM100 6th edition launch, November 2024"
               loading="lazy"
               className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
+            <figcaption className="px-4 py-2 text-[11px] text-muted-foreground border-t border-rule">
+              WIM100 6th edition launch · November 2024
+            </figcaption>
           </figure>
           <div className="lg:col-span-7 space-y-3">
             <Kicker label="The volunteers" />

@@ -43,11 +43,14 @@ function Wim100Page() {
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/8487365/pexels-photo-8487365.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Three women in hi-vis vests and hard hats holding tools on a worksite"
+              src="https://www.womeninmining.org.uk/wp-content/uploads/2025/06/241128-WIM-100-Symposium-IOD-copyright-Charlotte-Knee-Photography-110-1024x682.jpg"
+              alt="Audience at the WIM100 Symposium at the Institute of Directors, London, November 2024"
               loading="lazy"
               className="w-full h-[360px] lg:h-[520px] object-cover object-center"
             />
+            <figcaption className="px-4 py-2 text-[11px] text-muted-foreground border-t border-rule">
+              WIM100 Symposium · IOD London · © Charlotte Knee Photography
+            </figcaption>
           </figure>
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-4">
