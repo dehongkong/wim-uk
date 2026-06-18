@@ -98,6 +98,12 @@ function TeamPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {BOARD.map((p) => (
             <div key={p.name} className="border border-rule rounded-2xl p-6 bg-card">
+              <img
+                src={p.img}
+                alt={`Portrait of ${p.name}`}
+                loading="lazy"
+                className="w-24 h-24 rounded-full object-cover border border-rule mb-4"
+              />
               <h3 className="font-display font-semibold text-xl tracking-tight">{p.name}</h3>
               <p className="text-primary text-sm mt-1">{p.role}</p>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.bio}</p>
@@ -113,11 +119,19 @@ function TeamPage() {
             Executive Committee.
           </h2>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
           {EXEC.map((p) => (
-            <div key={p.name} className="border-t border-rule pt-4">
-              <h3 className="font-display font-semibold text-base">{p.name}</h3>
-              <p className="text-sm text-muted-foreground">{p.role}</p>
+            <div key={p.name} className="border-t border-rule pt-4 flex items-center gap-4">
+              <img
+                src={p.img}
+                alt={`Portrait of ${p.name}`}
+                loading="lazy"
+                className="w-14 h-14 rounded-full object-cover border border-rule flex-shrink-0"
+              />
+              <div>
+                <h3 className="font-display font-semibold text-base">{p.name}</h3>
+                <p className="text-sm text-muted-foreground">{p.role}</p>
+              </div>
             </div>
           ))}
         </div>
