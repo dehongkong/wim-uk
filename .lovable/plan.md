@@ -23,9 +23,10 @@ Each problem follows the same structure: **address → explain → solution**.
 
 ### 3. Added career opportunity surface
 
-- **Address.** The original site has a **Careers** item in the top navigation. Clicking it returns a **404 Page Not Found**.
-- **Explain.** The single most important word in the recruitment funnel — "Careers" — is a dead link. For a body whose mission is employment, retention and advancement of women in mining, this is the biggest single conversion failure on the site.
-- **Solution.** `/careers` is now a 12-card grid of career families — Geology, Engineering, Processing, Technology & Digital Mining, Leadership, Production, Health & Risk, Environmental, Construction, Supply Chain, Business, Corporate. Each card opens a detail dialog with roles, cited industry numbers (e.g. "4× lithium demand by 2030, IEA") and a named woman already doing the job (Dr Kathryn Goodenough at BGS; Hilary Mercer at Anglo American; Sinead Kaufman, ex-Rio Tinto). **Show:** click "Careers" on the old site → 404; then `/careers` → Geology card.
+- **Address.** The original site has a Careers page, but it treats "a career in mining" as one undifferentiated thing — there is no breakdown of the actual roles, no industry numbers, and no named women in those roles.
+- **Explain.** You can't recruit a woman into a category she can't picture herself in. "Mining" as one word still defaults to trucks and helmets — the exact image WIM exists to break.
+- **Solution.** `/careers` is now a 12-card grid of career families — Geology, Engineering, Processing, Technology & Digital Mining, Leadership, Production, Health & Risk, Environmental, Construction, Supply Chain, Business, Corporate. Each card opens a detail dialog with roles, cited industry numbers (e.g. "4× lithium demand by 2030, IEA") and a named woman already doing the job (Dr Kathryn Goodenough at BGS; Hilary Mercer at Anglo American; Sinead Kaufman, ex-Rio Tinto). **Show:** open the old Careers page, then `/careers` on the new site → click Geology.
+
 
 ### 4. Case studies added to ground the claim
 
