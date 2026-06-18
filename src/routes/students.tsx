@@ -85,7 +85,7 @@ function StudentsPage() {
               src="https://images.pexels.com/photos/3938023/pexels-photo-3938023.jpeg?auto=compress&cs=tinysrgb&w=1400"
               alt="Woman scientist in lab coat working with samples at a laboratory bench"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[360px] object-cover object-top"
+              className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
           </figure>
         </div>

@@ -39,7 +39,7 @@ function InternshipsPage() {
               src="https://images.pexels.com/photos/8487754/pexels-photo-8487754.jpeg?auto=compress&cs=tinysrgb&w=1400"
               alt="Young woman apprentice in yellow hard hat and hi-vis smiling on site"
               loading="lazy"
-              className="w-full h-[300px] lg:h-[400px] object-cover object-top"
+              className="w-full h-[300px] lg:h-[400px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 border border-rule rounded-2xl bg-secondary p-8">

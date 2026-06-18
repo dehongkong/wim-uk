@@ -125,7 +125,7 @@ function Page() {
               src="https://images.pexels.com/photos/3862371/pexels-photo-3862371.jpeg?auto=compress&cs=tinysrgb&w=1400"
               alt="Woman site engineer in branded hard hat and hi-vis smiling on site"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[360px] object-cover object-top"
+              className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">

@@ -50,7 +50,7 @@ function GuidesPage() {
               src="https://images.pexels.com/photos/8487718/pexels-photo-8487718.jpeg?auto=compress&cs=tinysrgb&w=1400"
               alt="Woman engineer in hi-vis holding her hard hat looking out over the city"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[360px] object-cover object-top"
+              className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">

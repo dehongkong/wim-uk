@@ -63,7 +63,7 @@ function AboutPage() {
               src="https://images.pexels.com/photos/8770088/pexels-photo-8770088.jpeg?auto=compress&cs=tinysrgb&w=1400"
               alt="WIM UK members collaborating"
               loading="lazy"
-              className="w-full h-[320px] lg:h-[460px] object-cover object-top"
+              className="w-full h-[320px] lg:h-[460px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-6 space-y-4">

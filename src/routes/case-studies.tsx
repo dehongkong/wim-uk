@@ -83,7 +83,7 @@ function CaseStudiesPage() {
               src="https://images.pexels.com/photos/29283167/pexels-photo-29283167.jpeg?auto=compress&cs=tinysrgb&w=1400"
               alt="Woman miner in a yellow hard hat and uniform waving to camera"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[360px] object-cover object-top"
+              className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">
