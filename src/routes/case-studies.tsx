@@ -194,13 +194,13 @@ function SevenoaksRotator() {
   }, [index]);
 
   return (
-    <div className="w-full max-w-[360px] mx-auto">
+    <div className="w-full max-w-[340px] mx-auto">
       <div className="relative mx-auto rounded-[2.75rem] bg-neutral-900 p-[6px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)] ring-1 ring-black/30">
         {/* Side buttons */}
-        <div className="absolute -left-[2px] top-24 h-12 w-[2px] rounded-l bg-neutral-800" />
-        <div className="absolute -left-[2px] top-40 h-16 w-[2px] rounded-l bg-neutral-800" />
-        <div className="absolute -right-[2px] top-32 h-20 w-[2px] rounded-r bg-neutral-800" />
-        <div className="relative w-full aspect-[9/16] overflow-hidden rounded-[2.4rem] bg-black">
+        <div className="absolute -left-[2px] top-28 h-12 w-[2px] rounded-l bg-neutral-800" />
+        <div className="absolute -left-[2px] top-44 h-16 w-[2px] rounded-l bg-neutral-800" />
+        <div className="absolute -right-[2px] top-36 h-20 w-[2px] rounded-r bg-neutral-800" />
+        <div className="relative w-full aspect-[9/19.5] overflow-hidden rounded-[2.4rem] bg-black">
           {/* Dynamic Island */}
           <div className="absolute left-1/2 top-2.5 z-10 h-[22px] w-[90px] -translate-x-1/2 rounded-full bg-black" />
           <video
@@ -211,6 +211,7 @@ function SevenoaksRotator() {
             muted
             playsInline
             controls
+            preload="auto"
             onEnded={() => goTo(index + 1)}
             className="w-full h-full object-cover"
           />
