@@ -44,8 +44,8 @@ function ReportsPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/37039485/pexels-photo-37039485.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman quarry worker sieving crushed rock at an open-air site"
+              src="https://images.pexels.com/photos/3938023/pexels-photo-3938023.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Modern researcher analysing samples at a laboratory bench"
               loading="lazy"
               className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
