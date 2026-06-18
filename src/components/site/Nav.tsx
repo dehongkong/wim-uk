@@ -93,6 +93,7 @@ export function Nav() {
   }, [drawerOpen]);
 
   return (
+    <>
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur border-b border-rule">
       <div ref={ref} className="mx-auto max-w-[1280px] px-6 py-5 flex items-center justify-between gap-6">
         <Link to="/" className="flex items-center shrink-0" aria-label="Women in Mining UK">
