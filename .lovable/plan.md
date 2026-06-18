@@ -28,21 +28,6 @@ Each problem follows the same structure: **address → explain → solution**.
 - **Explain.** The single most important word in the recruitment funnel — "Careers" — is a dead link on the original site. For a body whose mission is employment, retention and advancement of women in mining, this is the biggest single conversion failure on the site.
 - **Solution.** `/careers` is now a 12-card grid of career families — Geology, Engineering, Processing, Technology & Digital Mining, Leadership, Production, Health & Risk, Environmental, Construction, Supply Chain, Business, Corporate. Each card opens a detail dialog with roles, cited industry numbers (e.g. "4× lithium demand by 2030, IEA") and a named woman already doing the job (Dr Kathryn Goodenough at BGS for Geology; Hilary Mercer at Anglo American for Engineering; Sinead Kaufman, ex-Rio Tinto, for Processing). **Show:** click "Careers" on the old site → 404; then click `/careers` on the new site → Geology card.
 
-### 4. Hero imagery is sponsor logos and stock, not women
-
-- **Address.** The original home page hero is a Revolution Slider that cycles "Image courtesy of De Beers / Anglo American / Glencore / OZ Minerals / Implats / Kenmare" — sponsor credits over generic shots.
-- **Explain.** Representation, not slogans, drives "someone like me belongs here." A girl from Sheffield needs to see actual women at WIM events, not a sponsor wall.
-- **Solution.** ~62% of hero imagery on the new site is authentic WIM UK photography, credited in `<figcaption>`s — `/about` uses the WIM UK Symposium at the Institute of Directors; `/wim100` uses the official WIM100 launch shoot; `/media`, `/galleries`, `/news`, `/reports`, `/partners`, `/case-studies`, `/wimvoice` all swap stock for Symposium photography. **Show:** the `/about` hero credit line.
-
-### 5. Generic share previews (Open Graph)
-
-- **Address.** On the original WordPress site, links shared into LinkedIn or WhatsApp default to the same site title and the same thumbnail across every page.
-- **Explain.** In 2026 the share card *is* the ad. Most first impressions of WIM UK now happen in someone else's LinkedIn feed, not on the site itself.
-- **Solution.** Every route on the new site sets its own `<title>`, meta description and Open Graph image. Example — `/careers`:
-  - Title: *Career Opportunities — Women in Mining UK*
-  - Description: *Twelve career families in mining — from geology and engineering to leadership. Real roles, real numbers, real stories of women in the industry.*
-  - OG image: the `/careers` hero, not the generic logo.
-  **Show:** paste `https://wim-uk.lovable.app/careers` into LinkedIn's Post Inspector or a WhatsApp draft.
 
 ---
 
