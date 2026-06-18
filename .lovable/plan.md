@@ -37,7 +37,7 @@ Each problem follows the same structure: **address → explain → solution**.
 >
 > **Two — the home page.** Today the live home is a news feed: Summer Drinks, a Cornwall conference, scholarship deadlines, blog posts, all stacked vertically. A sixth-form girl, a graduate and a corporate sponsor all land in the same feed and have to find themselves. *[Cue: scroll down the new home and point to the audience-specific sections.]* The new home is a front door — clear sections that route each audience to where they belong, instead of asking them to self-diagnose.
 >
-> **Three — internships.** The 2026 programme is live on the current site, but you have to scroll the home page to find it — it isn't in the top navigation, and there's no dedicated page. The audience most likely to act on it often never sees it. *[Cue: click Internships in the new nav.]* Now it's a top-level destination with all five 2026 roles, eligibility, and the host companies in one place.
+> **Three — case studies.** The live site has no dedicated case-studies page. The underlying issues women face in mining — pay, safety, retention, progression — are scattered across blog posts, so the severity never lands in one place. *[Cue: open Case Studies from the News & Media menu on the new site.]* The new case-studies page pulls research, reviews and inquiries together to make those issues legible, with one named woman's experience grounding the wider picture.
 >
 > The pitch tonight is simple: the substance was always there. What we've built is the marketing surface a serious institution deserves — and one a younger, female audience will actually recognise as theirs."
 
