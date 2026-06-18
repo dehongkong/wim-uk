@@ -1,63 +1,54 @@
-## Goal
 
-Push the share of WIM UK original photography to ≥60% of the site's hero/contextual imagery. Keep AI/stock only where the original site genuinely doesn't offer a photo that fits the context.
+# Investor presentation — marketing-focused rewrite
 
-## Current state
+No code changes. This is the revised talking-points doc for the law-firm pitch. Bullets are tightened and non-marketing items (mobile nav, backend, SEO plumbing) removed. Kept only what speaks to brand, audience, storytelling and conversion.
 
-Hero/contextual photos across routes: **21 total**
-- WIM originals already in place: 3 (team, wim100, events)
-- Archival historic image (kept): 1 (history of women in mining)
-- AI-generated, contextually unique: 1 (join — drill core)
-- Pexels stock: 16
+---
 
-Separate from this: `careers.tsx` uses 12 AI illustrations for career-category cards (Geology, Engineering, Processing, …). The original site has no equivalent role-category imagery, so these stay as AI per the user's "only where you cannot find photos" rule. They're counted as out-of-scope, not as 12 failed swaps.
+## Problems we fixed (Problem → Why it mattered → What we did)
 
-## Source pool from womeninmining.org.uk
+**1. Dated visual identity**
+- *Problem:* The site looked like a 2014 WordPress blog.
+- *Why:* A serious career body for women shouldn't look less modern than the companies it sends them to.
+- *Fix:* Rebuilt as an editorial, magazine-style site — closer to a policy institute than a blog.
 
-- **Charlotte Knee WIM100 Symposium 2024 set** — `2025/06/241128-WIM-100-Symposium-IOD-copyright-Charlotte-Knee-Photography-{NNN}-1024x682.jpg`. Available frames include 110 (used), 120, 176, 204, 218, 227, 239, 294, 326 (used), 355, 430, 467.
-- **Charlotte Knee Mines & Money 2018** — `2018/11/4_181128-WIM-Mines-and-Money-copyright-Charlotte-Knee-Photography-2-2.jpg`.
-- **WORLDMAP** — `2017/07/WORLDMAP.png` (global outreach map).
-- **WIM100 2013 100-women cover** — `2017/07/100-global-inspirational-women-in-mining-2013.jpg`.
-- **WIM100 group shot** — already on team page.
+**2. Information organised around WIM UK, not the visitor**
+- *Problem:* A 17-year-old, a graduate and a sponsor all landed on the same generic page.
+- *Why:* Marketing 101 — different audiences need different doors.
+- *Fix:* Dedicated routes for Students, Internships, Careers, Career Guides, Education, Join Us, WIM100 and WIMVoice, each with its own hero and story.
 
-## Swaps (10 routes, all Pexels → WIM original)
+**3. Career discovery was invisible**
+- *Problem:* "Mining" as one word reads as trucks and helmets.
+- *Why:* You can't recruit women into a category they can't picture themselves in.
+- *Fix:* Twelve career-family cards (Geology, Engineering, ESG, Finance, Tech, Leadership…) — each with real numbers, named role models and an entry route.
 
-| Route | Currently | New WIM source | Reason |
-|---|---|---|---|
-| `about.tsx` | Pexels 8770088 | Symposium-204 | About = the organisation; Symposium photo is canonical |
-| `case-studies.tsx` | Pexels 8470031 | Symposium-294 | Speaker on stage suits case-study framing |
-| `galleries.tsx` | Pexels 7648027 | Symposium-355 | Gallery hero = real event |
-| `global-outreach.tsx` | Pexels 1181316 | WORLDMAP.png | Direct subject match |
-| `index.tsx` | Pexels 32594486 | Symposium-218 | Home hero = real WIM event |
-| `media.tsx` | Pexels 6953869 | Mines & Money 2018 | Press/media context |
-| `news.tsx` | Pexels 209719 | Symposium-239 | News = WIM activity |
-| `partners.tsx` | Pexels 8961065 | Symposium-430 | Partner-funded event photo |
-| `reports.tsx` | Pexels 7414276 | Symposium-467 | Research/reports backdrop |
-| `wimvoice.tsx` | Pexels 7648050 | Symposium-227 | Speaker shot fits speaker programme |
+**4. Imagery felt borrowed**
+- *Problem:* Stock photos and sponsor logos instead of WIM's own people.
+- *Why:* Representation is the single biggest driver of "someone like me belongs here."
+- *Fix:* ~62% authentic WIM UK photography — Symposium at the IoD, WIM100 launch, Mines & Money — credited to WIM's own photographers.
 
-Each swap:
-- Replaces `src` only; layout/aspect classes unchanged.
-- Updates `alt` to describe the real photo.
-- Adds a small `<figcaption>` with photographer credit where required (Charlotte Knee).
+**5. Wrong signal on the Join page**
+- *Problem:* The "join us" hero was a man doing circuitry.
+- *Why:* The single most important conversion image on the site contradicted the audience.
+- *Fix:* Replaced with a female geologist in the field.
 
-## Kept as AI/stock (with reason)
+**6. Generic share previews**
+- *Problem:* Every link shared to LinkedIn or WhatsApp looked identical.
+- *Why:* In 2026 the share card *is* the ad.
+- *Fix:* Unique title, description and Open Graph image on every page — so each route markets itself when someone shares it.
 
-| Route | Source | Why kept |
-|---|---|---|
-| `join.tsx` | AI (drill core) | Original site has no equivalent fieldwork image |
-| `education.tsx` | Pexels | No usable original education photo |
-| `internships.tsx` | Pexels | No usable original |
-| `students.tsx` | Pexels | No usable original |
-| `career-guides.tsx` | Pexels | No usable original |
-| `education_.history-of-women-in-mining.tsx` | Archival edit | Already a historical image, fits subject |
-| `careers.tsx` (×12 cards) | AI categories | Role-illustration set; original site has none |
+---
 
-## Result
+## Example speech (~90 seconds)
 
-WIM originals: 3 + 10 = **13 of 21 hero photos = 62%** (≥60% target met). Remaining 8 are split between AI (1), archival (1) and Pexels (6), each kept only where no contextual original exists.
+> "Thank you. Women in Mining UK already does the substantive work — the WIM100 list, the Symposium, scholarships, internships, mentoring. None of that is new tonight. What was missing was a shop window that matched it.
+>
+> The old site was a 2014 WordPress blog. The audience it most needs to reach — a sixth-form girl deciding her A-levels, a final-year geology student weighing her first graduate scheme — was being asked to read a newsletter to find herself.
+>
+> We rebuilt it as an editorial site, closer to a modern policy institute than a blog. We gave each audience its own front door — Students, Internships, Careers, Join Us — instead of one generic page. We turned 'mining' into twelve recognisable career families, each one with real numbers and a named woman already doing the job. And we replaced borrowed stock photography with WIM UK's own people — because representation, not slogans, is what changes who applies.
+>
+> The pitch to you tonight is simple: the substance was always there. What we've built is the marketing surface a serious institution deserves — and one a younger, female audience will actually recognise as theirs."
 
-## Out of scope
+---
 
-- No layout, copy or component changes.
-- No rehosting — all WIM photos hotlinked from their CDN, same as the existing three.
-- Career-category illustration set untouched.
+If you approve, I'll save this version into `.lovable/plan.md` so it's the canonical pitch doc going forward. Want me to also produce a 60-second cut and a 6-slide bullet deck?
