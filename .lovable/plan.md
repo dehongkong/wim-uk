@@ -31,16 +31,19 @@ Each problem follows the same structure: **address → explain → solution**.
 
 ---
 
-## Example speech (~90 seconds, with cue lines)
+## Example speech (~2 minutes, with cue lines)
 
-> "Thank you. Women in Mining UK already does the substantive work — the WIM100 Global Inspirational Women list, the annual Symposium at the Institute of Directors, scholarships, the summer internship programme with partners like Circulor and the International Tin Association, mentoring. None of that is new tonight. What was missing was a shop window that matched it.
+> "Thank you. Women in Mining UK already does the substantive work — the WIM100 Global Inspirational Women list, the Symposium at the Institute of Directors, scholarships, the summer internship programme, mentoring. None of that is new tonight. What was missing was a shop window that matched it. I want to walk you through five things we changed.
 >
-> *[Cue: open womeninmining.org.uk.]* The current site is a WordPress template from the early 2010s. Its home page is a news feed — Summer Drinks, a Cornwall conference, scholarship deadlines, blog posts. A sixth-form girl deciding her A-levels and a final-year geology student weighing her first graduate scheme both land here and are asked to find themselves. And the hero is a slideshow of sponsor credits — De Beers, Anglo American, Glencore — not the women WIM exists to serve.
+> **One — the overall design.** *[Cue: open womeninmining.org.uk.]* The current site is a WordPress template from the early 2010s — Revolution Slider hero, sidebar widgets, cookie banner, sponsor-credit slideshow. A serious career body for women shouldn't look less modern than the Rio Tintos and Anglo Americans it sends them to. *[Cue: switch to wim-uk.lovable.app.]* We rebuilt it as an editorial, magazine-style site — full-bleed photography, a custom serif/sans pairing, an institutional palette.
 >
-> *[Cue: click 'Careers' in the top nav.]* And here is the most telling problem. The word 'Careers' sits in the top navigation of an organisation whose mission is the employment and advancement of women in mining. Click it — 404. Page Not Found.
+> **Two — the home page.** *[Cue: scroll the old home page.]* Today the home is a news feed: Summer Drinks, a Cornwall conference, scholarship deadlines, blog posts, stacked vertically. A sixth-form girl, a graduate, and a corporate sponsor all land in the same feed and have to find themselves. *[Cue: switch to the new home.]* The new home is a front door — clear sections that route each audience to where they belong, instead of asking them to self-diagnose.
 >
-> *[Cue: switch to wim-uk.lovable.app and click `/careers`.]* On the new site, Careers is a grid of twelve recognisable career families. Click Geology and you see Dr Kathryn Goodenough at the British Geological Survey, the IEA's lithium-demand numbers, and a named entry route. Click Engineering and you see Hilary Mercer, who delivered Anglo American's $5.5 billion Quellaveco copper project.
+> **Three — careers.** *[Cue: click 'Careers' in the old nav.]* The word 'Careers' sits in the top navigation of an organisation whose mission is the employment and advancement of women in mining. Click it — 404. *[Cue: click `/careers` on the new site.]* On the new site, Careers is a grid of twelve recognisable career families — Geology, Engineering, Processing, Technology, Leadership and more. Click Geology and you see Dr Kathryn Goodenough at the British Geological Survey, the IEA's lithium-demand numbers, and a named entry route. Click Engineering and you see Hilary Mercer, who delivered Anglo American's $5.5 billion Quellaveco copper project.
 >
-> *[Cue: scroll the `/about` hero.]* And we replaced sponsor logos and stock with WIM UK's own people — this image is from the Symposium at the IoD.
+> **Four — case studies, to ground the claim.** A career grid on its own is just a brochure. *[Cue: open `/case-studies`.]* We added case studies so every claim about 'women succeeding in mining' is backed by a named woman, her route in, and what she does now — turning the site from aspiration into evidence.
+>
+> **Five — internships.** WIM UK already runs a summer internship programme with partners like Circulor and the International Tin Association — but on the current site that programme is buried as dated blog posts at the bottom of the home feed. *[Cue: scroll to the internship blogs on the old site, then open `/internships` on the new site.]* On the new site, internships have their own route, their own hero, and surface the same partner stories as a live programme — not as archive.
 >
 > The pitch tonight is simple: the substance was always there. What we've built is the marketing surface a serious institution deserves — and one a younger, female audience will actually recognise as theirs."
+
