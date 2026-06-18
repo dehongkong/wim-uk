@@ -16,28 +16,30 @@ export const Route = createFileRoute("/team")({
   component: TeamPage,
 });
 
+const WIM_UPLOADS = "https://www.womeninmining.org.uk/wp-content/uploads";
+
 const BOARD = [
-  { name: "Gina Jardine", role: "Chair of the Board, NED", bio: "Ex-Rio Tinto and Kinross; NED at Forterra Plc." },
-  { name: "Lucy Crane", role: "Managing Director", bio: "Geologist and sustainability consultant; former ESG Manager at Cornish Lithium." },
-  { name: "Liv Carroll", role: "Non-Executive Director", bio: "Managing Director, Accenture — EMEA Mining Lead; two-time WIM100." },
-  { name: "Rachel Speight", role: "Non-Executive Director", bio: "Partner, Mayer Brown; WIM100 recipient." },
-  { name: "Dr. Sarah Gordon", role: "Non-Executive Director", bio: "CEO & co-founder, Satarla; WIM100 recipient." },
-  { name: "Pierre Georget", role: "Non-Executive Director", bio: "20+ years in mining and metals finance advisory." },
-  { name: "Carly Leonida", role: "Non-Executive Director", bio: "Appointed October 2025; freelance technical writer and editor." },
+  { name: "Gina Jardine", role: "Chair of the Board, NED", bio: "Ex-Rio Tinto and Kinross; NED at Forterra Plc.", img: `${WIM_UPLOADS}/2024/07/GinaJardine_headshot-350x350.png` },
+  { name: "Lucy Crane", role: "Managing Director", bio: "Geologist and sustainability consultant; former ESG Manager at Cornish Lithium.", img: `${WIM_UPLOADS}/2025/07/Lucy-Crane-2-350x350.png` },
+  { name: "Liv Carroll", role: "Non-Executive Director", bio: "Managing Director, Accenture — EMEA Mining Lead; two-time WIM100.", img: `${WIM_UPLOADS}/2025/07/Liv-Carroll-350x350.png` },
+  { name: "Rachel Speight", role: "Non-Executive Director", bio: "Partner, Mayer Brown; WIM100 recipient.", img: `${WIM_UPLOADS}/2022/10/rspeight-cropped.png` },
+  { name: "Dr. Sarah Gordon", role: "Non-Executive Director", bio: "CEO & co-founder, Satarla; WIM100 recipient.", img: `${WIM_UPLOADS}/2022/10/Sarah-Gordon-cropped.png` },
+  { name: "Pierre Georget", role: "Non-Executive Director", bio: "20+ years in mining and metals finance advisory.", img: `${WIM_UPLOADS}/2024/07/PierreGeorget_headshot-350x350.png` },
+  { name: "Carly Leonida", role: "Non-Executive Director", bio: "Appointed October 2025; freelance technical writer and editor.", img: `${WIM_UPLOADS}/2025/10/Carly-Leonarda-1-350x350.png` },
 ];
 
 const EXEC = [
-  { name: "Jo Birch", role: "Deputy MD, Co-Head of Partnerships" },
-  { name: "Grace Howe", role: "Co-Head of Partnerships" },
-  { name: "Emma LeSter", role: "Treasurer" },
-  { name: "Augenija Di Bucci", role: "Head of Global Outreach" },
-  { name: "Fiona Hutmacher", role: "Global Outreach Deputy (Kumi Consulting)" },
-  { name: "Aymone Schendel", role: "Head of Events & Conference Partnerships" },
-  { name: "Emily Allhusen (née Hall)", role: "Co-Head of Communications" },
-  { name: "Kristina Gaysina", role: "Co-Head of Communications" },
-  { name: "Dr Olivia Hogg", role: "Co-Head of Education & Development" },
-  { name: "Alice O'Neill", role: "Co-Head of Education & Development" },
-  { name: "Allison George", role: "Head of Policy and Research" },
+  { name: "Jo Birch", role: "Deputy MD, Co-Head of Partnerships", img: `${WIM_UPLOADS}/2020/11/JoBirch2018-140x140.png` },
+  { name: "Grace Howe", role: "Co-Head of Partnerships", img: `${WIM_UPLOADS}/2020/11/Grace-Howe-140x140.png` },
+  { name: "Emma LeSter", role: "Treasurer", img: `${WIM_UPLOADS}/2025/06/Emme-Lester-150x150.png` },
+  { name: "Augenija Di Bucci", role: "Head of Global Outreach", img: `${WIM_UPLOADS}/2020/11/Augenijia-di-Bucci-Headshot-140x140.png` },
+  { name: "Fiona Hutmacher", role: "Global Outreach Deputy (Kumi Consulting)", img: `${WIM_UPLOADS}/2025/03/Fiona-Hutmacher-1-350x350.png` },
+  { name: "Aymone Schendel", role: "Head of Events & Conference Partnerships", img: `${WIM_UPLOADS}/2020/07/Aymone-Schendel-edited-140x140.png` },
+  { name: "Emily Allhusen (née Hall)", role: "Co-Head of Communications", img: `${WIM_UPLOADS}/2020/11/Emily-Hall-140x140.png` },
+  { name: "Kristina Gaysina", role: "Co-Head of Communications", img: `${WIM_UPLOADS}/2024/05/Kristina-Gaysina.png` },
+  { name: "Dr Olivia Hogg", role: "Co-Head of Education & Development", img: `${WIM_UPLOADS}/2021/02/Olivia-Hogg-edited-140x140.png` },
+  { name: "Alice O'Neill", role: "Co-Head of Education & Development", img: `${WIM_UPLOADS}/2023/10/Alice-ONeill.png` },
+  { name: "Allison George", role: "Head of Policy and Research", img: `${WIM_UPLOADS}/2024/07/Allison-George.png` },
 ];
 
 const COMMITTEES = [

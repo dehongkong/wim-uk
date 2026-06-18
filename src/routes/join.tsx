@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
+import joinImage from "@/assets/join-woman-geologist.jpg";
 import { Kicker } from "@/components/site/Kicker";
 
 export const Route = createFileRoute("/join")({
@@ -56,10 +57,12 @@ function JoinPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/9242269/pexels-photo-9242269.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman engineer in hard hat and hi-vis reviewing plans at an industrial site"
+              src={joinImage}
+              alt="Woman mining engineer in hard hat and hi-vis vest examining drill core samples on an exploration site"
               loading="lazy"
-              className="w-full h-[360px] lg:h-[520px] object-cover object-top"
+              width={1024}
+              height={1024}
+              className="w-full h-[360px] lg:h-[520px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-6">
