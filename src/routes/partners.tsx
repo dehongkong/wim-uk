@@ -122,8 +122,8 @@ function Page() {
         <div className="mx-auto max-w-[1200px] grid lg:grid-cols-12 gap-10 items-center">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/3862371/pexels-photo-3862371.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman site engineer in branded hard hat and hi-vis smiling on site"
+              src="https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Two engineers in hi-vis and hard hats reviewing site plans together at a construction site"
               loading="lazy"
               className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />

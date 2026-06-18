@@ -47,8 +47,8 @@ function GuidesPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/8487718/pexels-photo-8487718.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman engineer in hi-vis holding her hard hat looking out over the city"
+              src="https://images.pexels.com/photos/7491155/pexels-photo-7491155.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Two women collaborating over technical drawings and site plans at a desk"
               loading="lazy"
               className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />

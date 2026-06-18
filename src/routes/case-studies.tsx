@@ -80,8 +80,8 @@ function CaseStudiesPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/29283167/pexels-photo-29283167.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman miner in a yellow hard hat and uniform waving to camera"
+              src="https://images.pexels.com/photos/8470031/pexels-photo-8470031.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Engineers in hard hats reviewing blueprints together on a project review"
               loading="lazy"
               className="w-full h-[280px] lg:h-[360px] object-cover object-center"
             />
