@@ -322,8 +322,8 @@ function LatestNews() {
           >
             <div className="overflow-hidden">
               <img
-                src="https://images.pexels.com/photos/32594486/pexels-photo-32594486.jpeg?auto=compress&cs=tinysrgb&w=1400"
-                alt="Woman geologist standing in an underground mine tunnel wearing helmet and hi-vis"
+                src="https://www.womeninmining.org.uk/wp-content/uploads/2025/06/241128-WIM-100-Symposium-IOD-copyright-Charlotte-Knee-Photography-218-1024x682.jpg"
+                alt="WIM UK members at the WIM100 Symposium, Institute of Directors, London — © Charlotte Knee Photography"
                 loading="lazy"
                 className="w-full h-[220px] lg:h-[280px] object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
               />

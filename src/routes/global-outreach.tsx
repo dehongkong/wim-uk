@@ -65,11 +65,14 @@ function GlobalPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Modern professional woman engineer working on a laptop in a high-tech control room"
+              src="https://www.womeninmining.org.uk/wp-content/uploads/2017/07/WORLDMAP.png"
+              alt="Map showing Women in Mining chapters and partner organisations across the world"
               loading="lazy"
-              className="w-full h-[300px] lg:h-[420px] object-cover object-center"
+              className="w-full h-[300px] lg:h-[420px] object-contain bg-card p-6"
             />
+            <figcaption className="px-4 py-2 text-[11px] text-muted-foreground border-t border-rule">
+              The global Women in Mining network · womeninmining.org.uk
+            </figcaption>
           </figure>
           <div className="lg:col-span-7 space-y-4">
             <Kicker label="What we do" />
