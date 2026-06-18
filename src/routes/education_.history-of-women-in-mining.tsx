@@ -136,8 +136,8 @@ function HistoryPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/4/49/The_Employment_of_Women_in_Britain%2C_1914-1918_Q28302.jpg"
-              alt="Archive photograph of British women working at a colliery pit head during the First World War, sorting coal on the picking belt"
+              src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Thomas_Henry_Thomas_%281839-1915%29_-_Sackcloth_and_Ashes%2C_Tip_Girls_Leaving_Work_-_CCM.2977.005_-_Cyfarthfa_Castle_Museum_%5E_Art_Gallery.jpg"
+              alt="'Sackcloth and Ashes: Tip Girls Leaving Work' by Thomas Henry Thomas — a Welsh tip girl carrying a basket of coal down a colliery spoil heap at dusk"
               loading="lazy"
               className="w-full h-[280px] lg:h-[420px] object-cover object-center"
             />
