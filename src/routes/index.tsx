@@ -354,8 +354,8 @@ function PillarsTeaser() {
       <div className="mx-auto max-w-[1200px] grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4 space-y-4">
           <Kicker label="What we do" />
-          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Five pillars.</h2>
-          <p className="text-muted-foreground">Advocate. Lead with research. Network. Promote. Celebrate.</p>
+          <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Explore the work.</h2>
+          <p className="text-muted-foreground">Partners, global outreach, events and education — the programmes behind our five pillars.</p>
           <Link to="/about" className="btn-pill text-[11px]">Read about WIM UK</Link>
         </div>
         <div className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
