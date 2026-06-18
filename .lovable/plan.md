@@ -30,15 +30,15 @@ Each problem follows the same structure: **address → explain → solution**.
 
 ### 4. Case studies added to ground the claim
 
-- **Address.** The original site asserts that women succeed in mining but rarely shows it — there is no dedicated case-study surface, only scattered blog posts.
-- **Explain.** A career grid on its own is just a brochure. Without named women, named employers and named routes in, the claim stays aspirational.
-- **Solution.** New `/case-studies` route presents named profiles — who she is, the route she took in, and what she does now — so every claim on the careers page is backed by evidence. **Show:** open `/case-studies` after the `/careers` walkthrough.
+- **Address.** The original site has no dedicated case-study surface that explains the underlying issues women face in the sector — only scattered blog posts.
+- **Explain.** Without a place that sets out the circumstances women in mining navigate — and the severity of those issues — the rest of the site reads as an industry brochure rather than a case for change.
+- **Solution.** New `/case-studies` route helps visitors understand the underlying issues women in mining face and brings attention to their severity, with one named profile grounding the wider picture in a real experience. **Show:** open `/case-studies` after the `/careers` walkthrough.
 
-### 5. Internships made visible
+### 5. Internships need their own destination, not a home-page scroll
 
-- **Address.** WIM UK already runs a summer internship programme with partners like Circulor and the International Tin Association — but on the current site it surfaces only as dated blog posts ("2025 Summer Internship at…") buried at the bottom of the home feed. The same visibility problem affects scholarships, WIM100 and Symposium content.
-- **Explain.** A live programme presented as archive reads as a dormant programme. High-intent visitors (students, sponsors) bounce before they find it.
-- **Solution.** `/internships` is now its own route with its own hero, framed as a live programme — same partner stories, surfaced as current opportunity rather than back-catalogue. Scholarships, WIM100 and case studies get the same treatment. **Show:** scroll to internship blogs on the old site, then open `/internships` on the new site.
+- **Address.** WIM UK already runs a summer internship programme with partners like Circulor and the International Tin Association, and there is an active internship feature on the current home page — but visitors have to scroll down the home feed to find it; internships don't have their own page in the navigation.
+- **Explain.** A live programme tucked into the home-page scroll, rather than given its own destination, gets missed by high-intent visitors (students, sponsors) who scan the nav and leave.
+- **Solution.** `/internships` is now its own route in the navigation with its own hero — the same live programme, surfaced as a top-level destination rather than something you have to scroll the home page to find. **Show:** scroll down the old home page to the internship section, then open `/internships` from the nav on the new site.
 
 ---
 
@@ -54,9 +54,9 @@ Each problem follows the same structure: **address → explain → solution**.
 >
 > **Three — careers.** *[Cue: open the old Careers page.]* The current Careers page treats "a career in mining" as one undifferentiated thing — no breakdown of roles, no industry numbers, no named women in those roles. You can't recruit a woman into a category she can't picture herself in. *[Cue: open `/careers` on the new site.]* On the new site, Careers is a grid of twelve recognisable career families — Geology, Engineering, Processing, Technology, Leadership and more. Click Geology and you see Dr Kathryn Goodenough at the British Geological Survey, the IEA's lithium-demand numbers, and a named entry route. Click Engineering and you see Hilary Mercer, who delivered Anglo American's $5.5 billion Quellaveco copper project.
 >
-> **Four — case studies, to ground the claim.** A career grid on its own is just a brochure. *[Cue: open `/case-studies`.]* We added case studies so every claim about 'women succeeding in mining' is backed by a named woman, her route in, and what she does now — turning the site from aspiration into evidence.
+> **Four — case studies.** *[Cue: open `/case-studies`.]* We added a case-studies page to help visitors understand the underlying issues women in mining face and to bring attention to the severity of those issues — with one named profile grounding the wider picture in a real woman's experience.
 >
-> **Five — internships.** WIM UK already runs a summer internship programme with partners like Circulor and the International Tin Association — but on the current site that programme is buried as dated blog posts at the bottom of the home feed. *[Cue: scroll to the internship blogs on the old site, then open `/internships` on the new site.]* On the new site, internships have their own route, their own hero, and surface the same partner stories as a live programme — not as archive.
+> **Five — internships need their own destination.** WIM UK already runs a summer internship programme with partners like Circulor and the International Tin Association, and there is an active internship feature on the current home page — but you have to scroll down the home feed to find it; it isn't a destination in the navigation. *[Cue: scroll down the old home page to the internship section, then open `/internships` from the nav on the new site.]* On the new site, internships have their own route in the navigation and their own hero — same live programme, surfaced as a top-level destination rather than something you have to scroll the home page to find.
 >
 > The pitch tonight is simple: the substance was always there. What we've built is the marketing surface a serious institution deserves — and one a younger, female audience will actually recognise as theirs."
 
