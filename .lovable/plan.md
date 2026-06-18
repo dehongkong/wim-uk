@@ -1,33 +1,20 @@
-## Goal
+## Fix the Sevenoaks featured block layout
 
-Add a new, **featured** case study — **"Sevenoaks: Classroom to Boardroom"** — to `/case-studies`, displayed above the existing research grid as the hero/priority item, with the three uploaded videos embedded.
+Currently the text sits in a full-width band on top and the 9:16 portrait video is centered alone below it, leaving large empty side margins — that's what's making it look awkward.
 
-## Changes
+### Change
 
-### 1. Upload the three videos as CDN assets
-Run `lovable-assets create` for each uploaded file under `/mnt/user-uploads/`:
-- `WhatsApp_Video_2026-06-18_at_22.29.02.mp4`
-- `WhatsApp_Video_2026-06-18_at_22.24.56.mp4`
-- `3FC50E23-98DE-4EFC-AC4B-0F4239A8C005.MOV`
+Restructure the featured `<article>` in `src/routes/case-studies.tsx` into a single two-column grid on desktop:
 
-Write the pointer JSONs to `src/assets/sevenoaks-1.mp4.asset.json`, `sevenoaks-2.mp4.asset.json`, `sevenoaks-3.mov.asset.json`.
+- **Left column (≈7/12)**: kicker row, headline, body paragraph, "Visit the programme" link, and a thin source credit line ("Sevenoaks School · Classroom to Boardroom · WIM UK"). Vertically centered against the video.
+- **Right column (≈5/12)**: the rotating portrait video (`SevenoaksRotator`), capped at ~380px wide so the 9:16 frame stays tasteful, with the dot indicators directly underneath.
+- On mobile (<lg), stack: text first, video second.
+- Drop the internal horizontal dividers between text / video / footer — replace with generous padding inside the single bordered card so it reads as one composition.
+- Keep the existing `border-primary/40` card treatment and rounded corners.
 
-### 2. Edit `src/routes/case-studies.tsx`
+### Rotator tweaks (presentation only)
 
-Insert a new **Featured** section between the existing intro figure block and the "All studies" grid. It will:
+- Remove the inner `border-t` strip under the video; render the dots floating below the frame with `mt-4`.
+- Constrain the video container with `max-w-[380px] mx-auto lg:mx-0 lg:ml-auto` so it hugs the right edge on desktop.
 
-- Show a `Kicker` labelled "Featured partnership"
-- Headline: "Sevenoaks School — Classroom to Boardroom"
-- Short body explaining WIM UK's involvement in the Sevenoaks Classroom to Boardroom programme (introducing sixth-form girls to industry leadership, with mining as one of the represented sectors). Link out to `https://www.sevenoaksschool.org/classroom-to-boardroom/`.
-- A 3-up responsive grid of `<video>` elements (controls, `playsInline`, `preload="metadata"`, `muted` poster-less) using the three uploaded clips as sources.
-- Source credit line: "Sevenoaks School · Classroom to Boardroom"
-
-Visually it sits in a bordered/rounded card with `border-primary/40` to mark its priority above the standard grid.
-
-### 3. Keep the existing 6-item research grid unchanged below the featured block.
-
-No other routes or components are touched.
-
-## Open question
-
-The Sevenoaks page itself doesn't surface a WIM UK partnership in obvious copy — I'll write the body as a short, factual framing ("WIM UK supports the Sevenoaks Classroom to Boardroom programme, which brings senior industry leaders into the sixth form…"). If you'd rather I pull verbatim wording from the Sevenoaks site, say the word and I'll fetch and quote it.
+No changes to data, rotation timing, asset files, or the rest of the page.
