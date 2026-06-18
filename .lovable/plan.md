@@ -39,5 +39,5 @@ Each problem follows the same structure: **address → explain → solution**.
 >
 > **Three — case studies.** The live site has no dedicated case-studies page. The underlying issues women face in mining — pay, safety, retention, progression — are scattered across blog posts, so the severity never lands in one place. *[Cue: open Case Studies from the News & Media menu on the new site.]* The new case-studies page pulls research, reviews and inquiries together to make those issues legible, with one named woman's experience grounding the wider picture.
 >
-> The pitch tonight is simple: the substance was always there. What we've built is the marketing surface a serious institution deserves — and one a younger, female audience will actually recognise as theirs."
+> Those are the three changes I wanted to walk you through. I'll hand over to my colleague Casper, who'll take you through the rest of the website."
 
