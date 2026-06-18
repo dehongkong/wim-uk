@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { PageShell, Section } from "@/components/site/PageShell";
 import { Kicker } from "@/components/site/Kicker";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import sevenoaks1 from "@/assets/sevenoaks-1.mp4.asset.json";
 import sevenoaks2 from "@/assets/sevenoaks-2.mp4.asset.json";
-import sevenoaks3 from "@/assets/sevenoaks-3.mov.asset.json";
+import sevenoaks3 from "@/assets/sevenoaks-3.mp4.asset.json";
 
 const SEVENOAKS_VIDEOS = [
-  { src: sevenoaks1.url, type: "video/mp4" },
-  { src: sevenoaks2.url, type: "video/mp4" },
-  { src: sevenoaks3.url, type: "video/quicktime" },
+  { src: sevenoaks1.url, label: "Clip 1" },
+  { src: sevenoaks2.url, label: "Clip 2" },
+  { src: sevenoaks3.url, label: "Clip 3" },
 ];
 
 export const Route = createFileRoute("/case-studies")({
@@ -131,20 +132,8 @@ function CaseStudiesPage() {
               Visit the programme <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
-          <div className="grid md:grid-cols-3 gap-px bg-rule">
-            {SEVENOAKS_VIDEOS.map((v, i) => (
-              <div key={v.src} className="bg-card">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-full aspect-[9/16] object-cover bg-black"
-                >
-                  <source src={v.src} type={v.type} />
-                </video>
-              </div>
-            ))}
-          </div>
+          <SevenoaksRotator />
+
           <div className="px-7 lg:px-10 py-3 text-[11px] text-muted-foreground border-t border-rule">
             Sevenoaks School · Classroom to Boardroom · WIM UK
           </div>
@@ -180,3 +169,53 @@ function CaseStudiesPage() {
     </PageShell>
   );
 }
+
+function SevenoaksRotator() {
+  const [index, setIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const goTo = (i: number) => setIndex(((i % SEVENOAKS_VIDEOS.length) + SEVENOAKS_VIDEOS.length) % SEVENOAKS_VIDEOS.length);
+
+  // Auto-advance every 6s; also advance when a clip ends.
+  useEffect(() => {
+    const t = setTimeout(() => goTo(index + 1), 6000);
+    return () => clearTimeout(t);
+  }, [index]);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  }, [index]);
+
+  return (
+    <div className="bg-card">
+      <div className="relative mx-auto w-full max-w-[420px] aspect-[9/16] bg-black overflow-hidden">
+        <video
+          ref={videoRef}
+          key={SEVENOAKS_VIDEOS[index].src}
+          src={SEVENOAKS_VIDEOS[index].src}
+          autoPlay
+          muted
+          playsInline
+          controls
+          onEnded={() => goTo(index + 1)}
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="flex items-center justify-center gap-2 py-4 border-t border-rule">
+        {SEVENOAKS_VIDEOS.map((v, i) => (
+          <button
+            key={v.src}
+            type="button"
+            aria-label={`Show ${v.label}`}
+            onClick={() => goTo(i)}
+            className={`h-2 rounded-full transition-all ${i === index ? "w-8 bg-primary" : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
