@@ -1,20 +1,14 @@
-## Fix the Sevenoaks featured block layout
+## Soften the video frame
 
-Currently the text sits in a full-width band on top and the 9:16 portrait video is centered alone below it, leaving large empty side margins — that's what's making it look awkward.
+In `src/routes/case-studies.tsx` `SevenoaksRotator`:
 
-### Change
+- Drop the `border border-rule` and `bg-black` on the video container; use a transparent wrapper so the video sits directly against the card.
+- Remove `rounded-xl` hard frame; keep a subtle `rounded-lg` and add a soft mask/shadow (`shadow-[0_20px_60px_-30px_rgba(0,0,0,0.4)]`) so it feels lifted rather than boxed.
+- Set `object-contain` instead of `object-cover` so the portrait video isn't cropped against a black bar, and let the container background be `bg-transparent`.
 
-Restructure the featured `<article>` in `src/routes/case-studies.tsx` into a single two-column grid on desktop:
+In the featured `<article>`:
 
-- **Left column (≈7/12)**: kicker row, headline, body paragraph, "Visit the programme" link, and a thin source credit line ("Sevenoaks School · Classroom to Boardroom · WIM UK"). Vertically centered against the video.
-- **Right column (≈5/12)**: the rotating portrait video (`SevenoaksRotator`), capped at ~380px wide so the 9:16 frame stays tasteful, with the dot indicators directly underneath.
-- On mobile (<lg), stack: text first, video second.
-- Drop the internal horizontal dividers between text / video / footer — replace with generous padding inside the single bordered card so it reads as one composition.
-- Keep the existing `border-primary/40` card treatment and rounded corners.
+- Remove the `bg-card` and heavy `border-primary/40` card; replace with a borderless block (just padding + a thin top accent rule `border-t border-primary/30` above the kicker, or no border at all) so the whole section reads as part of the page background.
+- Increase the right column's breathing room; let the video float without a containing frame.
 
-### Rotator tweaks (presentation only)
-
-- Remove the inner `border-t` strip under the video; render the dots floating below the frame with `mt-4`.
-- Constrain the video container with `max-w-[380px] mx-auto lg:mx-0 lg:ml-auto` so it hugs the right edge on desktop.
-
-No changes to data, rotation timing, asset files, or the rest of the page.
+Result: video appears to sit on the page itself, no double-frame, no harsh black letterbox.
