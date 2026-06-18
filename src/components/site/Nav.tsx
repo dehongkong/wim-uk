@@ -66,6 +66,7 @@ export function Nav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -79,7 +80,16 @@ export function Nav() {
   useEffect(() => {
     setOpenMenu(null);
     setMobileOpen(null);
+    setDrawerOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.body.style.overflow = drawerOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen]);
 
   return (
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur border-b border-rule">
@@ -163,62 +173,102 @@ export function Nav() {
             );
           })}
         </nav>
-        <Link to="/join" className="btn-pill text-[11px] shrink-0 hidden sm:inline-flex">
-          Join Us
-        </Link>
-      </div>
-      {/* mobile / tablet accordion */}
-      <div className="md:hidden border-t border-rule">
-        <div className="px-6 py-2 max-h-[60vh] overflow-y-auto">
-          {GROUPS.map((g) => {
-            if (!g.items) {
-              return (
-                <Link
-                  key={g.label}
-                  to={g.to as never}
-                  className="block py-2.5 font-display text-[13px] tracking-wide border-b border-rule last:border-0"
-                >
-                  {g.label}
-                </Link>
-              );
-            }
-            const open = mobileOpen === g.label;
-            return (
-              <div key={g.label} className="border-b border-rule last:border-0">
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen(open ? null : g.label)}
-                  className="w-full flex items-center justify-between py-2.5 font-display text-[13px] tracking-wide"
-                  aria-expanded={open}
-                  aria-label={`Toggle ${g.label} submenu`}
-                >
-                  {g.label}
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
-                </button>
-                {open && (
-                  <ul className="pb-2 pl-3 space-y-1.5">
-                    {g.items.map((i) => (
-                      <li key={i.to}>
-                        <Link
-                          to={i.to as never}
-                          className="block py-1.5 text-[13px] text-muted-foreground hover:text-primary"
-                        >
-                          {i.label}
-                          {i.featured && (
-                            <span className="ml-2 text-[9px] font-display tracking-wider uppercase text-primary">
-                              · Featured
-                            </span>
-                          )}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            );
-          })}
+        <div className="flex items-center gap-2 shrink-0">
+          <Link to="/join" className="btn-pill text-[11px] hidden sm:inline-flex">
+            Join Us
+          </Link>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-rule text-foreground hover:text-primary"
+            aria-label="Open menu"
+            aria-expanded={drawerOpen}
+          >
+            <Menu className="w-5 h-5" />
+          </button>
         </div>
       </div>
+
+      {/* mobile drawer */}
+      {drawerOpen && (
+        <div className="md:hidden fixed inset-0 z-50">
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setDrawerOpen(false)}
+            className="absolute inset-0 bg-foreground/40"
+          />
+          <div className="absolute right-0 top-0 h-full w-[85%] max-w-sm bg-background border-l border-rule shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-rule">
+              <span className="font-display text-[12px] tracking-wide uppercase text-muted-foreground">
+                Menu
+              </span>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-md text-foreground hover:text-primary"
+                aria-label="Close menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto px-5 py-3">
+              {GROUPS.map((g) => {
+                if (!g.items) {
+                  return (
+                    <Link
+                      key={g.label}
+                      to={g.to as never}
+                      className="block py-3 font-display text-sm tracking-wide border-b border-rule"
+                    >
+                      {g.label}
+                    </Link>
+                  );
+                }
+                const open = mobileOpen === g.label;
+                return (
+                  <div key={g.label} className="border-b border-rule">
+                    <button
+                      type="button"
+                      onClick={() => setMobileOpen(open ? null : g.label)}
+                      className="w-full flex items-center justify-between py-3 font-display text-sm tracking-wide"
+                      aria-expanded={open}
+                    >
+                      {g.label}
+                      <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} />
+                    </button>
+                    {open && (
+                      <ul className="pb-3 pl-3 space-y-1">
+                        {g.items.map((i) => (
+                          <li key={i.to}>
+                            <Link
+                              to={i.to as never}
+                              className="block py-2 text-[13px] text-muted-foreground hover:text-primary"
+                            >
+                              {i.label}
+                              {i.featured && (
+                                <span className="ml-2 text-[9px] font-display tracking-wider uppercase text-primary">
+                                  · Featured
+                                </span>
+                              )}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+              <Link
+                to="/join"
+                className="btn-pill text-[12px] mt-5 w-full justify-center"
+              >
+                Join Us
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
