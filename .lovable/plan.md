@@ -1,32 +1,32 @@
-## 1. Logo + favicon
+## Goal
 
-- Upload the attached `top-logo-retina.png` to Lovable Assets and reference it from the site header (`src/components/site/Nav.tsx`) — replace the current `<Mark />` SVG monogram + stacked "Women / in Mining" wordmark with a single `<img>` of the new logo (height ~36px, alt "Women in Mining UK"). Keep link to `/` and the sticky header layout untouched.
-- Generate a square favicon containing **only** the W/M monogram (no words), upload via `lovable-assets`, and wire it in `src/routes/__root.tsx`:
-  - `<link rel="icon" type="image/png" sizes="32x32" …>`
-  - `<link rel="icon" type="image/png" sizes="192x192" …>`
-  - `<link rel="apple-touch-icon" sizes="180x180" …>`
-- Footer wordmark text stays as-is (it's plain type, not the logo). No change to copy or routes.
+Replace a few generic / AI-generated hero images with real WIM UK photography from the original site — sparingly, only where the original photo genuinely fits better. Other AI imagery stays as-is.
 
-## 2. Photos must show an action, not just a portrait
+## Photo swaps
 
-Audit every hero/section photo on the site and, where the subject is static (posed portrait, headshot, "standing wearing PPE"), swap for a Pexels photo of the same kind of person **performing a recognisable mining-relevant action** — sorting/picking ore, swinging a hammer, operating equipment, surveying with a Brunton/total station, inspecting core, etc. Update `alt` text to describe the action.
+All sourced from `womeninmining.org.uk/wp-content/uploads/` (hotlinked, no rehosting):
 
-Known offenders (from the attached screenshots) to fix first:
+1. **Team page hero** (`src/routes/team.tsx`) — replace current Pexels "two engineers" shot with the WIM100 launch group photo the user attached:
+   `2024/12/241128-WIM100-group-shot-1024x681.jpg`
+   This is the canonical WIM UK group shot and matches the "Built by the network it serves" intro.
 
-| Page | Current | Replace with |
-|---|---|---|
-| `/global-outreach` (or wherever the artisanal-mining woman in headscarf appears) | Woman crouched on rocks, no visible task | Artisanal/small-scale miner actively **breaking, sorting or washing ore** with hand tools |
-| `/partners` (ARUP-style yellow-vest portrait) | Engineer smiling at camera, hands not visible | Female engineer **on site doing something** — reading drawings, using a tablet/total station, inspecting steelwork, supervising a crew |
-| Any other route hero that is a pure portrait | — | Action shot in same theme |
+2. **WIM100 page hero** (`src/routes/wim100.tsx` / `wim100.index.tsx`) — use the Charlotte Knee Symposium audience photo:
+   `2025/06/241128-WIM-100-Symposium-IOD-copyright-Charlotte-Knee-Photography-110-1024x682.jpg`
+   Adds an authentic Symposium shot to the WIM100 landing area.
 
-Pages to re-audit in this pass: `index.tsx`, `about.tsx`, `partners.tsx`, `global-outreach.tsx`, `team.tsx`, `careers.tsx`, `internships.tsx`, `students.tsx`, `career-guides.tsx`, `wim100.index.tsx`, `wimvoice.tsx`, `media.tsx`, `events.tsx`, `galleries.tsx`, `case-studies.tsx`, `reports.tsx`, `news.tsx`, `education_.history-of-women-in-mining.tsx`. The history page's archival pit-brow photo stays (historical context = the action).
+3. **Events page hero** (`src/routes/events.tsx`) — use a second Charlotte Knee Symposium shot (different angle, e.g. `-176-` or `-326-1024x682.jpg`) so events visibly maps to a real WIM UK gathering.
 
-For each replacement: keep the existing `<figure>`/`<img>` structure, swap `src` to a working Pexels URL whose thumbnail clearly shows the action, set `object-position` so hands/tools aren't cropped, and rewrite `alt` to name the action ("Field geologist logging drill core", "Surveyor using a total station on a quarry bench", etc.).
+4. **Join page** (`src/routes/join.tsx`) — keep the new drill-core image we just generated. It's topical and the originals don't have a clean equivalent.
+
+5. **Career guides, education, history** — leave alone. The originals don't include strong matches and the existing imagery already works.
+
+Each swap will:
+- Add `alt` text crediting the context ("WIM100 launch, November 2024" / "WIM100 Symposium, IOD London — © Charlotte Knee Photography").
+- Add a small caption under the figure where credit is required (Charlotte Knee shots).
+- Keep existing layout/aspect ratio classes — only the `src` and `alt` change.
 
 ## Out of scope
 
-No layout, copy, routing, SEO, or component-API changes. Footer wordmark text unchanged. No new pages.
-
-## Verification
-
-After edits, open each changed route in the in-app browser at desktop + mobile widths and screenshot to confirm (a) the new logo renders crisply in the header, (b) the favicon appears in the tab, (c) every replaced photo shows a clear action and isn't awkwardly cropped.
+- No new design directions, no layout changes.
+- No downloading or rehosting; images stay hotlinked from the WIM UK CDN.
+- No changes to the board/exec headshots (already done in the previous turn).
