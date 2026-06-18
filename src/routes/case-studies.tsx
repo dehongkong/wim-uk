@@ -111,8 +111,8 @@ function CaseStudiesPage() {
         </div>
 
         {/* Featured: Sevenoaks Classroom to Boardroom */}
-        <article className="mb-16 rounded-2xl border border-primary/40 bg-card overflow-hidden">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 p-7 lg:p-10 items-center">
+        <article className="mb-16 border-t border-primary/30 pt-10">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 order-2 lg:order-1">
               <div className="flex flex-wrap items-center gap-3 mb-5">
                 <span className="kicker text-primary">Featured partnership · 2025</span>
@@ -132,7 +132,7 @@ function CaseStudiesPage() {
               >
                 Visit the programme <ExternalLink className="w-3.5 h-3.5" />
               </a>
-              <div className="mt-8 pt-5 border-t border-rule text-[11px] text-muted-foreground">
+              <div className="mt-8 text-[11px] text-muted-foreground">
                 Sevenoaks School · Classroom to Boardroom · WIM UK
               </div>
             </div>
@@ -195,7 +195,7 @@ function SevenoaksRotator() {
 
   return (
     <div className="w-full max-w-[360px] mx-auto">
-      <div className="relative w-full aspect-[9/16] bg-black overflow-hidden rounded-xl border border-rule">
+      <div className="relative w-full aspect-[9/16] overflow-hidden rounded-lg shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]">
         <video
           ref={videoRef}
           key={SEVENOAKS_VIDEOS[index].src}
@@ -205,7 +205,7 @@ function SevenoaksRotator() {
           playsInline
           controls
           onEnded={() => goTo(index + 1)}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain bg-transparent"
         />
       </div>
       <div className="flex items-center justify-center gap-2 mt-4">
