@@ -31,7 +31,7 @@ Each problem follows the same structure: **address → explain → solution**.
 
 ## Example speech (~1 minute 15 seconds, with cue lines)
 
-> "Thank you. Women in Mining UK already does the substantive work — the WIM100 Global Inspirational Women list, the Symposium at the Institute of Directors, scholarships, the summer internship programme, mentoring across the sector. None of that is new tonight, and none of it is what we're here to change. What was missing was a shop window that matched the substance. I want to walk you through three things we fixed.
+> "Thank you. Following on from my colleagues on the marketing team, I want to focus on the website itself. Women in Mining UK already does the substantive work — the WIM100 Global Inspirational Women list, the Symposium at the Institute of Directors, scholarships, the summer internship programme, mentoring across the sector. None of that is new tonight, and none of it is what we're here to change. What was missing was a shop window that matched the substance. I want to walk you through three things we fixed.
 >
 > **One — the overall design.** *[Cue: open womeninmining.org.uk.]* The current site is a WordPress template from the early 2010s — Revolution Slider hero, cookie banner, sidebar widgets, a sponsor-credit slideshow at the bottom. A serious career body for women shouldn't look less modern than the Rio Tintos, Anglo Americans and BHPs it sends them to. Visual credibility is recruitment credibility. *[Cue: switch to wim-uk.lovable.app.]* We rebuilt it as an editorial, magazine-style site — full-bleed photography, a custom serif/sans pairing, an institutional palette.
 >
