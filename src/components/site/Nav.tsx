@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import wimLogo from "@/assets/wim-logo.png.asset.json";
 
 type Item = { label: string; to: string; featured?: boolean };
