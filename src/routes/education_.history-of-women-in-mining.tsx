@@ -136,10 +136,10 @@ function HistoryPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Pit_brow_women.jpg"
-              alt="Archive photograph of two Victorian pit brow women in Wigan, holding picks and pit-head tools"
+              src="https://upload.wikimedia.org/wikipedia/commons/4/49/The_Employment_of_Women_in_Britain%2C_1914-1918_Q28302.jpg"
+              alt="Archive photograph of British women working at a colliery pit head during the First World War, sorting coal on the picking belt"
               loading="lazy"
-              className="w-full h-[280px] lg:h-[420px] object-cover object-top"
+              className="w-full h-[280px] lg:h-[420px] object-cover object-center"
             />
           </figure>
           <div className="lg:col-span-7 space-y-3">
