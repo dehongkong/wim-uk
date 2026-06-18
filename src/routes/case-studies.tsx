@@ -112,32 +112,36 @@ function CaseStudiesPage() {
 
         {/* Featured: Sevenoaks Classroom to Boardroom */}
         <article className="mb-16 rounded-2xl border border-primary/40 bg-card overflow-hidden">
-          <div className="p-7 lg:p-10 border-b border-rule">
-            <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span className="kicker text-primary">Featured partnership · 2025</span>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-display">Sevenoaks School</span>
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 p-7 lg:p-10 items-center">
+            <div className="lg:col-span-7 order-2 lg:order-1">
+              <div className="flex flex-wrap items-center gap-3 mb-5">
+                <span className="kicker text-primary">Featured partnership · 2025</span>
+                <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-display">Sevenoaks School</span>
+              </div>
+              <h3 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight leading-[1.1]">
+                Classroom to Boardroom — Sevenoaks School.
+              </h3>
+              <p className="mt-5 text-muted-foreground leading-relaxed">
+                WIM UK supports Sevenoaks School's <em>Classroom to Boardroom</em> programme, which brings senior industry leaders into the sixth form to give girls a direct line of sight into careers they rarely see modelled. Mining sits alongside finance, law and engineering — pupils hear first-hand what the work involves, what the route in looks like, and what the sector is doing about representation.
+              </p>
+              <a
+                href="https://www.sevenoaksschool.org/classroom-to-boardroom/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-6 text-[12px] tracking-[0.18em] uppercase font-display text-foreground hover:text-primary transition-colors"
+              >
+                Visit the programme <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <div className="mt-8 pt-5 border-t border-rule text-[11px] text-muted-foreground">
+                Sevenoaks School · Classroom to Boardroom · WIM UK
+              </div>
             </div>
-            <h3 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight leading-[1.1]">
-              Classroom to Boardroom — Sevenoaks School.
-            </h3>
-            <p className="mt-5 text-muted-foreground leading-relaxed max-w-3xl">
-              WIM UK supports Sevenoaks School's <em>Classroom to Boardroom</em> programme, which brings senior industry leaders into the sixth form to give girls a direct line of sight into careers they rarely see modelled. Mining sits alongside finance, law and engineering — pupils hear first-hand what the work involves, what the route in looks like, and what the sector is doing about representation.
-            </p>
-            <a
-              href="https://www.sevenoaksschool.org/classroom-to-boardroom/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-6 text-[12px] tracking-[0.18em] uppercase font-display text-foreground hover:text-primary transition-colors"
-            >
-              Visit the programme <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-          <SevenoaksRotator />
-
-          <div className="px-7 lg:px-10 py-3 text-[11px] text-muted-foreground border-t border-rule">
-            Sevenoaks School · Classroom to Boardroom · WIM UK
+            <div className="lg:col-span-5 order-1 lg:order-2">
+              <SevenoaksRotator />
+            </div>
           </div>
         </article>
+
 
         <div className="space-y-3 mb-10">
           <Kicker label="Further research" />
