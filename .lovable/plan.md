@@ -23,9 +23,10 @@ Each problem follows the same structure: **address → explain → solution**.
 
 ### 3. Added career opportunity surface
 
-- **Address.** The original site has a **Careers** item in the top navigation. Clicking it returns a **404 Page Not Found**.
-- **Explain.** The single most important word in the recruitment funnel — "Careers" — is a dead link. For a body whose mission is employment, retention and advancement of women in mining, this is the biggest single conversion failure on the site.
-- **Solution.** `/careers` is now a 12-card grid of career families — Geology, Engineering, Processing, Technology & Digital Mining, Leadership, Production, Health & Risk, Environmental, Construction, Supply Chain, Business, Corporate. Each card opens a detail dialog with roles, cited industry numbers (e.g. "4× lithium demand by 2030, IEA") and a named woman already doing the job (Dr Kathryn Goodenough at BGS; Hilary Mercer at Anglo American; Sinead Kaufman, ex-Rio Tinto). **Show:** click "Careers" on the old site → 404; then `/careers` → Geology card.
+- **Address.** The original site has a Careers page, but it treats "a career in mining" as one undifferentiated thing — there is no breakdown of the actual roles, no industry numbers, and no named women in those roles.
+- **Explain.** You can't recruit a woman into a category she can't picture herself in. "Mining" as one word still defaults to trucks and helmets — the exact image WIM exists to break.
+- **Solution.** `/careers` is now a 12-card grid of career families — Geology, Engineering, Processing, Technology & Digital Mining, Leadership, Production, Health & Risk, Environmental, Construction, Supply Chain, Business, Corporate. Each card opens a detail dialog with roles, cited industry numbers (e.g. "4× lithium demand by 2030, IEA") and a named woman already doing the job (Dr Kathryn Goodenough at BGS; Hilary Mercer at Anglo American; Sinead Kaufman, ex-Rio Tinto). **Show:** open the old Careers page, then `/careers` on the new site → click Geology.
+
 
 ### 4. Case studies added to ground the claim
 
@@ -51,7 +52,7 @@ Each problem follows the same structure: **address → explain → solution**.
 >
 > **Two — the home page.** *[Cue: scroll the old home page.]* Today the home is a news feed: Summer Drinks, a Cornwall conference, scholarship deadlines, blog posts, stacked vertically. A sixth-form girl, a graduate, and a corporate sponsor all land in the same feed and have to find themselves. *[Cue: switch to the new home.]* The new home is a front door — clear sections that route each audience to where they belong, instead of asking them to self-diagnose.
 >
-> **Three — careers.** *[Cue: click 'Careers' in the old nav.]* The word 'Careers' sits in the top navigation of an organisation whose mission is the employment and advancement of women in mining. Click it — 404. *[Cue: click `/careers` on the new site.]* On the new site, Careers is a grid of twelve recognisable career families — Geology, Engineering, Processing, Technology, Leadership and more. Click Geology and you see Dr Kathryn Goodenough at the British Geological Survey, the IEA's lithium-demand numbers, and a named entry route. Click Engineering and you see Hilary Mercer, who delivered Anglo American's $5.5 billion Quellaveco copper project.
+> **Three — careers.** *[Cue: open the old Careers page.]* The current Careers page treats "a career in mining" as one undifferentiated thing — no breakdown of roles, no industry numbers, no named women in those roles. You can't recruit a woman into a category she can't picture herself in. *[Cue: open `/careers` on the new site.]* On the new site, Careers is a grid of twelve recognisable career families — Geology, Engineering, Processing, Technology, Leadership and more. Click Geology and you see Dr Kathryn Goodenough at the British Geological Survey, the IEA's lithium-demand numbers, and a named entry route. Click Engineering and you see Hilary Mercer, who delivered Anglo American's $5.5 billion Quellaveco copper project.
 >
 > **Four — case studies, to ground the claim.** A career grid on its own is just a brochure. *[Cue: open `/case-studies`.]* We added case studies so every claim about 'women succeeding in mining' is backed by a named woman, her route in, and what she does now — turning the site from aspiration into evidence.
 >
