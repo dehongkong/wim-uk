@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { PageShell, Section } from "@/components/site/PageShell";
 import { Kicker } from "@/components/site/Kicker";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import sevenoaks1 from "@/assets/sevenoaks-1.mp4.asset.json";
 import sevenoaks2 from "@/assets/sevenoaks-2.mp4.asset.json";
-import sevenoaks3 from "@/assets/sevenoaks-3.mov.asset.json";
+import sevenoaks3 from "@/assets/sevenoaks-3.mp4.asset.json";
 
 const SEVENOAKS_VIDEOS = [
-  { src: sevenoaks1.url, type: "video/mp4" },
-  { src: sevenoaks2.url, type: "video/mp4" },
-  { src: sevenoaks3.url, type: "video/quicktime" },
+  { src: sevenoaks1.url, label: "Clip 1" },
+  { src: sevenoaks2.url, label: "Clip 2" },
+  { src: sevenoaks3.url, label: "Clip 3" },
 ];
 
 export const Route = createFileRoute("/case-studies")({
