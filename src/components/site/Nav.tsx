@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import wimLogo from "@/assets/wim-logo.png.asset.json";
 
 type Item = { label: string; to: string; featured?: boolean };
 type Group = { label: string; to: string; items?: Item[] };
@@ -60,19 +61,6 @@ const GROUPS: Group[] = [
   },
 ];
 
-function Mark() {
-  return (
-    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-      <path
-        d="M4 6 L12 34 L20 14 L28 34 L36 6"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        fill="none"
-        className="text-primary"
-      />
-    </svg>
-  );
-}
 
 export function Nav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -96,13 +84,14 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur border-b border-rule">
       <div ref={ref} className="mx-auto max-w-[1280px] px-6 py-5 flex items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Women in Mining UK">
-          <Mark />
-          <span className="font-display font-bold leading-[0.95] text-[15px] tracking-tight">
-            Women
-            <br />
-            in Mining
-          </span>
+        <Link to="/" className="flex items-center shrink-0" aria-label="Women in Mining UK">
+          <img
+            src={wimLogo.url}
+            alt="Women in Mining UK"
+            className="h-9 w-auto"
+            width={200}
+            height={36}
+          />
         </Link>
         <nav className="hidden lg:flex items-center gap-1 font-display text-[12px] tracking-wide">
           {GROUPS.map((g) => {
