@@ -65,8 +65,8 @@ function GlobalPage() {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-rule">
             <img
-              src="https://images.pexels.com/photos/37039484/pexels-photo-37039484.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Woman quarry worker breaking and sorting stone outdoors"
+              src="https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Modern professional woman engineer working on a laptop in a high-tech control room"
               loading="lazy"
               className="w-full h-[300px] lg:h-[420px] object-cover object-center"
             />
