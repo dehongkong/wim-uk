@@ -1,43 +1,33 @@
-# Investor presentation — marketing-focused rewrite
+## Goal
 
-No code changes. Talking-points doc for the law-firm pitch.
-Comparison is between the **live original** at `https://www.womeninmining.org.uk/` and the **revamp** at `https://wim-uk.lovable.app/`.
+Add a new, **featured** case study — **"Sevenoaks: Classroom to Boardroom"** — to `/case-studies`, displayed above the existing research grid as the hero/priority item, with the three uploaded videos embedded.
 
-Each problem follows the same structure: **address → explain → solution**.
+## Changes
 
----
+### 1. Upload the three videos as CDN assets
+Run `lovable-assets create` for each uploaded file under `/mnt/user-uploads/`:
+- `WhatsApp_Video_2026-06-18_at_22.29.02.mp4`
+- `WhatsApp_Video_2026-06-18_at_22.24.56.mp4`
+- `3FC50E23-98DE-4EFC-AC4B-0F4239A8C005.MOV`
 
-## Problems we fixed
+Write the pointer JSONs to `src/assets/sevenoaks-1.mp4.asset.json`, `sevenoaks-2.mp4.asset.json`, `sevenoaks-3.mov.asset.json`.
 
-### 1. Dated, WordPress-template visual identity
+### 2. Edit `src/routes/case-studies.tsx`
 
-- **Address.** The current womeninmining.org.uk runs on an ageing WordPress theme (assets served from `/wp-content/`, a Revolution Slider hero, cookie banner, 2014-era layout conventions).
-- **Explain.** A serious career body for women shouldn't look less modern than the Rio Tintos, Anglo Americans and BHPs it sends them to. Visual credibility is recruitment credibility.
-- **Solution.** Rebuilt as an editorial, magazine-style site — full-bleed hero photography, a custom serif/sans pairing and an institutional palette. **Show:** open `https://www.womeninmining.org.uk/` and `https://wim-uk.lovable.app/` side by side.
+Insert a new **Featured** section between the existing intro figure block and the "All studies" grid. It will:
 
-### 2. The home page is a news feed, not a front door
+- Show a `Kicker` labelled "Featured partnership"
+- Headline: "Sevenoaks School — Classroom to Boardroom"
+- Short body explaining WIM UK's involvement in the Sevenoaks Classroom to Boardroom programme (introducing sixth-form girls to industry leadership, with mining as one of the represented sectors). Link out to `https://www.sevenoaksschool.org/classroom-to-boardroom/`.
+- A 3-up responsive grid of `<video>` elements (controls, `playsInline`, `preload="metadata"`, `muted` poster-less) using the three uploaded clips as sources.
+- Source credit line: "Sevenoaks School · Classroom to Boardroom"
 
-- **Address.** The live home page is a vertical stack of posts — Summer Drinks Reception, UK Mining Conference in Cornwall, scholarship deadline, WIM100 news, internship blogs, latest news. A 17-year-old, a graduate and a corporate sponsor all land in the same feed.
-- **Explain.** Different audiences need different doors. A feed forces every visitor to self-diagnose what WIM UK is and where they fit.
-- **Solution.** New home is a front door with distinct sections routing each audience (students, members, partners, press) to a purpose-built page — instead of one shared blog stream. **Show:** scroll the new `/` and point to the audience-specific sections.
+Visually it sits in a bordered/rounded card with `border-primary/40` to mark its priority above the standard grid.
 
-### 3. No dedicated case-studies surface
+### 3. Keep the existing 6-item research grid unchanged below the featured block.
 
-- **Address.** The live site has no case-studies page. Discussion of the underlying issues women face in mining — pay, safety, retention, progression — is scattered across blog posts and news items, and surfaces only if you go looking.
-- **Explain.** Without a dedicated surface, the severity of those issues never lands with a visitor in one place. It also leaves the "why WIM UK exists" argument implicit instead of evidenced.
-- **Solution.** New `/case-studies` route gathers research, reviews and inquiries that explain the underlying issues, with one named woman's experience grounding the wider picture. **Show:** open `/case-studies` from the News & Media menu on the new site.
+No other routes or components are touched.
 
----
+## Open question
 
-## Example speech (~1 minute 15 seconds, with cue lines)
-
-> "Thanks. Following on from my colleagues, I want to focus on the website itself. The substantive work is already there — what was missing was a shop window that matched it. I'll walk you through three things we fixed. For context, the live site today is still an early-2010s WordPress template: Revolution Slider hero, cookie banner, sidebar widgets, sponsor slideshow at the bottom.
->
-> **One — the overall design.** *[Cue: land on wim-uk.lovable.app home.]* A serious career body for women shouldn't look less modern than the Rio Tintos, Anglo Americans and BHPs it sends them to. Visual credibility is recruitment credibility. We rebuilt it as an editorial, magazine-style site — full-bleed photography, a custom serif/sans pairing, an institutional palette.
->
-> **Two — the home page.** Today the live home is a news feed: Summer Drinks, a Cornwall conference, scholarship deadlines, blog posts, all stacked vertically. A sixth-form girl, a graduate and a corporate sponsor all land in the same feed and have to find themselves. *[Cue: scroll down the new home and point to the audience-specific sections.]* The new home is a front door — clear sections that route each audience to where they belong, instead of asking them to self-diagnose.
->
-> **Three — case studies.** The live site has no dedicated case-studies page. The underlying issues women face in mining — pay, safety, retention, progression — are scattered across blog posts, so the severity never lands in one place. *[Cue: open Case Studies from the News & Media menu on the new site.]* The new case-studies page pulls research, reviews and inquiries together to make those issues legible, with one named woman's experience grounding the wider picture.
->
-> Those are the three changes I wanted to walk you through. I'll hand over to my colleague Casper, who'll take you through the rest of the website."
-
+The Sevenoaks page itself doesn't surface a WIM UK partnership in obvious copy — I'll write the body as a short, factual framing ("WIM UK supports the Sevenoaks Classroom to Boardroom programme, which brings senior industry leaders into the sixth form…"). If you'd rather I pull verbatim wording from the Sevenoaks site, say the word and I'll fetch and quote it.
