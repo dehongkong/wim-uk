@@ -132,20 +132,8 @@ function CaseStudiesPage() {
               Visit the programme <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
-          <div className="grid md:grid-cols-3 gap-px bg-rule">
-            {SEVENOAKS_VIDEOS.map((v, i) => (
-              <div key={v.src} className="bg-card">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-full aspect-[9/16] object-cover bg-black"
-                >
-                  <source src={v.src} type={v.type} />
-                </video>
-              </div>
-            ))}
-          </div>
+          <SevenoaksRotator />
+
           <div className="px-7 lg:px-10 py-3 text-[11px] text-muted-foreground border-t border-rule">
             Sevenoaks School · Classroom to Boardroom · WIM UK
           </div>
