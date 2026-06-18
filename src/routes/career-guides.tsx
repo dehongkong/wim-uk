@@ -41,7 +41,7 @@ function GuidesPage() {
       kicker="Career Guides / Students"
       title="Practical guides"
       accent="for the next generation."
-      intro="Four short guides covering the basics for students and recent graduates moving into mining and metals careers."
+      
     >
       <Section>
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
