@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
 import { Kicker } from "@/components/site/Kicker";
+import pitBrowImage from "@/assets/woman-pit-brow-archival.jpg.asset.json";
 
 const URL = "https://wim-uk.lovable.app/education/history-of-women-in-mining";
 
