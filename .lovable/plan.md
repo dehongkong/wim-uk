@@ -21,11 +21,11 @@ Each problem follows the same structure: **address → explain → solution**.
 - **Explain.** Different audiences need different doors. A feed forces every visitor to self-diagnose what WIM UK is and where they fit.
 - **Solution.** New home is a front door with distinct sections routing each audience (students, members, partners, press) to a purpose-built page — instead of one shared blog stream. **Show:** scroll the new `/` and point to the audience-specific sections.
 
-### 3. Internships are hard to find on the live site
+### 3. No dedicated case-studies surface
 
-- **Address.** The 2026 internship programme is live on the original site, but you have to scroll down the home page to find it — it isn't surfaced in the top navigation, and there's no dedicated destination for it.
-- **Explain.** Internships are one of WIM UK's most concrete student-facing offers. Burying them inside the home-page scroll means the audience most likely to act on them often never sees them.
-- **Solution.** Internships are now a top-level nav item with their own page (`/internships`) — hero, all five 2026 roles, eligibility, and links onward. **Show:** scroll the old home page down to the internship section, then open `/internships` from the nav on the new site.
+- **Address.** The live site has no case-studies page. Discussion of the underlying issues women face in mining — pay, safety, retention, progression — is scattered across blog posts and news items, and surfaces only if you go looking.
+- **Explain.** Without a dedicated surface, the severity of those issues never lands with a visitor in one place. It also leaves the "why WIM UK exists" argument implicit instead of evidenced.
+- **Solution.** New `/case-studies` route gathers research, reviews and inquiries that explain the underlying issues, with one named woman's experience grounding the wider picture. **Show:** open `/case-studies` from the News & Media menu on the new site.
 
 ---
 
@@ -37,7 +37,7 @@ Each problem follows the same structure: **address → explain → solution**.
 >
 > **Two — the home page.** Today the live home is a news feed: Summer Drinks, a Cornwall conference, scholarship deadlines, blog posts, all stacked vertically. A sixth-form girl, a graduate and a corporate sponsor all land in the same feed and have to find themselves. *[Cue: scroll down the new home and point to the audience-specific sections.]* The new home is a front door — clear sections that route each audience to where they belong, instead of asking them to self-diagnose.
 >
-> **Three — internships.** The 2026 programme is live on the current site, but you have to scroll the home page to find it — it isn't in the top navigation, and there's no dedicated page. The audience most likely to act on it often never sees it. *[Cue: click Internships in the new nav.]* Now it's a top-level destination with all five 2026 roles, eligibility, and the host companies in one place.
+> **Three — case studies.** The live site has no dedicated case-studies page. The underlying issues women face in mining — pay, safety, retention, progression — are scattered across blog posts, so the severity never lands in one place. *[Cue: open Case Studies from the News & Media menu on the new site.]* The new case-studies page pulls research, reviews and inquiries together to make those issues legible, with one named woman's experience grounding the wider picture.
 >
 > The pitch tonight is simple: the substance was always there. What we've built is the marketing surface a serious institution deserves — and one a younger, female audience will actually recognise as theirs."
 
