@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, Section } from "@/components/site/PageShell";
 import { Kicker } from "@/components/site/Kicker";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import sevenoaks1 from "@/assets/sevenoaks-1.mp4.asset.json";
+import sevenoaks2 from "@/assets/sevenoaks-2.mp4.asset.json";
+import sevenoaks3 from "@/assets/sevenoaks-3.mov.asset.json";
+
+const SEVENOAKS_VIDEOS = [
+  { src: sevenoaks1.url, type: "video/mp4" },
+  { src: sevenoaks2.url, type: "video/mp4" },
+  { src: sevenoaks3.url, type: "video/quicktime" },
+];
 
 export const Route = createFileRoute("/case-studies")({
   head: () => ({
@@ -99,10 +108,53 @@ function CaseStudiesPage() {
             </p>
           </div>
         </div>
+
+        {/* Featured: Sevenoaks Classroom to Boardroom */}
+        <article className="mb-16 rounded-2xl border border-primary/40 bg-card overflow-hidden">
+          <div className="p-7 lg:p-10 border-b border-rule">
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <span className="kicker text-primary">Featured partnership · 2025</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-display">Sevenoaks School</span>
+            </div>
+            <h3 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight leading-[1.1]">
+              Classroom to Boardroom — Sevenoaks School.
+            </h3>
+            <p className="mt-5 text-muted-foreground leading-relaxed max-w-3xl">
+              WIM UK supports Sevenoaks School's <em>Classroom to Boardroom</em> programme, which brings senior industry leaders into the sixth form to give girls a direct line of sight into careers they rarely see modelled. Mining sits alongside finance, law and engineering — pupils hear first-hand what the work involves, what the route in looks like, and what the sector is doing about representation.
+            </p>
+            <a
+              href="https://www.sevenoaksschool.org/classroom-to-boardroom/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-6 text-[12px] tracking-[0.18em] uppercase font-display text-foreground hover:text-primary transition-colors"
+            >
+              Visit the programme <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div className="grid md:grid-cols-3 gap-px bg-rule">
+            {SEVENOAKS_VIDEOS.map((v, i) => (
+              <div key={v.src} className="bg-card">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full aspect-[9/16] object-cover bg-black"
+                >
+                  <source src={v.src} type={v.type} />
+                </video>
+              </div>
+            ))}
+          </div>
+          <div className="px-7 lg:px-10 py-3 text-[11px] text-muted-foreground border-t border-rule">
+            Sevenoaks School · Classroom to Boardroom · WIM UK
+          </div>
+        </article>
+
         <div className="space-y-3 mb-10">
-          <Kicker label="All studies" />
+          <Kicker label="Further research" />
           <h2 className="font-display font-semibold text-3xl lg:text-4xl tracking-tight">Research, reviews and inquiries.</h2>
         </div>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {CASE_STUDIES.map((a) => (
             <a
