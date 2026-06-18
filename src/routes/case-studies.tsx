@@ -194,8 +194,8 @@ function SevenoaksRotator() {
   }, [index]);
 
   return (
-    <div className="bg-card">
-      <div className="relative mx-auto w-full max-w-[420px] aspect-[9/16] bg-black overflow-hidden">
+    <div className="w-full max-w-[360px] mx-auto">
+      <div className="relative w-full aspect-[9/16] bg-black overflow-hidden rounded-xl border border-rule">
         <video
           ref={videoRef}
           key={SEVENOAKS_VIDEOS[index].src}
@@ -208,7 +208,7 @@ function SevenoaksRotator() {
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="flex items-center justify-center gap-2 py-4 border-t border-rule">
+      <div className="flex items-center justify-center gap-2 mt-4">
         {SEVENOAKS_VIDEOS.map((v, i) => (
           <button
             key={v.src}
@@ -222,4 +222,5 @@ function SevenoaksRotator() {
     </div>
   );
 }
+
 
