@@ -97,7 +97,7 @@ export function Nav() {
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur border-b border-rule">
       <div ref={ref} className="mx-auto max-w-[1280px] px-6 py-5 flex items-center justify-between gap-6">
         <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Our Proposed Women in Mining UK">
-          <span className="font-display text-[10px] tracking-[0.22em] uppercase text-primary border border-primary/50 bg-primary/5 rounded-full px-2.5 py-1 leading-none">
+          <span className="font-display text-[12px] tracking-[0.22em] uppercase text-primary border border-primary/50 bg-primary/5 rounded-full px-3.5 py-1.5 leading-none">
             Proposed
           </span>
           <img
