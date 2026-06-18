@@ -194,19 +194,27 @@ function SevenoaksRotator() {
   }, [index]);
 
   return (
-    <div className="w-full max-w-[360px] mx-auto">
-      <div className="relative w-full aspect-[9/16] overflow-hidden rounded-lg shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]">
-        <video
-          ref={videoRef}
-          key={SEVENOAKS_VIDEOS[index].src}
-          src={SEVENOAKS_VIDEOS[index].src}
-          autoPlay
-          muted
-          playsInline
-          controls
-          onEnded={() => goTo(index + 1)}
-          className="w-full h-full object-contain bg-transparent"
-        />
+    <div className="w-full max-w-[300px] mx-auto">
+      <div className="relative mx-auto rounded-[2.5rem] bg-neutral-900 p-3 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)] ring-1 ring-black/20">
+        {/* Notch */}
+        <div className="absolute left-1/2 top-3 z-10 h-5 w-24 -translate-x-1/2 rounded-b-2xl rounded-t-md bg-neutral-900" />
+        {/* Side buttons */}
+        <div className="absolute -left-[3px] top-20 h-10 w-[3px] rounded-l bg-neutral-800" />
+        <div className="absolute -left-[3px] top-36 h-16 w-[3px] rounded-l bg-neutral-800" />
+        <div className="absolute -right-[3px] top-28 h-20 w-[3px] rounded-r bg-neutral-800" />
+        <div className="relative w-full aspect-[9/16] overflow-hidden rounded-[1.9rem] bg-black">
+          <video
+            ref={videoRef}
+            key={SEVENOAKS_VIDEOS[index].src}
+            src={SEVENOAKS_VIDEOS[index].src}
+            autoPlay
+            muted
+            playsInline
+            controls
+            onEnded={() => goTo(index + 1)}
+            className="w-full h-full object-cover"
+          />
+        </div>
       </div>
       <div className="flex items-center justify-center gap-2 mt-4">
         {SEVENOAKS_VIDEOS.map((v, i) => (
