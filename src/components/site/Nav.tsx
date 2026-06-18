@@ -168,7 +168,7 @@ export function Nav() {
         </Link>
       </div>
       {/* mobile / tablet accordion */}
-      <div className="lg:hidden border-t border-rule">
+      <div className="md:hidden border-t border-rule">
         <div className="px-6 py-2 max-h-[60vh] overflow-y-auto">
           {GROUPS.map((g) => {
             if (!g.items) {
