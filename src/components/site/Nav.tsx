@@ -96,7 +96,10 @@ export function Nav() {
     <>
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur border-b border-rule">
       <div ref={ref} className="mx-auto max-w-[1280px] px-6 py-5 flex items-center justify-between gap-6">
-        <Link to="/" className="flex items-center shrink-0" aria-label="Women in Mining UK">
+        <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Our Proposed Women in Mining UK">
+          <span className="font-display text-[10px] tracking-[0.18em] uppercase text-primary border border-primary/40 rounded px-2 py-1 leading-none">
+            Our Proposed
+          </span>
           <img
             src={wimLogo.url}
             alt="Women in Mining UK"
