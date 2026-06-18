@@ -200,7 +200,7 @@ function SevenoaksRotator() {
         <div className="absolute -left-[2px] top-28 h-12 w-[2px] rounded-l bg-neutral-800" />
         <div className="absolute -left-[2px] top-44 h-16 w-[2px] rounded-l bg-neutral-800" />
         <div className="absolute -right-[2px] top-36 h-20 w-[2px] rounded-r bg-neutral-800" />
-        <div className="relative w-full aspect-[9/19.5] overflow-hidden rounded-[2.4rem] bg-black">
+        <div className="relative w-full aspect-[9/16] overflow-hidden rounded-[2.4rem] bg-black">
           {/* Dynamic Island */}
           <div className="absolute left-1/2 top-2.5 z-10 h-[22px] w-[90px] -translate-x-1/2 rounded-full bg-black" />
           <video
@@ -214,6 +214,7 @@ function SevenoaksRotator() {
             preload="auto"
             onEnded={() => goTo(index + 1)}
             className="w-full h-full object-contain"
+            style={{ imageRendering: "auto" }}
           />
         </div>
       </div>
