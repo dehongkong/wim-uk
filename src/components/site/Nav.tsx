@@ -93,7 +93,7 @@ export function Nav() {
             height={36}
           />
         </Link>
-        <nav className="hidden lg:flex items-center gap-1 font-display text-[12px] tracking-wide">
+        <nav className="hidden md:flex items-center gap-0.5 font-display text-[11px] tracking-wide">
           {GROUPS.map((g) => {
             const active =
               pathname === g.to ||
