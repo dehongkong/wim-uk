@@ -169,3 +169,53 @@ function CaseStudiesPage() {
     </PageShell>
   );
 }
+
+function SevenoaksRotator() {
+  const [index, setIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const goTo = (i: number) => setIndex(((i % SEVENOAKS_VIDEOS.length) + SEVENOAKS_VIDEOS.length) % SEVENOAKS_VIDEOS.length);
+
+  // Auto-advance every 6s; also advance when a clip ends.
+  useEffect(() => {
+    const t = setTimeout(() => goTo(index + 1), 6000);
+    return () => clearTimeout(t);
+  }, [index]);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  }, [index]);
+
+  return (
+    <div className="bg-card">
+      <div className="relative mx-auto w-full max-w-[420px] aspect-[9/16] bg-black overflow-hidden">
+        <video
+          ref={videoRef}
+          key={SEVENOAKS_VIDEOS[index].src}
+          src={SEVENOAKS_VIDEOS[index].src}
+          autoPlay
+          muted
+          playsInline
+          controls
+          onEnded={() => goTo(index + 1)}
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="flex items-center justify-center gap-2 py-4 border-t border-rule">
+        {SEVENOAKS_VIDEOS.map((v, i) => (
+          <button
+            key={v.src}
+            type="button"
+            aria-label={`Show ${v.label}`}
+            onClick={() => goTo(i)}
+            className={`h-2 rounded-full transition-all ${i === index ? "w-8 bg-primary" : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
