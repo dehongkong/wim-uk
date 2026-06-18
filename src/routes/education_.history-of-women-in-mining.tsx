@@ -131,7 +131,7 @@ function HistoryPage() {
       kicker="Education / History"
       title="A history of"
       accent="women in mining."
-      intro="From pre-1842 British coal pits and Cornish bal maidens to wartime labour, the lifting of underground bans, and the modern era of women in geology, engineering and leadership."
+      
     >
       <Section>
         <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
