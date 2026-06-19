@@ -180,11 +180,7 @@ function SevenoaksRotator() {
 
   const goTo = (i: number) => setIndex(((i % SEVENOAKS_VIDEOS.length) + SEVENOAKS_VIDEOS.length) % SEVENOAKS_VIDEOS.length);
 
-  // Auto-advance every 6s; also advance when a clip ends.
-  useEffect(() => {
-    const t = setTimeout(() => goTo(index + 1), 6000);
-    return () => clearTimeout(t);
-  }, [index]);
+  // Advance only when the current clip finishes playing.
 
   useEffect(() => {
     const v = videoRef.current;
